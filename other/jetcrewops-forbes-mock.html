@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>JetCrewOps — Mock Business Feature</title>
+
+<style>
+  /* =========================
+     JetCrewOps Brand + Themes
+     ========================= */
+  :root{
+    --brand-ink:#0b0f19;
+    --brand-slate:#1b2435;
+    --brand-blue:#2f7dff;
+    --brand-blue2:#4da3ff;
+    --brand-gold:#c9a24e;
+
+    --radius:16px;
+    --shadow: 0 14px 40px rgba(0,0,0,.08);
+
+    /* Light */
+    --bg: #f7f8fb;
+    --panel: #ffffff;
+    --panel2:#f2f4f8;
+    --text: #101522;
+    --muted:#5a657a;
+    --line: rgba(16,21,34,.12);
+    --heroGrad: radial-gradient(1000px 520px at 18% 18%, rgba(47,125,255,.18), transparent 60%),
+                radial-gradient(900px 520px at 82% 30%, rgba(201,162,78,.16), transparent 55%),
+                linear-gradient(180deg, #ffffff, #f6f7fb);
+  }
+
+  html[data-theme="dark"]{
+    --bg: #0f1115;
+    --panel: #141a24;
+    --panel2:#0f141d;
+    --text: #eaf0f7;
+    --muted:#9aa3ad;
+    --line: rgba(255,255,255,.10);
+    --shadow: 0 18px 55px rgba(0,0,0,.35);
+    --heroGrad: radial-gradient(1000px 540px at 18% 18%, rgba(77,163,255,.17), transparent 60%),
+                radial-gradient(900px 540px at 82% 30%, rgba(201,162,78,.14), transparent 55%),
+                linear-gradient(180deg, #111520, #0f1115);
+  }
+
+  *{ box-sizing:border-box; }
+  body{
+    margin:0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+    line-height: 1.65;
+  }
+  .wrap{
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 22px 18px 70px;
+  }
+
+  /* =========================
+     Utility Bar
+     ========================= */
+  .utility{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:14px;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    padding: 10px 0;
+    backdrop-filter: blur(10px);
+    background: color-mix(in srgb, var(--bg) 80%, transparent);
+    border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+  }
+  .util-left{ display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+  .pill{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding: 7px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: color-mix(in srgb, var(--panel) 92%, transparent);
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .dot{
+    width:8px; height:8px; border-radius:50%;
+    background: var(--brand-blue);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand-blue) 20%, transparent);
+  }
+  .util-right{ display:flex; align-items:center; gap:10px; }
+  .btn{
+    border: 1px solid var(--line);
+    background: var(--panel);
+    color: var(--text);
+    padding: 9px 12px;
+    border-radius: 12px;
+    font-size: 13px;
+    cursor:pointer;
+    transition: transform .12s ease, box-shadow .12s ease, background .12s ease;
+    box-shadow: 0 8px 22px rgba(0,0,0,.05);
+  }
+  .btn:hover{ transform: translateY(-1px); box-shadow: 0 14px 30px rgba(0,0,0,.10); }
+  .btn.primary{
+    border-color: color-mix(in srgb, var(--brand-blue) 60%, var(--line));
+    background: linear-gradient(180deg, color-mix(in srgb, var(--brand-blue2) 22%, var(--panel)), var(--panel));
+  }
+
+  /* =========================
+     Forbes-style Masthead
+     ========================= */
+  .masthead{
+    margin-top: 20px;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding: 18px 0;
+    display:flex;
+    align-items:flex-end;
+    justify-content:space-between;
+    gap: 18px;
+  }
+  .mast-left{ display:flex; flex-direction:column; gap:6px; }
+  .brandline{
+    display:flex; align-items:center; gap:10px;
+    font-size: 12px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .forbes{
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 700;
+    font-size: 46px;
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  .forbes span{ color: var(--brand-gold); font-weight: 700; }
+  .mast-right{
+    text-align:right;
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+
+  /* =========================
+     Hero
+     ========================= */
+  .hero{
+    margin-top: 20px;
+    background: var(--heroGrad);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow:hidden;
+    box-shadow: var(--shadow);
+  }
+  .hero-inner{
+    display:grid;
+    grid-template-columns: 1.2fr .8fr;
+    gap: 18px;
+    padding: 26px 26px 24px;
+  }
+  @media (max-width: 860px){
+    .hero-inner{ grid-template-columns: 1fr; }
+    .masthead{ flex-direction:column; align-items:flex-start; }
+    .mast-right{ text-align:left; }
+  }
+
+  .kicker{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: .16em;
+    color: var(--muted);
+  }
+  .kicker b{ color: var(--brand-blue); letter-spacing: .1em; }
+
+  .headline{
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 44px;
+    line-height: 1.12;
+    margin: 10px 0 12px;
+    letter-spacing: -0.02em;
+  }
+  .deck{
+    font-size: 18px;
+    color: var(--muted);
+    margin: 0 0 12px;
+  }
+  .meta{ display:flex; flex-wrap:wrap; gap:10px; margin-top: 14px; }
+  .tag{
+    font-size: 12px;
+    padding: 6px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: color-mix(in srgb, var(--panel) 92%, transparent);
+    color: var(--muted);
+  }
+
+  /* Cover Art */
+  .coverArt{
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--panel) 88%, transparent), var(--panel2));
+    padding: 16px;
+    position: relative;
+    overflow:hidden;
+    min-height: 280px;
+  }
+  .coverArt:before{
+    content:"";
+    position:absolute; inset:-2px;
+    background:
+      radial-gradient(520px 240px at 20% 25%, rgba(47,125,255,.25), transparent 60%),
+      radial-gradient(520px 240px at 80% 35%, rgba(201,162,78,.20), transparent 60%);
+    opacity:.85;
+    pointer-events:none;
+  }
+  .coverArt-inner{
+    position:relative;
+    height:100%;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    gap:12px;
+  }
+  .logoRow{ display:flex; align-items:center; gap:10px; }
+  .logo{
+    width: 46px; height: 46px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: color-mix(in srgb, var(--panel) 90%, transparent);
+    display:grid; place-items:center;
+    overflow:hidden;
+  }
+  .logo img{
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display:none;
+  }
+  .logoFallback{
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    color: var(--brand-blue);
+    font-size: 18px;
+  }
+  .logoTitle{ display:flex; flex-direction:column; line-height:1.1; }
+  .logoTitle .name{ font-weight:900; font-size: 14px; }
+  .logoTitle .sub{ font-size: 12px; color: var(--muted); }
+
+  .coverCallouts{ display:grid; gap:10px; }
+  .callout{
+    padding: 10px 12px;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    background: color-mix(in srgb, var(--panel) 92%, transparent);
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .callout b{ color: var(--text); }
+
+  /* =========================
+     Body
+     ========================= */
+  .body{
+    margin-top: 26px;
+    display:grid;
+    grid-template-columns: 1.25fr .75fr;
+    gap: 20px;
+    align-items:start;
+  }
+  @media (max-width: 980px){
+    .body{ grid-template-columns: 1fr; }
+  }
+  .card{
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: 0 12px 36px rgba(0,0,0,.06);
+    padding: 20px;
+  }
+  .lead{
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 18px;
+    color: color-mix(in srgb, var(--text) 92%, var(--muted));
+  }
+  .section h2{
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 26px;
+    margin: 18px 0 10px;
+    letter-spacing: -0.01em;
+  }
+  .section p{
+    margin: 10px 0;
+    color: color-mix(in srgb, var(--text) 92%, var(--muted));
+  }
+
+  /* Pull quotes */
+  .pullquote{
+    margin: 22px 0;
+    padding: 14px 16px;
+    border-left: 3px solid var(--brand-blue);
+    border-radius: 12px;
+    background: linear-gradient(180deg,
+      color-mix(in srgb, var(--panel) 92%, transparent),
+      color-mix(in srgb, var(--panel2) 92%, transparent)
+    );
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-size: 22px;
+
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity .7s ease, transform .7s ease;
+  }
+  .pullquote.in{ opacity: 1; transform: translateY(0); }
+
+  /* Sidebar */
+  .sidebar .miniTitle{
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: .14em;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+  .numbersGrid{
+    display:grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 12px;
+  }
+  .kpi{
+    padding: 12px;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    background: color-mix(in srgb, var(--panel) 92%, transparent);
+  }
+  .kpi .value{
+    font-weight: 900;
+    font-size: 18px;
+    color: var(--brand-blue);
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+  .kpi .label{
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 6px;
+    line-height: 1.2;
+  }
+  .note{
+    margin-top: 14px;
+    padding: 12px;
+    border-radius: 14px;
+    border: 1px dashed color-mix(in srgb, var(--line) 85%, transparent);
+    background: color-mix(in srgb, var(--panel2) 85%, transparent);
+    color: var(--muted);
+    font-size: 12px;
+  }
+  .disclaimer{
+    margin-top: 18px;
+    font-size: 12px;
+    color: var(--muted);
+    border-top: 1px solid var(--line);
+    padding-top: 14px;
+  }
+
+  /* Print */
+  @media print{
+    .utility{ display:none !important; }
+    body{ background: white !important; }
+    .card, .hero{ box-shadow:none !important; }
+    .wrap{ padding: 0; max-width: 100%; }
+    .masthead{ break-after: avoid; }
+  }
+</style>
+</head>
+
+<body>
+  <div class="wrap">
+
+    <!-- Utility Bar -->
+    <div class="utility">
+      <div class="util-left">
+        <div class="pill"><span class="dot"></span>FICTIONAL COVER STORY • Not Real Reporting</div>
+        <div class="pill">JetCrewOps • Press / Cover Feature</div>
+        <div class="pill">Run report: output/run.jetcrewops.1771251072.json</div>
+      </div>
+      <div class="util-right">
+        <button class="btn" id="themeBtn" title="Toggle theme">Light/Dark</button>
+        <button class="btn primary" id="printBtn" title="Print to PDF">Print / Save PDF</button>
+      </div>
+    </div>
+
+    <!-- Masthead -->
+    <div class="masthead">
+      <div class="mast-left">
+        <div class="brandline">BUSINESS FEATURES DESK • <span style="color:var(--brand-blue);font-weight:800;">FEATURE</span></div>
+        <div class="forbes">Forbes<span>™</span> <span style="font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.12em;margin-left:10px;">(MOCK)</span></div>
+      </div>
+      <div class="mast-right">
+        <div><b>By:</b> Fictional cover story by the Business Features Desk</div>
+        <div><b>Date:</b> February 16, 2026</div>
+        <div style="margin-top:6px;">Business • Aviation Ops • Compliance</div>
+      </div>
+    </div>
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-inner">
+        <div>
+          <div class="kicker"><b>Cover Story</b> / business-magazine-feature</div>
+          <h1 class="headline">JetCrewOps Wants to Be the Quiet System Behind Private Aviation’s Loudest Promise: “On Time, Compliant, Ready.”</h1>
+          <p class="deck">
+            In 240 founder-hours, Brian Rogers is building an iOS-first operations hub for small private fleets—crew scheduling,
+            duty/rest compliance, and offline trip brief packs—aimed at replacing the patchwork of texts, spreadsheets,
+            and last-minute PDF scrambles.
+          </p>
+
+          <div class="meta">
+            <span class="tag">Fictional valuation: <b>$500,000</b></span>
+            <span class="tag">Founder build time: <b>240 hours</b></span>
+            <span class="tag">Contributors: <b>1</b></span>
+            <span class="tag">MVP pillars: <b>4</b></span>
+            <span class="tag">Roles: <b>Pilot • Scheduler • Ops Manager</b></span>
+          </div>
+        </div>
+
+        <aside class="coverArt">
+          <div class="coverArt-inner">
+            <div class="logoRow">
+              <div class="logo" title="JetCrewOps Logo">
+                <img id="brandLogo" alt="JetCrewOps Logo" />
+                <div id="logoFallback" class="logoFallback">JCO</div>
+              </div>
+              <div class="logoTitle">
+                <div class="name">JetCrewOps</div>
+                <div class="sub">Scheduling • Compliance • Offline Briefs</div>
+              </div>
+            </div>
+
+            <div class="coverCallouts">
+              <div class="callout"><b>Source of truth:</b> one calendar that everything reconciles to.</div>
+              <div class="callout"><b>Compliance math:</b> duty/rest surfaced, violations visible.</div>
+              <div class="callout"><b>Offline packs:</b> brief ready when hangar Wi-Fi isn’t.</div>
+            </div>
+
+            <div class="callout" style="border-color: color-mix(in srgb, var(--brand-gold) 55%, var(--line));">
+              <b>Editor’s Note:</b> Fictional profile. Not affiliated with Forbes or any publication.
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Body -->
+    <div class="body">
+
+      <main class="card">
+        <p class="lead">
+          At 5:12 a.m., the day’s first problem rarely looks like a “software problem.”
+          It looks like a pilot who swapped legs at midnight, a scheduler who now has to re-check duty limits,
+          and an ops manager who needs a clean brief pack on a device that won’t have signal at the hangar.
+          JetCrewOps starts with a bet: small private fleets don’t need more tools—they need one place where the calendar,
+          the crew, the compliance math, and the trip brief all agree with each other, even when the network doesn’t.
+        </p>
+
+        <div class="pullquote">“In small private fleets, the schedule isn’t just a calendar—it’s the truth. Everything else should reconcile to it.”</div>
+
+        <section class="section">
+          <h2>The overlooked gap: small fleets running enterprise complexity on consumer workflows</h2>
+          <p>
+            Many small fleets coordinate like a group project: text threads for swaps, spreadsheets for rotation, email for PDFs,
+            and compliance checks done by memory and good intentions. JetCrewOps is positioned as an operating layer for fleets too small
+            for heavyweight enterprise platforms—and too regulated to keep winging it.
+          </p>
+          <p>
+            The concept focuses on three truths: schedules change constantly, duty/rest compliance can’t be “hope it’s fine,”
+            and crews need the brief pack when they’re offline. Roles map to reality: Pilot, Scheduler, Ops Manager—reducing handoffs
+            and version confusion.
+          </p>
+        </section>
+
+        <section class="section">
+          <h2>What JetCrewOps is building first: calendar, assignment, compliance, and offline brief packs</h2>
+          <p>
+            The MVP is intentionally narrow: a trip calendar, crew assignment and reassignment, duty/rest tracking with violations surfaced,
+            and trip brief packs that can be generated, delivered, and accessed offline.
+          </p>
+          <p>
+            Schedule becomes the system of record: a trip exists once; assignments attach; compliance follows as legs change;
+            the brief pack becomes the portable artifact crews trust. If a reassignment happens, compliance updates and the pack regenerates
+            with an audit trail—reducing “Did you see the latest?” moments that create operational risk.
+          </p>
+        </section>
+
+        <div class="pullquote">“Offline isn’t a feature. It’s the difference between a tool you trust at the hangar and a tool you only trust at a desk.”</div>
+
+        <section class="section">
+          <h2>Under the hood: iOS SwiftUI, Node/Express, MongoDB—and a security baseline from day one</h2>
+          <p>
+            JetCrewOps is envisioned as SwiftUI on iOS backed by Node/Express and MongoDB/Mongoose.
+            Authentication, RBAC, and audit logs are treated as baseline rather than “later.”
+          </p>
+          <p>
+            In aviation-adjacent workflows, the question is “Who did it, when, and why?” Audit events are first-class:
+            schedule edits, reassignment approvals, brief pack generation, and overrides.
+          </p>
+          <p>
+            Offline access shapes everything: storage, versioning, and a clear freshness indicator—hard problems that must be done cleanly.
+          </p>
+        </section>
+
+        <section class="section">
+          <h2>Execution math: 240 hours, one contributor, and the discipline of release gates</h2>
+          <p>
+            The advantage is focus. The story is sequencing: structured backlog, dependency ordering, risk management,
+            and MVP milestones with explicit release gates.
+          </p>
+          <p>
+            No feature is “done” until it behaves like an operations tool: instrumentation, error handling, permissions, repeatable releases.
+            A scheduler can forgive a missing theme color; they won’t forgive a calendar that desynchronizes or an assignment that doesn’t reconcile
+            with duty limits.
+          </p>
+        </section>
+
+        <div class="pullquote">“Audit logs are not paperwork. They’re how you keep confidence when plans change fast.”</div>
+
+        <section class="section">
+          <h2>Pricing and go-to-market: sell the avoided chaos, not the software</h2>
+          <p>
+            The buyer is often the Ops Manager or lead Scheduler; pain is quantifiable: time spent rebuilding brief packs,
+            double-checking compliance, re-confirming who is on which leg.
+          </p>
+          <p>
+            Pricing likely aligns to roles and usage—per aircraft, per active crew, or per trip—with add-ons like analytics,
+            longer audit retention, or white-glove onboarding.
+          </p>
+          <p>
+            Messaging is simple: offline-ready brief packs, assignment changes without compliance guesswork, audit-ready scheduling.
+            Early pilots validate reduced churn; then a conversion-ready funnel and disciplined CRM hygiene make it repeatable.
+          </p>
+        </section>
+
+        <section class="section">
+          <h2>The differentiator that isn’t optional: analytics as a safety-and-trust feature</h2>
+          <p>
+            Analytics here is operational assurance: event taxonomy for scheduling/compliance/briefing,
+            duty/rest violations reporting, and dashboards for Scheduler and Ops Manager.
+          </p>
+          <p>
+            If it works, it helps teams prove tighter operations: fewer last-minute reassignments, fewer compliance surprises,
+            and faster brief readiness. Consistency is credibility.
+          </p>
+        </section>
+
+        <section class="section">
+          <h2>Legal and trust: the unglamorous scaffolding of a real business</h2>
+          <p>
+            Entity formation, IP ownership, third-party license compliance (notably PDF tooling), customer agreements tailored to fleet ops,
+            and contractor/vendor agreements. In regulated-adjacent workflows, contracts are part of the product.
+          </p>
+          <p>
+            Customers will ask: access control, audit retention, device loss procedures, and support staff permissions.
+            The faster JetCrewOps answers with policy + tooling, the faster it becomes an ops system.
+          </p>
+        </section>
+
+        <section class="section">
+          <h2>The road ahead: winning by being boring in all the right ways</h2>
+          <p>
+            JetCrewOps isn’t trying to be everything. The market needs boring reliability:
+            the schedule is correct, assignments are current, compliance is defensible, and the brief pack is on the device when hangar Wi-Fi isn’t.
+          </p>
+          <p>
+            If scope stays tight and auditability remains core, the bigger story is small fleets getting enterprise-grade operational coherence
+            without buying enterprise-sized systems.
+          </p>
+        </section>
+
+        <div class="disclaimer">
+          <b>Disclaimer:</b> This is a fictional business magazine-style cover story created for illustrative purposes only.
+          JetCrewOps, Brian Rogers, the valuation, and all described events, quotes, and metrics are not verified real-world facts and are not reporting.
+        </div>
+      </main>
+
+      <aside class="card sidebar">
+        <div class="miniTitle">Numbers That Matter</div>
+        <div class="numbersGrid">
+          <div class="kpi"><div class="value">$500,000</div><div class="label">Fictional valuation</div></div>
+          <div class="kpi"><div class="value">240 hours</div><div class="label">Founder build time logged</div></div>
+          <div class="kpi"><div class="value">1</div><div class="label">Contributors</div></div>
+          <div class="kpi"><div class="value">4</div><div class="label">MVP pillars</div></div>
+          <div class="kpi"><div class="value">3 roles</div><div class="label">Pilot • Scheduler • Ops Manager</div></div>
+          <div class="kpi"><div class="value">Offline</div><div class="label">Brief packs available without network</div></div>
+        </div>
+
+        <div class="note">
+          <b>Research notes (fictional):</b><br><br>
+          • Release gates must prove end-to-end scheduling correctness, reassignment, compliance, and brief-pack generation.<br>
+          • Offline brief packs + audit logs should be designed early to avoid rework.<br>
+          • Smallest coherent flow: create trip → assign crew → compute duty/rest → generate brief pack → allow reassignment with regenerated brief + audit trail.<br>
+          • Pricing: per aircraft / per active crew / per trip + add-ons (analytics, audit retention, onboarding).<br>
+          • Legal: entity formation, IP assignment, PDF tooling license compliance, fleet-friendly agreements.<br>
+          • Differentiation: offline brief packs, compliance confidence, one calendar as source of truth.<br>
+          • Sales: pilot program + measurable outcomes + CRM discipline.<br>
+          • Analytics dashboards are needed to prove reduced churn and improved readiness.<br>
+          • Ops: release pipeline, env management, support triage, RBAC for support staff.
+        </div>
+
+        <div class="note">
+          <b>Logo rule:</b> Place <code>JetCrewOpsLogo.png</code> (or .jpg/.jpeg/.webp) next to this HTML to auto-render the logo.
+          Otherwise it uses the “JCO” fallback.
+        </div>
+
+        <div class="note">
+          <b>Print tip:</b> Click <b>Print / Save PDF</b> → choose “Save as PDF”.
+        </div>
+      </aside>
+
+    </div>
+  </div>
+
+<script>
+  // Theme toggle (Light/Dark)
+  const html = document.documentElement;
+  const themeBtn = document.getElementById("themeBtn");
+  const savedTheme = localStorage.getItem("jetcrewops_theme");
+  if (savedTheme) html.setAttribute("data-theme", savedTheme);
+
+  themeBtn.addEventListener("click", () => {
+    const cur = html.getAttribute("data-theme") || "light";
+    const next = cur === "light" ? "dark" : "light";
+    html.setAttribute("data-theme", next);
+    localStorage.setItem("jetcrewops_theme", next);
+  });
+
+  // Print-to-PDF
+  document.getElementById("printBtn").addEventListener("click", () => window.print());
+
+  // Pull quote fade-in
+  const quotes = Array.from(document.querySelectorAll(".pullquote"));
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add("in"); });
+  }, { threshold: 0.2 });
+  quotes.forEach(q => io.observe(q));
+
+  // Logo auto-load
+  const logo = document.getElementById("brandLogo");
+  const fallback = document.getElementById("logoFallback");
+  const candidates = ["JetCrewOpsLogo.png", "JetCrewOpsLogo.jpg", "JetCrewOpsLogo.jpeg", "JetCrewOpsLogo.webp"];
+
+  (async function loadLogo(){
+    for (const src of candidates) {
+      const ok = await testImage(src);
+      if (ok) {
+        logo.src = src;
+        logo.style.display = "block";
+        fallback.style.display = "none";
+        return;
+      }
+    }
+  })();
+
+  function testImage(src){
+    return new Promise((resolve) => {
+      const img = new Image();
+      img.onload = () => resolve(true);
+      img.onerror = () => resolve(false);
+      img.src = src + "?v=" + Date.now();
+    });
+  }
+</script>
+
+</body>
+</html>

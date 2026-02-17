@@ -1,0 +1,68 @@
+2026-02-17 13:40:21,930 | INFO | ========================================================================
+2026-02-17 13:40:21,931 | INFO | START | idea=IdeaShop owner=Brian Rogers valuation= mode=brutal openai=True
+2026-02-17 13:40:21,931 | INFO | ========================================================================
+2026-02-17 13:40:21,931 | INFO | Step: parse whitepaper
+2026-02-17 13:40:21,931 | INFO | Step: rule agents orchestrate
+2026-02-17 13:40:21,931 | INFO | Step: OpenAI enrichment (needs/tasks + cover story)
+2026-02-17 13:40:21,932 | INFO | [███·························] 1/9 OpenAI generating: projectManagement (Project Management)
+2026-02-17 13:41:27,312 | WARNING | OpenAI failed for section=projectManagement: OpenAI returned empty needs/tasks
+2026-02-17 13:41:27,312 | INFO | OpenAI progress: 1/9 | est remaining ~523.0s
+2026-02-17 13:41:27,312 | INFO | [██████······················] 2/9 OpenAI generating: infrastructure (Infrastructure)
+2026-02-17 13:42:05,077 | WARNING | OpenAI failed for section=infrastructure: OpenAI returned empty needs/tasks
+2026-02-17 13:42:05,078 | INFO | OpenAI progress: 2/9 | est remaining ~361.0s
+2026-02-17 13:42:05,078 | INFO | [█████████···················] 3/9 OpenAI generating: product (Product)
+2026-02-17 13:42:37,095 | WARNING | OpenAI failed for section=product: OpenAI returned empty needs/tasks
+2026-02-17 13:42:37,095 | INFO | OpenAI progress: 3/9 | est remaining ~270.3s
+2026-02-17 13:42:37,095 | INFO | [████████████················] 4/9 OpenAI generating: finance (Finance)
+2026-02-17 13:43:48,317 | WARNING | OpenAI failed for section=finance: OpenAI returned empty needs/tasks
+2026-02-17 13:43:48,319 | INFO | OpenAI progress: 4/9 | est remaining ~258.0s
+2026-02-17 13:43:48,319 | INFO | [███████████████·············] 5/9 OpenAI generating: legal (Legal)
+2026-02-17 13:44:35,955 | WARNING | OpenAI failed for section=legal: OpenAI returned empty needs/tasks
+2026-02-17 13:44:35,956 | INFO | OpenAI progress: 5/9 | est remaining ~203.2s
+2026-02-17 13:44:35,957 | INFO | [██████████████████··········] 6/9 OpenAI generating: marketing (Marketing)
+2026-02-17 13:45:21,647 | INFO | OpenAI progress: 6/9 | est remaining ~149.9s
+2026-02-17 13:45:21,647 | INFO | [█████████████████████·······] 7/9 OpenAI generating: sales (Sales)
+2026-02-17 13:46:07,836 | INFO | OpenAI progress: 7/9 | est remaining ~98.8s
+2026-02-17 13:46:07,836 | INFO | [████████████████████████····] 8/9 OpenAI generating: analytics (Analytics)
+2026-02-17 13:46:37,265 | WARNING | OpenAI failed for section=analytics: OpenAI returned empty needs/tasks
+2026-02-17 13:46:37,266 | INFO | OpenAI progress: 8/9 | est remaining ~46.9s
+2026-02-17 13:46:37,266 | INFO | [████████████████████████████] 9/9 OpenAI generating: operations (Operations)
+2026-02-17 13:47:12,889 | WARNING | OpenAI failed for section=operations: OpenAI returned empty needs/tasks
+2026-02-17 13:47:12,889 | INFO | OpenAI progress: 9/9 | est remaining ~0.0s
+2026-02-17 13:47:12,889 | INFO | OpenAI generating: cover story
+2026-02-17 13:47:53,579 | INFO | Run report saved: output/run.ideashop.1771357221.json
+2026-02-17 13:47:53,580 | INFO | Total OpenAI time: 451.645s
+2026-02-17 13:47:53,580 | INFO | Step: super agents layer
+2026-02-17 13:47:53,580 | INFO | [███·························] 1/9 Super agent: projectManagement
+2026-02-17 13:47:53,580 | WARNING | Super agent failed for section=projectManagement: name 'enhance_section_local' is not defined
+2026-02-17 13:47:53,580 | INFO | Super progress: 1/9 | est remaining ~0.0s
+2026-02-17 13:47:53,580 | INFO | [██████······················] 2/9 Super agent: infrastructure
+2026-02-17 13:47:53,580 | WARNING | Super agent failed for section=infrastructure: name 'enhance_section_local' is not defined
+2026-02-17 13:47:53,580 | INFO | Super progress: 2/9 | est remaining ~0.0s
+2026-02-17 13:47:53,580 | INFO | [█████████···················] 3/9 Super agent: product
+2026-02-17 13:47:53,580 | WARNING | Super agent failed for section=product: name 'enhance_section_local' is not defined
+2026-02-17 13:47:53,580 | INFO | Super progress: 3/9 | est remaining ~0.0s
+2026-02-17 13:47:53,580 | INFO | [████████████················] 4/9 Super agent: finance
+2026-02-17 13:47:53,580 | WARNING | Super agent failed for section=finance: name 'enhance_section_local' is not defined
+2026-02-17 13:47:53,580 | INFO | Super progress: 4/9 | est remaining ~0.0s
+2026-02-17 13:47:53,581 | INFO | [███████████████·············] 5/9 Super agent: legal
+2026-02-17 13:47:53,581 | WARNING | Super agent failed for section=legal: name 'enhance_section_local' is not defined
+2026-02-17 13:47:53,581 | INFO | Super progress: 5/9 | est remaining ~0.0s
+2026-02-17 13:47:53,581 | INFO | [██████████████████··········] 6/9 Super agent: marketing
+2026-02-17 13:47:53,581 | WARNING | Super agent failed for section=marketing: name 'enhance_section_local' is not defined
+2026-02-17 13:47:53,581 | INFO | Super progress: 6/9 | est remaining ~0.0s
+2026-02-17 13:47:53,581 | INFO | [█████████████████████·······] 7/9 Super agent: sales
+2026-02-17 13:47:53,581 | WARNING | Super agent failed for section=sales: name 'enhance_section_local' is not defined
+2026-02-17 13:47:53,581 | INFO | Super progress: 7/9 | est remaining ~0.0s
+2026-02-17 13:47:53,581 | INFO | [████████████████████████····] 8/9 Super agent: analytics
+2026-02-17 13:47:53,581 | WARNING | Super agent failed for section=analytics: name 'enhance_section_local' is not defined
+2026-02-17 13:47:53,581 | INFO | Super progress: 8/9 | est remaining ~0.0s
+2026-02-17 13:47:53,581 | INFO | [████████████████████████████] 9/9 Super agent: operations
+2026-02-17 13:47:53,581 | WARNING | Super agent failed for section=operations: name 'enhance_section_local' is not defined
+2026-02-17 13:47:53,581 | INFO | Super progress: 9/9 | est remaining ~0.0s
+2026-02-17 13:47:53,582 | INFO | Super layer done in 0.0s
+2026-02-17 13:47:53,582 | INFO | Financial dashboard written: output/financial_ideashop.html
+2026-02-17 13:47:53,582 | INFO | Step: boardroom arbitration
+2026-02-17 13:47:53,582 | INFO | Step: write outputs
+2026-02-17 13:47:53,588 | INFO | END | totalSeconds=451.66 | blueprint=output/idea.ideashop.json | swift=output/IdeaShop.generated.swift
+2026-02-17 13:47:53,589 | INFO | ========================================================================

@@ -1,0 +1,13 @@
+# Summary
+FBO Finder Pro ranks FBOs by fees, fuel, amenities, and reviews, with recommendations per aircraft.
+
+# Product
+- MVP: search by airport, compare FBO costs, save favorites
+- Roles: Pilot, Ops, Owner
+- Requirements: crowdsourced updates + moderation
+
+# Infrastructure
+Frontend: iOS
+Backend: Node/Express
+Database: MongoDB
+Packages: moderation tools; dotenv

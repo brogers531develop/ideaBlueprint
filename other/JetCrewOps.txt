@@ -1,0 +1,16 @@
+# Summary
+JetCrew Ops is a crew scheduling + duty/rest compliance + trip brief app for small private fleets.
+
+# Product
+- MVP: trip calendar, crew assignment, brief packs, duty/rest tracking
+- Roles: Pilot, Scheduler, Ops Manager
+- Requirements: offline access for brief packs
+
+# Infrastructure
+Frontend: iOS SwiftUI
+Backend: Node/Express
+Database: MongoDB
+Packages: PDF generation; Mongoose; dotenv
+
+# Operations
+- Audit logs + RBAC required

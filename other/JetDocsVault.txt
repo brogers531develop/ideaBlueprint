@@ -1,0 +1,13 @@
+# Summary
+JetDocs Vault is a secure compliance document system for aircraft: certificates, maintenance logs, insurance, pilot docs.
+
+# Product
+- MVP: upload + tag docs, expiry alerts, share read-only links
+- Roles: Owner, Operator, Broker
+- Requirements: secure sharing, expirations, audit trails
+
+# Infrastructure
+Frontend: iOS + web
+Backend: Node/Express
+Database: MongoDB
+Packages: encryption; storage; dotenv

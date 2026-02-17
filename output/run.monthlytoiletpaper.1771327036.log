@@ -1,0 +1,70 @@
+2026-02-17 05:17:16,756 | INFO | ========================================================================
+2026-02-17 05:17:16,756 | INFO | START | idea=MonthlyToiletPaper owner=Brian Rogers valuation= mode=brutal openai=True
+2026-02-17 05:17:16,756 | INFO | ========================================================================
+2026-02-17 05:17:16,756 | INFO | Step: parse whitepaper
+2026-02-17 05:17:16,757 | INFO | Step: rule agents orchestrate
+2026-02-17 05:17:16,759 | INFO | Step: OpenAI enrichment (needs/tasks + cover story)
+2026-02-17 05:17:16,760 | INFO | [███·························] 1/9 OpenAI generating: projectManagement (Project Management)
+2026-02-17 05:18:13,797 | WARNING | OpenAI failed for section=projectManagement: OpenAI returned empty needs/tasks
+2026-02-17 05:18:13,798 | INFO | OpenAI progress: 1/9 | est remaining ~456.3s
+2026-02-17 05:18:13,798 | INFO | [██████······················] 2/9 OpenAI generating: infrastructure (Infrastructure)
+2026-02-17 05:19:07,368 | WARNING | OpenAI failed for section=infrastructure: OpenAI returned empty needs/tasks
+2026-02-17 05:19:07,368 | INFO | OpenAI progress: 2/9 | est remaining ~387.1s
+2026-02-17 05:19:07,368 | INFO | [█████████···················] 3/9 OpenAI generating: product (Product)
+2026-02-17 05:20:14,463 | WARNING | OpenAI failed for section=product: OpenAI returned empty needs/tasks
+2026-02-17 05:20:14,464 | INFO | OpenAI progress: 3/9 | est remaining ~355.4s
+2026-02-17 05:20:14,464 | INFO | [████████████················] 4/9 OpenAI generating: finance (Finance)
+2026-02-17 05:21:04,664 | WARNING | OpenAI failed for section=finance: OpenAI returned empty needs/tasks
+2026-02-17 05:21:04,664 | INFO | OpenAI progress: 4/9 | est remaining ~284.9s
+2026-02-17 05:21:04,664 | INFO | [███████████████·············] 5/9 OpenAI generating: legal (Legal)
+2026-02-17 05:22:11,638 | WARNING | OpenAI failed for section=legal: OpenAI returned empty needs/tasks
+2026-02-17 05:22:11,638 | INFO | OpenAI progress: 5/9 | est remaining ~235.9s
+2026-02-17 05:22:11,639 | INFO | [██████████████████··········] 6/9 OpenAI generating: marketing (Marketing)
+2026-02-17 05:23:10,556 | WARNING | OpenAI failed for section=marketing: OpenAI returned empty needs/tasks
+2026-02-17 05:23:10,556 | INFO | OpenAI progress: 6/9 | est remaining ~176.9s
+2026-02-17 05:23:10,556 | INFO | [█████████████████████·······] 7/9 OpenAI generating: sales (Sales)
+2026-02-17 05:24:12,104 | WARNING | OpenAI failed for section=sales: OpenAI returned empty needs/tasks
+2026-02-17 05:24:12,105 | INFO | OpenAI progress: 7/9 | est remaining ~118.7s
+2026-02-17 05:24:12,106 | INFO | [████████████████████████····] 8/9 OpenAI generating: analytics (Analytics)
+2026-02-17 05:25:17,376 | WARNING | OpenAI failed for section=analytics: OpenAI returned empty needs/tasks
+2026-02-17 05:25:17,376 | INFO | OpenAI progress: 8/9 | est remaining ~60.1s
+2026-02-17 05:25:17,376 | INFO | [████████████████████████████] 9/9 OpenAI generating: operations (Operations)
+2026-02-17 05:26:14,188 | WARNING | OpenAI failed for section=operations: OpenAI returned empty needs/tasks
+2026-02-17 05:26:14,189 | INFO | OpenAI progress: 9/9 | est remaining ~0.0s
+2026-02-17 05:26:14,189 | INFO | OpenAI generating: cover story
+2026-02-17 05:26:57,982 | INFO | Run report saved: output/run.monthlytoiletpaper.1771327036.json
+2026-02-17 05:26:57,982 | INFO | Total OpenAI time: 581.233s
+2026-02-17 05:26:57,982 | INFO | Step: super agents layer
+2026-02-17 05:26:57,982 | INFO | [███·························] 1/9 Super agent: projectManagement
+2026-02-17 05:26:57,982 | WARNING | Super agent failed for section=projectManagement: enhance_section() got an unexpected keyword argument 'mode'
+2026-02-17 05:26:57,982 | INFO | Super progress: 1/9 | est remaining ~0.0s
+2026-02-17 05:26:57,982 | INFO | [██████······················] 2/9 Super agent: infrastructure
+2026-02-17 05:26:57,982 | WARNING | Super agent failed for section=infrastructure: enhance_section() got an unexpected keyword argument 'mode'
+2026-02-17 05:26:57,982 | INFO | Super progress: 2/9 | est remaining ~0.0s
+2026-02-17 05:26:57,982 | INFO | [█████████···················] 3/9 Super agent: product
+2026-02-17 05:26:57,982 | WARNING | Super agent failed for section=product: enhance_section() got an unexpected keyword argument 'mode'
+2026-02-17 05:26:57,982 | INFO | Super progress: 3/9 | est remaining ~0.0s
+2026-02-17 05:26:57,982 | INFO | [████████████················] 4/9 Super agent: finance
+2026-02-17 05:26:57,982 | WARNING | Super agent failed for section=finance: enhance_section() got an unexpected keyword argument 'mode'
+2026-02-17 05:26:57,982 | INFO | Super progress: 4/9 | est remaining ~0.0s
+2026-02-17 05:26:57,982 | INFO | [███████████████·············] 5/9 Super agent: legal
+2026-02-17 05:26:57,982 | WARNING | Super agent failed for section=legal: enhance_section() got an unexpected keyword argument 'mode'
+2026-02-17 05:26:57,982 | INFO | Super progress: 5/9 | est remaining ~0.0s
+2026-02-17 05:26:57,982 | INFO | [██████████████████··········] 6/9 Super agent: marketing
+2026-02-17 05:26:57,982 | WARNING | Super agent failed for section=marketing: enhance_section() got an unexpected keyword argument 'mode'
+2026-02-17 05:26:57,982 | INFO | Super progress: 6/9 | est remaining ~0.0s
+2026-02-17 05:26:57,982 | INFO | [█████████████████████·······] 7/9 Super agent: sales
+2026-02-17 05:26:57,982 | WARNING | Super agent failed for section=sales: enhance_section() got an unexpected keyword argument 'mode'
+2026-02-17 05:26:57,982 | INFO | Super progress: 7/9 | est remaining ~0.0s
+2026-02-17 05:26:57,982 | INFO | [████████████████████████····] 8/9 Super agent: analytics
+2026-02-17 05:26:57,982 | WARNING | Super agent failed for section=analytics: enhance_section() got an unexpected keyword argument 'mode'
+2026-02-17 05:26:57,982 | INFO | Super progress: 8/9 | est remaining ~0.0s
+2026-02-17 05:26:57,982 | INFO | [████████████████████████████] 9/9 Super agent: operations
+2026-02-17 05:26:57,982 | WARNING | Super agent failed for section=operations: enhance_section() got an unexpected keyword argument 'mode'
+2026-02-17 05:26:57,982 | INFO | Super progress: 9/9 | est remaining ~0.0s
+2026-02-17 05:26:57,982 | INFO | Super layer done in 0.0s
+2026-02-17 05:26:57,983 | INFO | Financial dashboard written: output/financial_monthlytoiletpaper.html
+2026-02-17 05:26:57,983 | INFO | Step: boardroom arbitration
+2026-02-17 05:26:57,983 | INFO | Step: write outputs
+2026-02-17 05:26:57,987 | INFO | END | totalSeconds=581.25 | blueprint=output/idea.monthlytoiletpaper.json | swift=output/MonthlyToiletPaper.generated.swift
+2026-02-17 05:26:57,987 | INFO | ========================================================================

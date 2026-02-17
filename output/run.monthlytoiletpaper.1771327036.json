@@ -1,0 +1,101 @@
+{
+  "runId": "run.monthlytoiletpaper.1771327036",
+  "idea": "MonthlyToiletPaper",
+  "mode": "openai",
+  "model": "unknown",
+  "startedAt": "2026-02-17T11:17:16Z",
+  "finishedAt": "2026-02-17T11:26:57Z",
+  "totalSeconds": 581.233,
+  "sections": [
+    {
+      "sectionId": "projectManagement",
+      "title": "Project Management",
+      "ok": false,
+      "seconds": 57.038,
+      "needsCount": 0,
+      "tasksCount": 0,
+      "error": "OpenAI returned empty needs/tasks"
+    },
+    {
+      "sectionId": "infrastructure",
+      "title": "Infrastructure",
+      "ok": false,
+      "seconds": 53.57,
+      "needsCount": 0,
+      "tasksCount": 0,
+      "error": "OpenAI returned empty needs/tasks"
+    },
+    {
+      "sectionId": "product",
+      "title": "Product",
+      "ok": false,
+      "seconds": 67.096,
+      "needsCount": 0,
+      "tasksCount": 0,
+      "error": "OpenAI returned empty needs/tasks"
+    },
+    {
+      "sectionId": "finance",
+      "title": "Finance",
+      "ok": false,
+      "seconds": 50.201,
+      "needsCount": 0,
+      "tasksCount": 0,
+      "error": "OpenAI returned empty needs/tasks"
+    },
+    {
+      "sectionId": "legal",
+      "title": "Legal",
+      "ok": false,
+      "seconds": 66.984,
+      "needsCount": 0,
+      "tasksCount": 0,
+      "error": "OpenAI returned empty needs/tasks"
+    },
+    {
+      "sectionId": "marketing",
+      "title": "Marketing",
+      "ok": false,
+      "seconds": 58.92,
+      "needsCount": 0,
+      "tasksCount": 0,
+      "error": "OpenAI returned empty needs/tasks"
+    },
+    {
+      "sectionId": "sales",
+      "title": "Sales",
+      "ok": false,
+      "seconds": 61.55,
+      "needsCount": 0,
+      "tasksCount": 0,
+      "error": "OpenAI returned empty needs/tasks"
+    },
+    {
+      "sectionId": "analytics",
+      "title": "Analytics",
+      "ok": false,
+      "seconds": 65.271,
+      "needsCount": 0,
+      "tasksCount": 0,
+      "error": "OpenAI returned empty needs/tasks"
+    },
+    {
+      "sectionId": "operations",
+      "title": "Operations",
+      "ok": false,
+      "seconds": 56.813,
+      "needsCount": 0,
+      "tasksCount": 0,
+      "error": "OpenAI returned empty needs/tasks"
+    }
+  ],
+  "coverStory": {
+    "ok": true,
+    "seconds": 43.787,
+    "error": null
+  },
+  "summary": {
+    "sectionsOk": 0,
+    "sectionsFailed": 9
+  }
+}

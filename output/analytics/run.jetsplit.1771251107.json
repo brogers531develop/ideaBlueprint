@@ -1,0 +1,101 @@
+{
+  "runId": "run.jetsplit.1771251107",
+  "idea": "JetSplit",
+  "mode": "openai",
+  "model": "unknown",
+  "startedAt": "2026-02-16T14:11:47Z",
+  "finishedAt": "2026-02-16T14:21:11Z",
+  "totalSeconds": 564.633,
+  "sections": [
+    {
+      "sectionId": "projectManagement",
+      "title": "Project Management",
+      "ok": true,
+      "seconds": 58.897,
+      "needsCount": 8,
+      "tasksCount": 0,
+      "error": null
+    },
+    {
+      "sectionId": "infrastructure",
+      "title": "Infrastructure",
+      "ok": true,
+      "seconds": 52.671,
+      "needsCount": 8,
+      "tasksCount": 0,
+      "error": null
+    },
+    {
+      "sectionId": "product",
+      "title": "Product",
+      "ok": true,
+      "seconds": 54.95,
+      "needsCount": 8,
+      "tasksCount": 0,
+      "error": null
+    },
+    {
+      "sectionId": "finance",
+      "title": "Finance",
+      "ok": true,
+      "seconds": 46.825,
+      "needsCount": 8,
+      "tasksCount": 0,
+      "error": null
+    },
+    {
+      "sectionId": "legal",
+      "title": "Legal",
+      "ok": true,
+      "seconds": 60.583,
+      "needsCount": 8,
+      "tasksCount": 0,
+      "error": null
+    },
+    {
+      "sectionId": "marketing",
+      "title": "Marketing",
+      "ok": true,
+      "seconds": 57.656,
+      "needsCount": 8,
+      "tasksCount": 0,
+      "error": null
+    },
+    {
+      "sectionId": "sales",
+      "title": "Sales",
+      "ok": true,
+      "seconds": 59.041,
+      "needsCount": 8,
+      "tasksCount": 0,
+      "error": null
+    },
+    {
+      "sectionId": "analytics",
+      "title": "Analytics",
+      "ok": true,
+      "seconds": 58.818,
+      "needsCount": 8,
+      "tasksCount": 0,
+      "error": null
+    },
+    {
+      "sectionId": "operations",
+      "title": "Operations",
+      "ok": true,
+      "seconds": 69.955,
+      "needsCount": 8,
+      "tasksCount": 0,
+      "error": null
+    }
+  ],
+  "coverStory": {
+    "ok": true,
+    "seconds": 45.237,
+    "error": null
+  },
+  "summary": {
+    "sectionsOk": 9,
+    "sectionsFailed": 0
+  }
+}

@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>IdeaShop — Platform Value + 10-Year Forecast</title>
+  <style>
+    :root{
+      --bg0:#06070a;
+      --bg1:#0a0f18;
+      --card:#0e1422;
+      --stroke:rgba(255,255,255,.10);
+      --stroke2:rgba(105,186,245,.35);
+      --txt:rgba(255,255,255,.92);
+      --muted:rgba(255,255,255,.70);
+      --muter:rgba(255,255,255,.55);
+      --blue:#69BAF5;
+      --good:#7CFFB2;
+      --warn:#FFD36E;
+      --bad:#FF6E8B;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --r:18px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      color:var(--txt);
+      background:
+        radial-gradient(900px 600px at 18% 10%, rgba(105,186,245,.20), transparent 60%),
+        radial-gradient(900px 600px at 85% 40%, rgba(105,186,245,.10), transparent 62%),
+        linear-gradient(180deg, var(--bg0), var(--bg1));
+      min-height:100vh;
+    }
+    .wrap{max-width:1180px;margin:0 auto;padding:26px 18px 34px}
+    .topbar{
+      display:flex; gap:14px; align-items:center; justify-content:space-between; flex-wrap:wrap;
+      margin-bottom:14px;
+    }
+    .brand{display:flex; gap:12px; align-items:center;}
+    .logo{
+      width:44px;height:44px;border-radius:14px;
+      background: radial-gradient(18px 18px at 30% 25%, rgba(255,255,255,.9), rgba(255,255,255,.15) 60%, transparent 62%),
+                  radial-gradient(24px 24px at 65% 70%, rgba(105,186,245,.85), rgba(105,186,245,.10) 65%, transparent 67%),
+                  linear-gradient(180deg, rgba(105,186,245,.25), rgba(255,255,255,.06));
+      border:1px solid var(--stroke2);
+      box-shadow: var(--shadow);
+    }
+    h1{margin:0;font-size:20px;letter-spacing:.2px}
+    .subtitle{margin:2px 0 0;color:var(--muted);font-size:12.5px;line-height:1.35}
+    .actions{display:flex;gap:10px;align-items:center}
+    .btn{
+      cursor:pointer;
+      border:1px solid var(--stroke2);
+      background:rgba(105,186,245,.14);
+      color:var(--txt);
+      padding:10px 12px;border-radius:12px;
+      font-weight:700;font-size:12.5px;
+    }
+    .btn.secondary{
+      border:1px solid var(--stroke);
+      background:rgba(255,255,255,.06);
+      font-weight:600;
+    }
+    .pillrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+    .pill{
+      font-size:12px; color:var(--txt);
+      border:1px solid var(--stroke2);
+      background:rgba(105,186,245,.10);
+      padding:7px 10px;border-radius:999px;
+    }
+    .pill b{color:var(--blue)}
+    .grid{
+      display:grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap:14px;
+      margin-top:10px;
+    }
+    @media (max-width:980px){ .grid{grid-template-columns:1fr} }
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border:1px solid var(--stroke);
+      border-radius: var(--r);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .cardHead{
+      padding:14px 14px 12px;
+      display:flex; align-items:flex-start; justify-content:space-between; gap:12px;
+      border-bottom:1px solid rgba(255,255,255,.06);
+      background: linear-gradient(180deg, rgba(105,186,245,.10), transparent);
+    }
+    .cardTitle{font-size:14px;margin:0}
+    .cardNote{margin:4px 0 0;color:var(--muted);font-size:12.5px;line-height:1.35}
+    .cardBody{padding:14px}
+    .kpis{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:10px;
+    }
+    @media (max-width:560px){ .kpis{grid-template-columns:1fr} }
+    .kpi{
+      border:1px solid rgba(105,186,245,.22);
+      background: rgba(0,0,0,.22);
+      border-radius:16px;
+      padding:12px;
+    }
+    .kpi .label{font-size:12px;color:var(--muted)}
+    .kpi .value{font-size:18px;margin-top:6px;font-weight:800;letter-spacing:.2px}
+    .kpi .sub{font-size:12px;color:var(--muter);margin-top:5px;line-height:1.3}
+    .kpi.good{border-color: rgba(124,255,178,.22)}
+    .kpi.warn{border-color: rgba(255,211,110,.22)}
+    .kpi.bad{border-color: rgba(255,110,139,.22)}
+    .divider{height:1px;background:rgba(255,255,255,.08);margin:12px 0}
+    .sliderGroup{display:flex;flex-direction:column;gap:12px}
+    .slider{
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(0,0,0,.20);
+      border-radius:16px;
+      padding:12px;
+    }
+    .sTop{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+    .sTop .name{font-weight:800;font-size:13.5px}
+    .sTop .val{
+      font-family: ui-monospace, Menlo, Monaco, Consolas, "Liberation Mono";
+      color:var(--blue); font-weight:800; font-size:12.5px
+    }
+    .hint{margin-top:6px;color:var(--muted);font-size:12px;line-height:1.35}
+    input[type="range"]{width:100%;margin-top:10px;accent-color: var(--blue);}
+    .insight{
+      border-left:3px solid var(--blue);
+      padding:10px 12px;
+      background: rgba(105,186,245,.08);
+      border-radius: 12px;
+      margin-top:10px;
+      color:var(--muted);
+      font-size:12.5px;
+      line-height:1.35;
+    }
+    .table{
+      width:100%;
+      border-collapse:collapse;
+      font-size:12.5px;
+      overflow:hidden;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.10);
+      margin-top:10px;
+    }
+    .table th,.table td{
+      padding:9px 10px;
+      border-bottom:1px solid rgba(255,255,255,.08);
+      vertical-align:top;
+      white-space:nowrap;
+    }
+    .table th{color:var(--muted);text-align:left;background:rgba(255,255,255,.04);font-weight:800}
+    .table tr:last-child td{border-bottom:none}
+    .mono{font-family: ui-monospace, Menlo, Monaco, Consolas, "Liberation Mono";}
+    .small{font-size:12px;color:var(--muted);line-height:1.35}
+    .footer{
+      margin-top:14px;
+      color:rgba(255,255,255,.55);
+      font-size:12px;
+      display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;
+    }
+    .tag{
+      border:1px solid rgba(105,186,245,.25);
+      background: rgba(105,186,245,.08);
+      padding:6px 10px;border-radius:999px;
+      color:rgba(255,255,255,.82);
+    }
+    .muted{color:var(--muted)}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <h1>IdeaShop — Platform Value (Sum of Ideas) + 10-Year Forecast</h1>
+          <div class="subtitle">
+            Model assumes workers are compensated primarily with <span class="mono">equity</span> → value compounds,
+            but dilution reduces any single holder’s share. This is a decision tool, not a valuation report.
+          </div>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn secondary" id="resetBtn">Reset to recommended</button>
+        <button class="btn" id="printBtn">Print / Save PDF</button>
+      </div>
+    </div>
+
+    <div class="pillrow">
+      <div class="pill">Project: <b>IdeaShop</b></div>
+      <div class="pill">Core rule: <b>Total Value = Ideas × Avg Idea Value × Platform Modifier</b></div>
+      <div class="pill">Compensation: <b>Equity (dilution modeled)</b></div>
+      <div class="pill">Forecast: <b>10 years</b></div>
+    </div>
+
+    <div class="grid">
+      <!-- LEFT: Results -->
+      <div class="card">
+        <div class="cardHead">
+          <div>
+            <div class="cardTitle">Top-line Outlook</div>
+            <div class="cardNote">
+              “Platform modifier” represents network effects, governance, agent automation, and standardization increasing each idea’s realized value.
+            </div>
+          </div>
+          <div class="tag mono" id="runId"></div>
+        </div>
+        <div class="cardBody">
+          <div class="kpis">
+            <div class="kpi" id="kpiNow">
+              <div class="label">Current Platform Value (sum model)</div>
+              <div class="value" id="platformNow">$—</div>
+              <div class="sub" id="platformNowExplain">—</div>
+            </div>
+            <div class="kpi" id="kpiIdeas">
+              <div class="label">Ideas on Platform</div>
+              <div class="value" id="ideasNow">—</div>
+              <div class="sub" id="ideasNowExplain">—</div>
+            </div>
+            <div class="kpi" id="kpiAvg">
+              <div class="label">Avg Value per Idea</div>
+              <div class="value" id="avgNow">$—</div>
+              <div class="sub" id="avgNowExplain">—</div>
+            </div>
+            <div class="kpi" id="kpiMod">
+              <div class="label">Platform Modifier</div>
+              <div class="value" id="modNow">—×</div>
+              <div class="sub" id="modNowExplain">—</div>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="kpis">
+            <div class="kpi" id="kpi10">
+              <div class="label">Year 10 Platform Value</div>
+              <div class="value" id="platformY10">$—</div>
+              <div class="sub" id="platformY10Explain">—</div>
+            </div>
+            <div class="kpi" id="kpiOwner">
+              <div class="label">Optional: Founder Share Value (after dilution)</div>
+              <div class="value" id="founderY10">$—</div>
+              <div class="sub" id="founderY10Explain">—</div>
+            </div>
+          </div>
+
+          <div class="insight" id="honestTake"><b>Honest take:</b> —</div>
+
+          <table class="table" id="forecastTable">
+            <thead>
+              <tr>
+                <th>Year</th>
+                <th>Ideas</th>
+                <th>Avg / Idea</th>
+                <th>Modifier</th>
+                <th>Total Value</th>
+                <th class="muted">Founder %</th>
+                <th class="muted">Founder Value</th>
+              </tr>
+            </thead>
+            <tbody id="forecastBody"></tbody>
+          </table>
+
+          <div class="footer">
+            <div class="small">
+              Key compounding loop: <span class="mono">more ideas</span> × <span class="mono">higher idea success rate</span> × <span class="mono">platform modifier</span>,
+              balanced against <span class="mono">dilution</span>.
+            </div>
+            <div class="small">local-only • v2</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Sliders -->
+      <div class="card">
+        <div class="cardHead">
+          <div>
+            <div class="cardTitle">Controls</div>
+            <div class="cardNote">Defaults are set to a “serious but not fantasy” path for IdeaShop. Crank them to see upside/downside.</div>
+          </div>
+        </div>
+        <div class="cardBody">
+          <div class="sliderGroup" id="sliders"></div>
+
+          <div class="divider"></div>
+
+          <div class="small">
+            <b class="mono">Notes on equity compensation:</b><br/>
+            • Paying contributors in stock reduces cash burn (good) but increases dilution (real).<br/>
+            • If agents + structure truly increase execution success, the platform modifier and avg idea value rise together.<br/>
+            • This model treats “idea value” as a blended expected value (some fail, some hit).
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+(() => {
+  const $ = (sel) => document.querySelector(sel);
+  const fmtMoney = (n) => {
+    const sign = n < 0 ? "-" : "";
+    n = Math.abs(n);
+    if (n >= 1e12) return sign + "$" + (n/1e12).toFixed(2) + "T";
+    if (n >= 1e9)  return sign + "$" + (n/1e9).toFixed(2) + "B";
+    if (n >= 1e6)  return sign + "$" + (n/1e6).toFixed(2) + "M";
+    return sign + "$" + n.toLocaleString(undefined,{maximumFractionDigits:0});
+  };
+  const clamp = (v,a,b)=>Math.min(b,Math.max(a,v));
+  const uid = () => Math.random().toString(16).slice(2,10);
+
+  // Sliders (requested + forecast)
+  const sliders = [
+    // Core platform sum model
+    {
+      id:"ideas", name:"Ideas on Platform (now)", min:20, max:20000, step:10, value:240,
+      fmt:(v)=>v.toLocaleString(),
+      hint:"Total company value is the sum total of all idea values (modeled as count × average × platform modifier)."
+    },
+    {
+      id:"avgValue", name:"Average Value per Idea (now)", min:5000, max:2000000, step:5000, value:150000,
+      fmt:(v)=>fmtMoney(v),
+      hint:"This is expected value per idea (some fail, some hit). If your structure increases execution, this rises."
+    },
+    {
+      id:"modifier", name:"Platform Modifier (now)", min:0.6, max:3.0, step:0.05, value:1.25,
+      fmt:(v)=>v.toFixed(2)+"×",
+      hint:"Represents IdeaShop raising each idea’s realized value via standard branches, needs/tasks, code maps, governance, and agents."
+    },
+
+    // Equity compensation reality
+    {
+      id:"founderPct", name:"Founder Ownership % (starting)", min:10, max:90, step:1, value:45,
+      fmt:(v)=>v.toFixed(0)+"%",
+      hint:"Starting ownership before future dilution (talent pool, contributors paid in stock, etc.)."
+    },
+    {
+      id:"dilution", name:"Annual Dilution (equity compensation)", min:0, max:25, step:0.5, value:8.0,
+      fmt:(v)=>v.toFixed(1)+"%",
+      hint:"If workers are paid in stock, expect dilution. 5–12%/year is common in aggressive build phases."
+    },
+
+    // 10-year forecast controls
+    {
+      id:"ideaGrowth", name:"Ideas Growth / Year", min:0, max:70, step:1, value:22,
+      fmt:(v)=>v.toFixed(0)+"%",
+      hint:"How fast the platform’s total idea count grows (acquisition + creation)."
+    },
+    {
+      id:"avgGrowth", name:"Avg Idea Value Growth / Year", min:-10, max:35, step:1, value:10,
+      fmt:(v)=>v.toFixed(0)+"%",
+      hint:"Represents platform learning, better blueprints, better agents, and higher success rates over time."
+    },
+    {
+      id:"modDrift", name:"Modifier Drift / Year", min:-8, max:15, step:0.5, value:2.0,
+      fmt:(v)=>v.toFixed(1)+"%",
+      hint:"If IdeaShop becomes the standard OS, the platform premium increases. If competitors commoditize it, it may decline."
+    },
+    {
+      id:"years", name:"Forecast Length", min:5, max:10, step:1, value:10,
+      fmt:(v)=>v.toFixed(0)+" years",
+      hint:"Adjust horizon. (You asked for 10; this lets you preview shorter horizons too.)"
+    }
+  ];
+
+  const initial = sliders.reduce((a,s)=> (a[s.id]=s.value, a), {});
+
+  function state(){
+    const s = {};
+    sliders.forEach(x => s[x.id] = Number(x.value));
+    return s;
+  }
+
+  function platformValue(ideas, avgValue, modifier){
+    return ideas * avgValue * modifier;
+  }
+
+  function computeForecast(s){
+    const years = Math.round(s.years);
+
+    let ideas = s.ideas;
+    let avg = s.avgValue;
+    let mod = s.modifier;
+
+    let founderPct = s.founderPct / 100;
+    const dilution = s.dilution / 100;
+
+    const rows = [];
+    for (let y=0; y<=years; y++){
+      const total = platformValue(ideas, avg, mod);
+
+      rows.push({
+        year: y,
+        ideas: Math.round(ideas),
+        avg,
+        mod,
+        total,
+        founderPct,
+        founderVal: total * founderPct
+      });
+
+      // step
+      ideas = ideas * (1 + s.ideaGrowth/100);
+      avg   = avg   * (1 + s.avgGrowth/100);
+      mod   = mod   * (1 + s.modDrift/100);
+
+      // apply dilution (founder share shrinks)
+      founderPct = founderPct * (1 - dilution);
+
+      // caps so it doesn’t go silly visually
+      mod = clamp(mod, 0.35, 5.0);
+      ideas = clamp(ideas, 1, 2000000);
+      avg = clamp(avg, 1000, 10000000);
+    }
+    return rows;
+  }
+
+  function honestTake(s, nowVal, y10Val){
+    const lines = [];
+
+    if (s.modifier < 1.0) {
+      lines.push("Right now your platform modifier is < 1×, which implies the platform adds little value beyond being a list of projects.");
+    } else if (s.modifier < 1.4) {
+      lines.push("Your modifier is in a believable early range. To push it higher: make branches + needs/tasks actually reduce time-to-MVP.");
+    } else {
+      lines.push("High modifier means IdeaShop is meaningfully improving outcomes. That requires repeatable ‘execution wins,’ not just UI polish.");
+    }
+
+    if (s.dilution >= 12) {
+      lines.push("Paying workers in equity at high dilution will demand strong governance (who earns what, why, and with what acceptance criteria).");
+    } else if (s.dilution <= 4) {
+      lines.push("Low dilution is great, but only realistic if you limit contributors or compensate with cash/contracting instead of heavy equity.");
+    } else {
+      lines.push("Dilution looks realistic for a build phase. Keep it tied to measurable outputs (needs → tasks → acceptance criteria).");
+    }
+
+    if (s.ideaGrowth < 10) lines.push("Idea count growth is modest. That’s fine if your goal is ‘fewer ideas, higher execution quality.’");
+    if (s.ideaGrowth > 35) lines.push("Very high idea growth usually breaks quality unless your agents + structure are extremely mature.");
+
+    const ratio = y10Val / Math.max(nowVal, 1);
+    if (ratio < 3) lines.push("Your 10-year multiple is low—either growth is conservative or modifier/value per idea isn’t compounding.");
+    if (ratio > 50) lines.push("Your 10-year multiple is extremely high—possible, but assumes both idea quality and platform premium compound hard.");
+
+    return lines.join(" ");
+  }
+
+  // ---------- Render ----------
+  const slidersEl = $("#sliders");
+  const forecastBody = $("#forecastBody");
+
+  function renderSliders(){
+    slidersEl.innerHTML = "";
+    sliders.forEach(sl => {
+      const el = document.createElement("div");
+      el.className = "slider";
+      el.innerHTML = `
+        <div class="sTop">
+          <div class="name">${sl.name}</div>
+          <div class="val mono" id="v_${sl.id}">${sl.fmt(Number(sl.value))}</div>
+        </div>
+        <div class="hint">${sl.hint}</div>
+        <input type="range" min="${sl.min}" max="${sl.max}" step="${sl.step}" value="${sl.value}" data-id="${sl.id}">
+      `;
+      const inp = el.querySelector("input");
+      inp.addEventListener("input", (e) => {
+        const id = e.target.getAttribute("data-id");
+        const s = sliders.find(x=>x.id===id);
+        s.value = Number(e.target.value);
+        $("#v_"+id).textContent = s.fmt(Number(s.value));
+        renderAll();
+      });
+      slidersEl.appendChild(el);
+    });
+  }
+
+  function paintKpi(el, mode){
+    el.classList.remove("good","warn","bad");
+    el.classList.add(mode);
+  }
+
+  function renderForecast(rows){
+    forecastBody.innerHTML = "";
+    rows.forEach(r => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td class="mono">${r.year}</td>
+        <td>${r.ideas.toLocaleString()}</td>
+        <td>${fmtMoney(r.avg)}</td>
+        <td class="mono">${r.mod.toFixed(2)}×</td>
+        <td><b>${fmtMoney(r.total)}</b></td>
+        <td class="muted mono">${(r.founderPct*100).toFixed(1)}%</td>
+        <td class="muted">${fmtMoney(r.founderVal)}</td>
+      `;
+      forecastBody.appendChild(tr);
+    });
+  }
+
+  function renderAll(){
+    const s = state();
+    const now = platformValue(s.ideas, s.avgValue, s.modifier);
+
+    const rows = computeForecast(s);
+    const yN = rows[rows.length-1];
+    const y10 = yN.total;
+
+    // KPIs
+    $("#platformNow").textContent = fmtMoney(now);
+    $("#platformNowExplain").textContent =
+      `${s.ideas.toLocaleString()} ideas × ${fmtMoney(s.avgValue)} avg × ${s.modifier.toFixed(2)}× modifier`;
+
+    $("#ideasNow").textContent = s.ideas.toLocaleString();
+    $("#ideasNowExplain").textContent = `Growth slider controls future: ${s.ideaGrowth.toFixed(0)}%/yr`;
+
+    $("#avgNow").textContent = fmtMoney(s.avgValue);
+    $("#avgNowExplain").textContent = `Avg value growth: ${s.avgGrowth.toFixed(0)}%/yr`;
+
+    $("#modNow").textContent = s.modifier.toFixed(2) + "×";
+    $("#modNowExplain").textContent = `Modifier drift: ${s.modDrift.toFixed(1)}%/yr`;
+
+    $("#platformY10").textContent = fmtMoney(y10);
+    $("#platformY10Explain").textContent = `Year ${yN.year} • ideas ${yN.ideas.toLocaleString()} • modifier ${yN.mod.toFixed(2)}×`;
+
+    $("#founderY10").textContent = fmtMoney(yN.founderVal);
+    $("#founderY10Explain").textContent =
+      `Start ${s.founderPct.toFixed(0)}% • dilute ${s.dilution.toFixed(1)}%/yr → Year ${yN.year} ${(yN.founderPct*100).toFixed(1)}%`;
+
+    // Color coding
+    const nowMode = now >= 5e9 ? "good" : now >= 2e8 ? "warn" : "bad";
+    const y10Mode = y10 >= 5e10 ? "good" : y10 >= 3e9 ? "warn" : "bad";
+    paintKpi($("#kpiNow"), nowMode);
+    paintKpi($("#kpiIdeas"), s.ideas >= 5000 ? "good" : s.ideas >= 500 ? "warn" : "bad");
+    paintKpi($("#kpiAvg"), s.avgValue >= 500000 ? "good" : s.avgValue >= 120000 ? "warn" : "bad");
+    paintKpi($("#kpiMod"), s.modifier >= 1.8 ? "good" : s.modifier >= 1.1 ? "warn" : "bad");
+    paintKpi($("#kpi10"), y10Mode);
+    paintKpi($("#kpiOwner"), (yN.founderPct*100) >= 20 ? "good" : (yN.founderPct*100) >= 10 ? "warn" : "bad");
+
+    // Honest take
+    $("#honestTake").innerHTML = `<b>Honest take:</b> ${honestTake(s, now, y10)}`;
+
+    // Table
+    renderForecast(rows);
+
+    // Run tag
+    $("#runId").textContent = `RUN:${new Date().toISOString().slice(0,19)}Z • ${uid()}`;
+  }
+
+  $("#printBtn").addEventListener("click", () => window.print());
+  $("#resetBtn").addEventListener("click", () => {
+    sliders.forEach(sl => sl.value = initial[sl.id]);
+    renderSliders();
+    renderAll();
+  });
+
+  renderSliders();
+  renderAll();
+})();
+</script>
+</body>
+</html>

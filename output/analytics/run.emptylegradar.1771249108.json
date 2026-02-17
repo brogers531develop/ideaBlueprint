@@ -1,0 +1,101 @@
+{
+  "runId": "run.emptylegradar.1771249108",
+  "idea": "EmptyLegRadar",
+  "mode": "openai",
+  "model": "unknown",
+  "startedAt": "2026-02-16T13:38:28Z",
+  "finishedAt": "2026-02-16T13:48:53Z",
+  "totalSeconds": 624.552,
+  "sections": [
+    {
+      "sectionId": "projectManagement",
+      "title": "Project Management",
+      "ok": true,
+      "seconds": 68.31,
+      "needsCount": 8,
+      "tasksCount": 0,
+      "error": null
+    },
+    {
+      "sectionId": "infrastructure",
+      "title": "Infrastructure",
+      "ok": true,
+      "seconds": 51.675,
+      "needsCount": 8,
+      "tasksCount": 0,
+      "error": null
+    },
+    {
+      "sectionId": "product",
+      "title": "Product",
+      "ok": true,
+      "seconds": 71.999,
+      "needsCount": 8,
+      "tasksCount": 0,
+      "error": null
+    },
+    {
+      "sectionId": "finance",
+      "title": "Finance",
+      "ok": true,
+      "seconds": 52.979,
+      "needsCount": 8,
+      "tasksCount": 0,
+      "error": null
+    },
+    {
+      "sectionId": "legal",
+      "title": "Legal",
+      "ok": true,
+      "seconds": 61.409,
+      "needsCount": 8,
+      "tasksCount": 0,
+      "error": null
+    },
+    {
+      "sectionId": "marketing",
+      "title": "Marketing",
+      "ok": true,
+      "seconds": 75.332,
+      "needsCount": 8,
+      "tasksCount": 0,
+      "error": null
+    },
+    {
+      "sectionId": "sales",
+      "title": "Sales",
+      "ok": true,
+      "seconds": 69.616,
+      "needsCount": 8,
+      "tasksCount": 0,
+      "error": null
+    },
+    {
+      "sectionId": "analytics",
+      "title": "Analytics",
+      "ok": true,
+      "seconds": 64.861,
+      "needsCount": 8,
+      "tasksCount": 0,
+      "error": null
+    },
+    {
+      "sectionId": "operations",
+      "title": "Operations",
+      "ok": true,
+      "seconds": 58.411,
+      "needsCount": 8,
+      "tasksCount": 0,
+      "error": null
+    }
+  ],
+  "coverStory": {
+    "ok": true,
+    "seconds": 49.958,
+    "error": null
+  },
+  "summary": {
+    "sectionsOk": 9,
+    "sectionsFailed": 0
+  }
+}

@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>WingShareClub — Mock Business Feature</title>
+
+<style>
+  /* =========================
+     WingShareClub Brand + Themes
+     ========================= */
+  :root{
+    --brand-blue:#2f7dff;
+    --brand-blue2:#4da3ff;
+    --brand-gold:#c9a24e;
+
+    /* WingShareClub palette (fintech + aviation) */
+    --ws-ink:#0b0f19;
+    --ws-slate:#182235;
+    --ws-mint:#22c55e;
+    --ws-amber:#f59e0b;
+
+    --radius:16px;
+    --shadow: 0 14px 40px rgba(0,0,0,.08);
+
+    /* Light */
+    --bg:#f7f8fb;
+    --panel:#ffffff;
+    --panel2:#f2f4f8;
+    --text:#101522;
+    --muted:#5a657a;
+    --line:rgba(16,21,34,.12);
+    --heroGrad:
+      radial-gradient(1000px 520px at 18% 18%, rgba(47,125,255,.18), transparent 60%),
+      radial-gradient(900px 520px at 82% 30%, rgba(34,197,94,.10), transparent 55%),
+      radial-gradient(900px 520px at 65% 72%, rgba(201,162,78,.14), transparent 60%),
+      linear-gradient(180deg, #ffffff, #f6f7fb);
+  }
+
+  html[data-theme="dark"]{
+    --bg:#0f1115;
+    --panel:#141a24;
+    --panel2:#0f141d;
+    --text:#eaf0f7;
+    --muted:#9aa3ad;
+    --line:rgba(255,255,255,.10);
+    --shadow: 0 18px 55px rgba(0,0,0,.35);
+    --heroGrad:
+      radial-gradient(1000px 540px at 18% 18%, rgba(77,163,255,.17), transparent 60%),
+      radial-gradient(900px 540px at 82% 30%, rgba(34,197,94,.10), transparent 55%),
+      radial-gradient(900px 540px at 65% 72%, rgba(201,162,78,.14), transparent 60%),
+      linear-gradient(180deg, #111520, #0f1115);
+  }
+
+  *{ box-sizing:border-box; }
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+    line-height:1.65;
+  }
+  .wrap{ max-width:980px; margin:0 auto; padding:22px 18px 70px; }
+
+  /* =========================
+     Utility Bar
+     ========================= */
+  .utility{
+    display:flex; align-items:center; justify-content:space-between; gap:14px;
+    position:sticky; top:0; z-index:50;
+    padding:10px 0;
+    backdrop-filter: blur(10px);
+    background: color-mix(in srgb, var(--bg) 80%, transparent);
+    border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+  }
+  .util-left{ display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+  .pill{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:7px 10px;
+    border-radius:999px;
+    border:1px solid var(--line);
+    background: color-mix(in srgb, var(--panel) 92%, transparent);
+    font-size:12px;
+    color:var(--muted);
+  }
+  .dot{
+    width:8px;height:8px;border-radius:50%;
+    background: var(--ws-mint);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--ws-mint) 20%, transparent);
+  }
+  .util-right{ display:flex; align-items:center; gap:10px; }
+  .btn{
+    border:1px solid var(--line);
+    background:var(--panel);
+    color:var(--text);
+    padding:9px 12px;
+    border-radius:12px;
+    font-size:13px;
+    cursor:pointer;
+    transition: transform .12s ease, box-shadow .12s ease, background .12s ease;
+    box-shadow: 0 8px 22px rgba(0,0,0,.05);
+  }
+  .btn:hover{ transform: translateY(-1px); box-shadow: 0 14px 30px rgba(0,0,0,.10); }
+  .btn.primary{
+    border-color: color-mix(in srgb, var(--brand-blue) 60%, var(--line));
+    background: linear-gradient(180deg, color-mix(in srgb, var(--brand-blue2) 22%, var(--panel)), var(--panel));
+  }
+
+  /* =========================
+     Masthead (Forbes-style)
+     ========================= */
+  .masthead{
+    margin-top:20px;
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    padding:18px 0;
+    display:flex; align-items:flex-end; justify-content:space-between; gap:18px;
+  }
+  .mast-left{ display:flex; flex-direction:column; gap:6px; }
+  .brandline{
+    display:flex; align-items:center; gap:10px;
+    font-size:12px;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--muted);
+  }
+  .forbes{
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight:700;
+    font-size:46px;
+    line-height:1;
+    letter-spacing:-0.02em;
+  }
+  .forbes span{ color: var(--brand-gold); }
+  .mast-right{
+    text-align:right;
+    font-size:12px;
+    color:var(--muted);
+    line-height:1.4;
+  }
+
+  /* =========================
+     Hero
+     ========================= */
+  .hero{
+    margin-top:20px;
+    background:var(--heroGrad);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    overflow:hidden;
+    box-shadow: var(--shadow);
+  }
+  .hero-inner{
+    display:grid;
+    grid-template-columns: 1.18fr .82fr;
+    gap:18px;
+    padding:26px 26px 24px;
+  }
+  @media (max-width:860px){
+    .hero-inner{ grid-template-columns:1fr; }
+    .masthead{ flex-direction:column; align-items:flex-start; }
+    .mast-right{ text-align:left; }
+  }
+
+  .kicker{
+    display:inline-flex; align-items:center; gap:10px;
+    font-size:12px; text-transform:uppercase; letter-spacing:.16em;
+    color:var(--muted);
+  }
+  .kicker b{ color: var(--ws-mint); letter-spacing:.1em; }
+
+  .headline{
+    font-family: Georgia, "Times New Roman", serif;
+    font-size:44px;
+    line-height:1.12;
+    margin:10px 0 12px;
+    letter-spacing:-0.02em;
+  }
+  .deck{
+    font-size:18px;
+    color:var(--muted);
+    margin:0 0 12px;
+  }
+  .meta{ display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
+  .tag{
+    font-size:12px;
+    padding:6px 10px;
+    border-radius:999px;
+    border:1px solid var(--line);
+    background: color-mix(in srgb, var(--panel) 92%, transparent);
+    color:var(--muted);
+  }
+
+  /* Cover Art */
+  .coverArt{
+    border:1px solid var(--line);
+    border-radius:14px;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--panel) 88%, transparent), var(--panel2));
+    padding:16px;
+    position:relative;
+    overflow:hidden;
+    min-height: 320px;
+  }
+  .coverArt:before{
+    content:"";
+    position:absolute; inset:-2px;
+    background:
+      radial-gradient(520px 260px at 18% 25%, rgba(34,197,94,.20), transparent 62%),
+      radial-gradient(520px 260px at 78% 35%, rgba(77,163,255,.22), transparent 62%),
+      radial-gradient(520px 260px at 55% 78%, rgba(201,162,78,.18), transparent 64%);
+    opacity:.9;
+    pointer-events:none;
+  }
+  .coverArt-inner{
+    position:relative;
+    height:100%;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    gap:12px;
+  }
+  .logoRow{ display:flex; align-items:center; gap:10px; }
+  .logo{
+    width:46px; height:46px;
+    border-radius:12px;
+    border:1px solid var(--line);
+    background: color-mix(in srgb, var(--panel) 90%, transparent);
+    display:grid; place-items:center;
+    overflow:hidden;
+  }
+  .logo img{ width:100%; height:100%; object-fit:cover; display:none; }
+  .logoFallback{
+    font-weight:900;
+    letter-spacing:-0.04em;
+    color: var(--ws-mint);
+    font-size: 18px;
+  }
+  .logoTitle{ display:flex; flex-direction:column; line-height:1.1; }
+  .logoTitle .name{ font-weight:900; font-size:14px; }
+  .logoTitle .sub{ font-size:12px; color:var(--muted); }
+
+  .coverCallouts{ display:grid; gap:10px; }
+  .callout{
+    padding:10px 12px;
+    border-radius:14px;
+    border:1px solid var(--line);
+    background: color-mix(in srgb, var(--panel) 92%, transparent);
+    font-size:13px;
+    color:var(--muted);
+  }
+  .callout b{ color:var(--text); }
+
+  /* =========================
+     Body Layout
+     ========================= */
+  .body{
+    margin-top:26px;
+    display:grid;
+    grid-template-columns: 1.25fr .75fr;
+    gap:20px;
+    align-items:start;
+  }
+  @media (max-width:980px){ .body{ grid-template-columns:1fr; } }
+
+  .card{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    box-shadow: 0 12px 36px rgba(0,0,0,.06);
+    padding:20px;
+  }
+
+  .lead{
+    font-family: Georgia, "Times New Roman", serif;
+    font-size:18px;
+    color: color-mix(in srgb, var(--text) 92%, var(--muted));
+  }
+  .section h2{
+    font-family: Georgia, "Times New Roman", serif;
+    font-size:26px;
+    margin:18px 0 10px;
+    letter-spacing:-0.01em;
+  }
+  .section p{
+    margin:10px 0;
+    color: color-mix(in srgb, var(--text) 92%, var(--muted));
+  }
+
+  /* Pull Quotes (subtle fade-in) */
+  .pullquote{
+    margin:22px 0;
+    padding:14px 16px;
+    border-left:3px solid var(--ws-mint);
+    border-radius:12px;
+    background: linear-gradient(180deg,
+      color-mix(in srgb, var(--panel) 92%, transparent),
+      color-mix(in srgb, var(--panel2) 92%, transparent)
+    );
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-size:22px;
+
+    opacity:0;
+    transform: translateY(10px);
+    transition: opacity .7s ease, transform .7s ease;
+  }
+  .pullquote.in{ opacity:1; transform: translateY(0); }
+
+  /* Sidebar */
+  .sidebar .miniTitle{
+    font-size:12px;
+    text-transform:uppercase;
+    letter-spacing:.14em;
+    color:var(--muted);
+    margin-bottom:10px;
+  }
+  .numbersGrid{
+    display:grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap:12px;
+  }
+  .kpi{
+    padding:12px;
+    border-radius:14px;
+    border:1px solid var(--line);
+    background: color-mix(in srgb, var(--panel) 92%, transparent);
+  }
+  .kpi .value{
+    font-weight:900;
+    font-size:18px;
+    color: var(--ws-mint);
+    letter-spacing:-0.02em;
+    line-height:1.15;
+  }
+  .kpi .label{
+    font-size:12px;
+    color:var(--muted);
+    margin-top:6px;
+    line-height:1.2;
+  }
+  .note{
+    margin-top:14px;
+    padding:12px;
+    border-radius:14px;
+    border:1px dashed color-mix(in srgb, var(--line) 85%, transparent);
+    background: color-mix(in srgb, var(--panel2) 85%, transparent);
+    color:var(--muted);
+    font-size:12px;
+  }
+  .disclaimer{
+    margin-top:18px;
+    font-size:12px;
+    color:var(--muted);
+    border-top:1px solid var(--line);
+    padding-top:14px;
+  }
+
+  /* Print */
+  @media print{
+    .utility{ display:none !important; }
+    body{ background:white !important; }
+    .card, .hero{ box-shadow:none !important; }
+    .wrap{ padding:0; max-width:100%; }
+  }
+</style>
+</head>
+
+<body>
+<div class="wrap">
+
+  <!-- Utility Bar -->
+  <div class="utility">
+    <div class="util-left">
+      <div class="pill"><span class="dot"></span>FICTIONAL COVER STORY • Not Real Reporting</div>
+      <div class="pill">WingShareClub • Press / Cover Feature</div>
+      <div class="pill">Run report: output/run.wingshareclub.1771251083.json</div>
+    </div>
+    <div class="util-right">
+      <button class="btn" id="themeBtn" title="Toggle theme">Light/Dark</button>
+      <button class="btn primary" id="printBtn" title="Print / Save PDF">Print / Save PDF</button>
+    </div>
+  </div>
+
+  <!-- Masthead -->
+  <div class="masthead">
+    <div class="mast-left">
+      <div class="brandline">FEATURES • <span style="color:var(--ws-mint);font-weight:800;">BUSINESS</span> • CLUB OPERATIONS</div>
+      <div class="forbes">Forbes<span>™</span> <span style="font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.12em;margin-left:10px;">(MOCK)</span></div>
+    </div>
+    <div class="mast-right">
+      <div><b>By:</b> Fictional Cover Story Staff</div>
+      <div><b>Date:</b> February 16, 2026</div>
+      <div style="margin-top:6px;">Ledger • Credits • Disputes • Membership Ops</div>
+    </div>
+  </div>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="kicker"><b>Cover Story</b> / business-magazine-feature</div>
+        <h1 class="headline">WingShareClub’s 240-Hour Bet: Brian Rogers Wants To Make Jet Memberships Feel Like Fintech</h1>
+        <p class="deck">
+          In this clearly fictional cover story, a first-time founder sketches a ledger-driven platform for private-aviation clubs—where credits,
+          perks, and blackout dates behave less like spreadsheets and more like bank statements.
+        </p>
+
+        <div class="meta">
+          <span class="tag">Fictional valuation: <b>$500,000</b></span>
+          <span class="tag">Build hours planned: <b>240</b></span>
+          <span class="tag">Contributors: <b>1</b></span>
+          <span class="tag">MVP: <b>wallet • requests • ledger • disputes</b></span>
+        </div>
+      </div>
+
+      <aside class="coverArt">
+        <div class="coverArt-inner">
+          <div class="logoRow">
+            <div class="logo" title="WingShareClub Logo">
+              <img id="brandLogo" alt="WingShareClub Logo" />
+              <div id="logoFallback" class="logoFallback">WSC</div>
+            </div>
+            <div class="logoTitle">
+              <div class="name">WingShareClub</div>
+              <div class="sub">Membership Ledger • Fintech-Style Clarity</div>
+            </div>
+          </div>
+
+          <div class="coverCallouts">
+            <div class="callout"><b>Wallet-grade transparency:</b> credits + perks behave like statements.</div>
+            <div class="callout"><b>Disputes as data:</b> case files, not chat threads.</div>
+            <div class="callout"><b>Scale via auditability:</b> if you can’t audit it, you can’t grow it.</div>
+          </div>
+
+          <div class="callout" style="border-color: color-mix(in srgb, var(--brand-gold) 55%, var(--line));">
+            <b>Editor’s Note:</b> Fictional profile. Not affiliated with Forbes or any publication.
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Body -->
+  <div class="body">
+
+    <main class="card">
+      <p class="lead">
+        Brian Rogers didn’t set out to “disrupt” private aviation. He set out to stop the arguments. In membership-based jet access,
+        value is traded in credits, favors, upgrades, and exceptions. The more successful a club becomes, the more its operations
+        start to resemble a high-stakes accounting problem: Who has how many credits? Which perks apply on which dates?
+        What happens when a booking changes midstream?
+        WingShareClub is his attempt to turn that back office into a clean ledger system that can scale.
+        With a fictional valuation of $500,000 and 240 build-hours on the clock, the thesis is simple:
+        <b>if you can’t audit it, you can’t grow it.</b>
+      </p>
+
+      <div class="pullquote">“If it’s not auditable, it’s not scalable.”</div>
+
+      <section class="section">
+        <h2>The Spreadsheet Economy Of Private-Aviation Clubs</h2>
+        <p>
+          In WingShareClub’s telling, the membership market is less about airplanes than policies: blackout dates,
+          rolling credit expirations, peak multipliers, and referral incentives that don’t map neatly to cash.
+          The pitch is that clubs aren’t failing on demand—they’re failing on clarity.
+        </p>
+        <p>
+          The core idea: treat membership value like a financial instrument, with a ledger that records credits earned,
+          spent, adjusted, disputed, and resolved—timestamped and role-audited.
+        </p>
+        <p>
+          WingShareClub isn’t trying to be a charter marketplace; it’s trying to be the operating system behind membership programs that already exist.
+        </p>
+      </section>
+
+      <div class="pullquote">“A membership credit is a promise. The ledger is where you prove you kept it.”</div>
+
+      <section class="section">
+        <h2>A Fintech Mindset For Flight Credits</h2>
+        <p>
+          The MVP is built around four verbs: <b>enroll, wallet, request, reconcile</b>.
+          Enrollment defines tiers and enforceable rules. The wallet shows balances like statements.
+          Booking requests move through eligibility checks, holds, and confirmation.
+          Reconciliation posts credit movements, adjustments, and disputes as first-class records.
+        </p>
+        <p>
+          The differentiator isn’t aesthetic—it’s whether a club can answer a member’s question in 30 seconds with a ledger entry,
+          not a phone call.
+        </p>
+      </section>
+
+      <section class="section">
+        <h2>The Build Plan: Governance First, Code Second</h2>
+        <p>
+          With one contributor and a limited hour budget, the roadmap prioritizes foundational choices:
+          API structure, database schema, and RBAC before premium UI.
+          Governance is part of the product—what’s policy vs. exception, and how changes are communicated.
+        </p>
+      </section>
+
+      <section class="section">
+        <h2>Infrastructure That Treats Disputes As First-Class Data</h2>
+        <p>
+          The database is the heart: memberships, plans, balances, booking requests, credit movements, disputes—preserving history.
+          Ledger systems don’t allow casual overwrites. Corrections post as new entries, not edits, so history is defensible.
+        </p>
+        <p>
+          Authentication and authorization are non-negotiable: admin changes need attribution, justification, and audit trails.
+          The bet is that software prevents disputes before they become refund conversations.
+        </p>
+      </section>
+
+      <div class="pullquote">“In private aviation, the customer isn’t just buying a seat—they’re buying certainty.”</div>
+
+      <section class="section">
+        <h2>Follow The Money: Dues, Upgrades, Referrals—and Controls</h2>
+        <p>
+          Credits behave like currency, and controls are guardrails: separation of duties, approval workflows for adjustments,
+          and reconciliation reporting tied to club policy.
+          The upside is trust. The downside of not doing this is familiar: ad hoc perks and disputes resolved by whoever answers first.
+        </p>
+      </section>
+
+      <section class="section">
+        <h2>Legal Reality Checks In A Regulated Neighborhood</h2>
+        <p>
+          Member terms must explicitly define credits, expirations, blackout rules, upgrades, and disputes—and clarify the platform’s role
+          versus operators/brokers. If WingShareClub succeeds, it won’t just digitize promises; it will force them to be precise.
+        </p>
+      </section>
+
+      <section class="section">
+        <h2>Marketing And Sales: Trust Narrative Over Hype</h2>
+        <p>
+          The buyer isn’t the traveler—it’s the club admin who wants fewer fires and the member who wants fewer surprises.
+          Positioning: <b>“Your membership program, reconciled.”</b>
+          Sales looks enterprise-lite: honest MVP, CRM discipline, and proof that wallet visibility + request workflow + accurate ledgers
+          reduce friction.
+        </p>
+      </section>
+
+      <section class="section">
+        <h2>Analytics And Operations: Measuring What Members Actually Feel</h2>
+        <p>
+          KPIs prioritize operational truth: booking cycle time, manual adjustment frequency, blackout friction, disputes per 100 bookings,
+          and time-to-resolution. Release processes must protect accounting flows; monitoring flags failed postings and stuck requests.
+        </p>
+      </section>
+
+      <div class="disclaimer">
+        <b>Disclaimer:</b> FICTIONAL STORY FOR CREATIVE/ILLUSTRATIVE PURPOSES ONLY. This is not real Forbes content, not real reporting,
+        and not a claim that WingShareClub or Brian Rogers exists or has any actual valuation, funding, customers, or regulatory status.
+        All details are invented.
+      </div>
+    </main>
+
+    <aside class="card sidebar">
+      <div class="miniTitle">Numbers That Matter</div>
+      <div class="numbersGrid">
+        <div class="kpi"><div class="value">$500,000</div><div class="label">Fictional valuation</div></div>
+        <div class="kpi"><div class="value">240</div><div class="label">Build hours planned</div></div>
+        <div class="kpi"><div class="value">1</div><div class="label">Contributors</div></div>
+        <div class="kpi"><div class="value">Wallet • Requests • Ledger • Disputes</div><div class="label">MVP focus</div></div>
+      </div>
+
+      <div class="note">
+        <b>Research notes (fictional):</b><br><br>
+        • MVP success hinges on strict scope: wallet + booking request workflow + immutable credit ledger.<br>
+        • Ledger schema should be append-only credit movements with attribution + RBAC for admin controls.<br>
+        • Terms must define credits, expirations, blackouts, upgrades, disputes, and platform role.<br>
+        • KPIs: booking cycle time, dispute rate, manual adjustments, utilization — correlated with retention.
+      </div>
+
+      <div class="note">
+        <b>Logo rule:</b> Put <code>WingShareClubLogo.png</code> (or .jpg/.jpeg/.webp) next to this HTML to auto-render the logo.
+        Otherwise it uses the “WSC” fallback.
+      </div>
+
+      <div class="note">
+        <b>Print tip:</b> Click <b>Print / Save PDF</b> → choose “Save as PDF”.
+      </div>
+    </aside>
+
+  </div>
+</div>
+
+<script>
+  // Theme toggle
+  const html = document.documentElement;
+  const themeBtn = document.getElementById("themeBtn");
+  const savedTheme = localStorage.getItem("wingshare_theme");
+  if (savedTheme) html.setAttribute("data-theme", savedTheme);
+
+  themeBtn.addEventListener("click", () => {
+    const cur = html.getAttribute("data-theme") || "light";
+    const next = cur === "light" ? "dark" : "light";
+    html.setAttribute("data-theme", next);
+    localStorage.setItem("wingshare_theme", next);
+  });
+
+  // Print-to-PDF
+  document.getElementById("printBtn").addEventListener("click", () => window.print());
+
+  // Pull quote animation
+  const quotes = Array.from(document.querySelectorAll(".pullquote"));
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add("in"); });
+  }, { threshold: 0.2 });
+  quotes.forEach(q => io.observe(q));
+
+  // Logo auto-load
+  const logo = document.getElementById("brandLogo");
+  const fallback = document.getElementById("logoFallback");
+  const candidates = ["WingShareClubLogo.png","WingShareClubLogo.jpg","WingShareClubLogo.jpeg","WingShareClubLogo.webp"];
+
+  (async function loadLogo(){
+    for (const src of candidates) {
+      const ok = await testImage(src);
+      if (ok) {
+        logo.src = src;
+        logo.style.display = "block";
+        fallback.style.display = "none";
+        return;
+      }
+    }
+  })();
+
+  function testImage(src){
+    return new Promise((resolve) => {
+      const img = new Image();
+      img.onload = () => resolve(true);
+      img.onerror = () => resolve(false);
+      img.src = src + "?v=" + Date.now();
+    });
+  }
+</script>
+
+</body>
+</html>

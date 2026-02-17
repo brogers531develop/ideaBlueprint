@@ -1,0 +1,40 @@
+# Summary
+EmptyLeg Radar helps travelers find and book last-minute empty-leg private jet flights at steep discounts.
+
+# Product
+- MVP: browse empty legs, alerts by route/date, request/hold flow
+- Core flows: set prefs -> browse -> alert -> request -> confirm
+- Roles: User, Operator, Broker/Admin
+- Requirements: price transparency, time windows, tail number/operator details
+
+# Infrastructure
+Frontend: iOS SwiftUI
+Backend: Node/Express
+Database: MongoDB
+Packages: Mongoose; dotenv
+- Needs provider adapter strategy: operators/brokers feeds + manual uploads
+- Rate limiting + caching for search/alerts
+- Auth + roles; admin tools for listing management
+
+# Finance
+- Revenue: booking fee + operator subscription for listings
+- Pricing: $X per booked leg or % of savings
+
+# Legal
+- Terms: disclaimers, operator responsibility, cancellation policy
+- Compliance: broker/agent disclaimers; data retention
+
+# Marketing
+- Positioning: “Hopper for private jets”
+- Channels: affluent travel creators, exec communities, concierge partners
+
+# Sales
+- B2B: onboard operators/brokers
+- Funnel: operator signup -> upload feed -> convert bookings
+
+# Analytics
+- KPIs: alerts->requests conversion, bookings/day, average discount
+
+# Operations
+- Support: flight change notifications, cancellations, refunds workflow
+- Runbooks: operator feed outage, booking mismatch

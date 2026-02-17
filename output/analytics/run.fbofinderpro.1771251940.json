@@ -1,0 +1,101 @@
+{
+  "runId": "run.fbofinderpro.1771251940",
+  "idea": "FBOFinderPro",
+  "mode": "openai",
+  "model": "unknown",
+  "startedAt": "2026-02-16T14:25:40Z",
+  "finishedAt": "2026-02-16T14:35:57Z",
+  "totalSeconds": 617.413,
+  "sections": [
+    {
+      "sectionId": "projectManagement",
+      "title": "Project Management",
+      "ok": true,
+      "seconds": 55.531,
+      "needsCount": 8,
+      "tasksCount": 0,
+      "error": null
+    },
+    {
+      "sectionId": "infrastructure",
+      "title": "Infrastructure",
+      "ok": true,
+      "seconds": 60.359,
+      "needsCount": 8,
+      "tasksCount": 0,
+      "error": null
+    },
+    {
+      "sectionId": "product",
+      "title": "Product",
+      "ok": true,
+      "seconds": 61.549,
+      "needsCount": 8,
+      "tasksCount": 0,
+      "error": null
+    },
+    {
+      "sectionId": "finance",
+      "title": "Finance",
+      "ok": true,
+      "seconds": 57.846,
+      "needsCount": 8,
+      "tasksCount": 0,
+      "error": null
+    },
+    {
+      "sectionId": "legal",
+      "title": "Legal",
+      "ok": true,
+      "seconds": 73.215,
+      "needsCount": 8,
+      "tasksCount": 0,
+      "error": null
+    },
+    {
+      "sectionId": "marketing",
+      "title": "Marketing",
+      "ok": true,
+      "seconds": 57.931,
+      "needsCount": 8,
+      "tasksCount": 0,
+      "error": null
+    },
+    {
+      "sectionId": "sales",
+      "title": "Sales",
+      "ok": true,
+      "seconds": 71.437,
+      "needsCount": 8,
+      "tasksCount": 0,
+      "error": null
+    },
+    {
+      "sectionId": "analytics",
+      "title": "Analytics",
+      "ok": true,
+      "seconds": 60.303,
+      "needsCount": 8,
+      "tasksCount": 0,
+      "error": null
+    },
+    {
+      "sectionId": "operations",
+      "title": "Operations",
+      "ok": true,
+      "seconds": 60.652,
+      "needsCount": 8,
+      "tasksCount": 0,
+      "error": null
+    }
+  ],
+  "coverStory": {
+    "ok": true,
+    "seconds": 58.589,
+    "error": null
+  },
+  "summary": {
+    "sectionsOk": 9,
+    "sectionsFailed": 0
+  }
+}

@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>JetSeatConcierge — Mock Business Feature</title>
+
+<style>
+  /* =========================
+     JetSeatConcierge Brand + Themes
+     ========================= */
+  :root{
+    --brand-ink:#0b0f19;
+    --brand-slate:#1b2435;
+    --brand-blue:#2f7dff;
+    --brand-blue2:#4da3ff;
+    --brand-gold:#c9a24e;
+
+    --radius:16px;
+    --shadow: 0 14px 40px rgba(0,0,0,.08);
+
+    /* Light default */
+    --bg: #f7f8fb;
+    --panel: #ffffff;
+    --panel2:#f2f4f8;
+    --text: #101522;
+    --muted:#5a657a;
+    --line: rgba(16,21,34,.12);
+    --heroGrad: radial-gradient(1000px 520px at 18% 18%, rgba(47,125,255,.18), transparent 60%),
+                radial-gradient(900px 520px at 82% 30%, rgba(201,162,78,.16), transparent 55%),
+                linear-gradient(180deg, #ffffff, #f6f7fb);
+  }
+
+  html[data-theme="dark"]{
+    --bg: #0f1115;
+    --panel: #141a24;
+    --panel2:#0f141d;
+    --text: #eaf0f7;
+    --muted:#9aa3ad;
+    --line: rgba(255,255,255,.10);
+    --shadow: 0 18px 55px rgba(0,0,0,.35);
+    --heroGrad: radial-gradient(1000px 540px at 18% 18%, rgba(77,163,255,.17), transparent 60%),
+                radial-gradient(900px 540px at 82% 30%, rgba(201,162,78,.14), transparent 55%),
+                linear-gradient(180deg, #111520, #0f1115);
+  }
+
+  *{ box-sizing:border-box; }
+  body{
+    margin:0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+    line-height: 1.65;
+  }
+  .wrap{
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 22px 18px 70px;
+  }
+
+  /* =========================
+     Top Utility Bar
+     ========================= */
+  .utility{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:14px;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    padding: 10px 0;
+    backdrop-filter: blur(10px);
+    background: color-mix(in srgb, var(--bg) 80%, transparent);
+    border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+  }
+  .util-left{ display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+  .pill{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding: 7px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: color-mix(in srgb, var(--panel) 92%, transparent);
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .dot{
+    width:8px; height:8px; border-radius:50%;
+    background: var(--brand-blue);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand-blue) 20%, transparent);
+  }
+  .util-right{ display:flex; align-items:center; gap:10px; }
+  .btn{
+    border: 1px solid var(--line);
+    background: var(--panel);
+    color: var(--text);
+    padding: 9px 12px;
+    border-radius: 12px;
+    font-size: 13px;
+    cursor:pointer;
+    transition: transform .12s ease, box-shadow .12s ease, background .12s ease;
+    box-shadow: 0 8px 22px rgba(0,0,0,.05);
+  }
+  .btn:hover{ transform: translateY(-1px); box-shadow: 0 14px 30px rgba(0,0,0,.10); }
+  .btn.primary{
+    border-color: color-mix(in srgb, var(--brand-blue) 60%, var(--line));
+    background: linear-gradient(180deg, color-mix(in srgb, var(--brand-blue2) 22%, var(--panel)), var(--panel));
+  }
+
+  /* =========================
+     Forbes-style Masthead
+     ========================= */
+  .masthead{
+    margin-top: 20px;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding: 18px 0;
+    display:flex;
+    align-items:flex-end;
+    justify-content:space-between;
+    gap: 18px;
+  }
+  .mast-left{ display:flex; flex-direction:column; gap:6px; }
+  .brandline{
+    display:flex; align-items:center; gap:10px;
+    font-size: 12px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .forbes{
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 700;
+    font-size: 46px;
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  .forbes span{ color: var(--brand-gold); font-weight: 700; }
+  .mast-right{
+    text-align:right;
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+
+  /* =========================
+     Hero Cover Area
+     ========================= */
+  .hero{
+    margin-top: 20px;
+    background: var(--heroGrad);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow:hidden;
+    box-shadow: var(--shadow);
+    position: relative;
+  }
+  .hero-inner{
+    display:grid;
+    grid-template-columns: 1.2fr .8fr;
+    gap: 18px;
+    padding: 26px 26px 24px;
+  }
+  @media (max-width: 860px){
+    .hero-inner{ grid-template-columns: 1fr; }
+    .masthead{ flex-direction:column; align-items:flex-start; }
+    .mast-right{ text-align:left; }
+  }
+
+  .kicker{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: .16em;
+    color: var(--muted);
+  }
+  .kicker b{ color: var(--brand-blue); letter-spacing: .1em; }
+
+  .headline{
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 44px;
+    line-height: 1.12;
+    margin: 10px 0 12px;
+    letter-spacing: -0.02em;
+  }
+  .deck{
+    font-size: 18px;
+    color: var(--muted);
+    margin: 0 0 12px;
+  }
+  .meta{ display:flex; flex-wrap:wrap; gap:10px; margin-top: 14px; }
+  .tag{
+    font-size: 12px;
+    padding: 6px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: color-mix(in srgb, var(--panel) 92%, transparent);
+    color: var(--muted);
+  }
+
+  /* Cover art + logo */
+  .coverArt{
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--panel) 88%, transparent), var(--panel2));
+    padding: 16px;
+    position: relative;
+    overflow:hidden;
+    min-height: 260px;
+  }
+  .coverArt:before{
+    content:"";
+    position:absolute; inset:-2px;
+    background:
+      radial-gradient(520px 240px at 20% 25%, rgba(47,125,255,.25), transparent 60%),
+      radial-gradient(520px 240px at 80% 35%, rgba(201,162,78,.20), transparent 60%);
+    opacity:.85;
+    pointer-events:none;
+  }
+  .coverArt-inner{
+    position:relative;
+    height:100%;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    gap:12px;
+  }
+  .logoRow{ display:flex; align-items:center; gap:10px; }
+  .logo{
+    width: 46px; height: 46px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: color-mix(in srgb, var(--panel) 90%, transparent);
+    display:grid; place-items:center;
+    overflow:hidden;
+  }
+  .logo img{
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display:none;
+  }
+  .logoFallback{
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    color: var(--brand-blue);
+    font-size: 18px;
+  }
+  .logoTitle{ display:flex; flex-direction:column; line-height:1.1; }
+  .logoTitle .name{ font-weight:900; font-size: 14px; }
+  .logoTitle .sub{ font-size: 12px; color: var(--muted); }
+
+  .coverCallouts{ display:grid; gap:10px; }
+  .callout{
+    padding: 10px 12px;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    background: color-mix(in srgb, var(--panel) 92%, transparent);
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .callout b{ color: var(--text); }
+
+  /* =========================
+     Article Body
+     ========================= */
+  .body{
+    margin-top: 26px;
+    display:grid;
+    grid-template-columns: 1.25fr .75fr;
+    gap: 20px;
+    align-items:start;
+  }
+  @media (max-width: 980px){
+    .body{ grid-template-columns: 1fr; }
+  }
+
+  .card{
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: 0 12px 36px rgba(0,0,0,.06);
+    padding: 20px;
+  }
+
+  .lead{
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 18px;
+    color: color-mix(in srgb, var(--text) 92%, var(--muted));
+  }
+
+  .section h2{
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 26px;
+    margin: 18px 0 10px;
+    letter-spacing: -0.01em;
+  }
+  .section p{
+    margin: 10px 0;
+    color: color-mix(in srgb, var(--text) 92%, var(--muted));
+  }
+
+  /* Pull quotes w/ subtle animation */
+  .pullquote{
+    margin: 22px 0;
+    padding: 14px 16px;
+    border-left: 3px solid var(--brand-blue);
+    border-radius: 12px;
+    background: linear-gradient(180deg,
+      color-mix(in srgb, var(--panel) 92%, transparent),
+      color-mix(in srgb, var(--panel2) 92%, transparent)
+    );
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-size: 22px;
+
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity .7s ease, transform .7s ease;
+  }
+  .pullquote.in{ opacity: 1; transform: translateY(0); }
+
+  /* Sidebar */
+  .sidebar .miniTitle{
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: .14em;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+  .numbersGrid{
+    display:grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 12px;
+  }
+  .kpi{
+    padding: 12px;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    background: color-mix(in srgb, var(--panel) 92%, transparent);
+  }
+  .kpi .value{
+    font-weight: 900;
+    font-size: 18px;
+    color: var(--brand-blue);
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+  .kpi .label{
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 6px;
+    line-height: 1.2;
+  }
+
+  .note{
+    margin-top: 14px;
+    padding: 12px;
+    border-radius: 14px;
+    border: 1px dashed color-mix(in srgb, var(--line) 85%, transparent);
+    background: color-mix(in srgb, var(--panel2) 85%, transparent);
+    color: var(--muted);
+    font-size: 12px;
+  }
+
+  .disclaimer{
+    margin-top: 18px;
+    font-size: 12px;
+    color: var(--muted);
+    border-top: 1px solid var(--line);
+    padding-top: 14px;
+  }
+
+  /* Print */
+  @media print{
+    .utility{ display:none !important; }
+    body{ background: white !important; }
+    .card, .hero{ box-shadow:none !important; }
+    .wrap{ padding: 0; max-width: 100%; }
+    .masthead{ break-after: avoid; }
+  }
+</style>
+</head>
+
+<body>
+  <div class="wrap">
+
+    <!-- Sticky Utility Bar -->
+    <div class="utility">
+      <div class="util-left">
+        <div class="pill"><span class="dot"></span>FICTIONAL COVER STORY • Not Real Reporting</div>
+        <div class="pill">JetSeatConcierge • Press / Cover Feature</div>
+        <div class="pill">Run report: output/run.jetseatconcierge.1771249968.json</div>
+      </div>
+      <div class="util-right">
+        <button class="btn" id="themeBtn" title="Toggle theme">Light/Dark</button>
+        <button class="btn primary" id="printBtn" title="Print to PDF">Print / Save PDF</button>
+      </div>
+    </div>
+
+    <!-- Forbes-style Masthead -->
+    <div class="masthead">
+      <div class="mast-left">
+        <div class="brandline">FICTIONAL COVER STORY STAFF • <span style="color:var(--brand-blue);font-weight:800;">FEATURE</span></div>
+        <div class="forbes">Forbes<span>™</span> <span style="font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.12em;margin-left:10px;">(MOCK)</span></div>
+      </div>
+      <div class="mast-right">
+        <div><b>By:</b> Fictional Cover Story Staff</div>
+        <div><b>Date:</b> February 16, 2026</div>
+        <div style="margin-top:6px;">Business • Travel • Marketplaces</div>
+      </div>
+    </div>
+
+    <!-- Hero Cover -->
+    <section class="hero" aria-label="Cover story hero">
+      <div class="hero-inner">
+        <div>
+          <div class="kicker"><b>Cover Story</b> / business-magazine-feature</div>
+          <h1 class="headline">JetSeatConcierge’s $50,000 Bet: Turning Private-Jet Chaos Into a Concierge Marketplace</h1>
+          <p class="deck">In one hour a day, founder Brian Rogers wants to make the most expensive part of travel feel frictionless—by productizing the calls, favors, and frantic texts that happen after wheels down.</p>
+
+          <div class="meta">
+            <span class="tag">Fictional valuation: <b>$50,000</b></span>
+            <span class="tag">Time budget: <b>1 hour/day</b></span>
+            <span class="tag">Team: <b>1 contributor</b></span>
+            <span class="tag">Model: <b>Commission + subscription</b></span>
+          </div>
+        </div>
+
+        <aside class="coverArt" aria-label="Cover art">
+          <div class="coverArt-inner">
+            <div class="logoRow">
+              <div class="logo" title="JetSeatConcierge Logo">
+                <!-- Logo rule: if JetSeatConciergeLogo exists, show it. -->
+                <img id="brandLogo" alt="JetSeatConcierge Logo" />
+                <div id="logoFallback" class="logoFallback">JSC</div>
+              </div>
+              <div class="logoTitle">
+                <div class="name">JetSeatConcierge</div>
+                <div class="sub">Concierge Marketplace • Luxury Logistics</div>
+              </div>
+            </div>
+
+            <div class="coverCallouts">
+              <div class="callout"><b>Control tower:</b> workflow, not favors.</div>
+              <div class="callout"><b>Vendor-first reality:</b> SLAs and supply health.</div>
+              <div class="callout"><b>Ops is product:</b> admin console early, always.</div>
+            </div>
+
+            <div class="callout" style="border-color: color-mix(in srgb, var(--brand-gold) 55%, var(--line));">
+              <b>Editor’s Note:</b> Fictional profile. Not affiliated with Forbes or any publication.
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Article + Sidebar -->
+    <div class="body">
+
+      <!-- Main Article -->
+      <main class="card">
+        <p class="lead">
+          On private aviation’s most polished Instagram feeds, the hard part seems solved: step onto the jet, sip something cold,
+          arrive looking unbothered. Off camera, the scramble starts the moment the itinerary changes—driver availability,
+          catering substitutions, hotel holds, gate access, weather reroutes, “can you also…” requests that pile up faster than pilots can file a new flight plan.
+          JetSeatConcierge is built around a simple idea: treat last-mile luxury logistics like a structured workflow, not a string of favors.
+        </p>
+
+        <div class="pullquote">“Luxury isn’t the leather seat. Luxury is the absence of surprises.”</div>
+
+        <section class="section">
+          <h2>A Concierge, But With Receipts: The Marketplace Behind the Velvet Rope</h2>
+          <p>
+            JetSeatConcierge’s thesis is that private-jet travelers don’t merely buy transportation—they buy certainty.
+            Yet certainty is most fragile at the edges: ground transport synchronized to changing ETAs, catering with preferences and airport constraints,
+            hotels holding inventory without drama. The product is structured intake—starting with an itinerary—followed by a concierge-style request
+            that generates recommended vendors. Vendors respond, bookings are submitted, and the traveler gets a clean, auditable thread instead of scattered texts.
+          </p>
+          <p>
+            The play is not to replace judgment but to compress it into a repeatable system: standardized request templates, vendor service guarantees,
+            and an admin view that makes exceptions visible early. Done right, JetSeatConcierge becomes a control tower—an orchestration layer that captures
+            the data premium travel has traditionally lost to inboxes.
+          </p>
+        </section>
+
+        <section class="section">
+          <h2>The One-Hour Operator: Building an MVP Under Severe Time Poverty</h2>
+          <p>
+            One hour per day and a single contributor force a crisp MVP definition. The first release can’t be “a platform”;
+            it has to be a working loop: itinerary intake → request creation → vendor recommendations → booking request submission → vendor response workflow → admin resolution.
+          </p>
+          <p>
+            That loop implies gates: a front end that collects itinerary and preferences cleanly, a backend that stores requests and manages statuses,
+            auth and sessions that keep traveler and vendor experiences distinct, and a usable admin console—because early marketplaces live or die on operational quality.
+          </p>
+        </section>
+
+        <div class="pullquote">“In the early days, the admin console is the business.”</div>
+
+        <section class="section">
+          <h2>Infrastructure That Doesn’t Collapse Under Its Own Luxury</h2>
+          <p>
+            The infrastructure plan mirrors the brand promise: quiet, dependable, invisible when it works.
+            On the backend, the real product is workflow—request objects, vendor matches, response states, booking states, and an audit trail.
+            That means a core data model with migrations early, so the team doesn’t paint itself into a corner as new service categories inevitably appear.
+          </p>
+          <p>
+            Authentication and secrets handling aren’t optional. Travelers and vendors are a two-sided trust problem.
+            For a concierge marketplace, security isn’t a feature—it’s the floor.
+          </p>
+        </section>
+
+        <section class="section">
+          <h2>Supply, Guarantees, and the Vendor-First Reality of a New Marketplace</h2>
+          <p>
+            The traveler experience may be the headline, but the business mechanics start on the supply side.
+            Vendor onboarding needs standardized agreements, service guarantees, and content rights so listings and commitments are enforceable.
+          </p>
+          <p>
+            Recommendations don’t have to be magical. They have to be defensible: coverage, response speed, reliability history, category fit.
+            A concierge brand is judged by its worst handoff; vendor health tracking becomes a core operating system.
+          </p>
+        </section>
+
+        <div class="pullquote">“A concierge marketplace fails at the edges—handoffs, exceptions, and accountability.”</div>
+
+        <section class="section">
+          <h2>Pricing the Feeling of Certainty</h2>
+          <p>
+            The proposed model—commission per booking plus vendor subscriptions—aims to make unit economics legible.
+            Traveler pricing must be simple: a per-request service fee, a membership tier, or a blended approach.
+            Vendor packaging must feel like demand access and operational enablement, not a tax.
+          </p>
+          <p>
+            The operating budget must include service recovery: support coverage, dispute handling, and the human-in-the-loop effort required until automation earns the right to take over.
+          </p>
+        </section>
+
+        <section class="section">
+          <h2>Sales and Marketing: Trust Signals Before Growth Hacks</h2>
+          <p>
+            Go-to-market is credibility: discreet, precise, operationally competent. The stack starts with basics done exceptionally well—
+            a high-converting website, concierge intake, and trust signals that feel earned: standards, guarantees, transparent terms.
+          </p>
+          <p>
+            Sales is pipeline discipline: inquiry → qualification → itinerary intake → quote/confirm → booking → post-trip follow-up.
+            A CRM with separate traveler and vendor pipelines isn’t indulgence—it’s how the marketplace avoids spreadsheet collapse.
+          </p>
+        </section>
+
+        <section class="section">
+          <h2>Analytics as the Product’s Conscience</h2>
+          <p>
+            KPI rules define control: request-to-booking conversion, vendor response time, fulfillment success rate, average booking value,
+            margin by category, repeat rate, dispute incidence. Instrument funnel and fulfillment early; marketplaces need operational visibility,
+            not retrospective storytelling.
+          </p>
+        </section>
+
+        <section class="section">
+          <h2>Legal and Operations: The Invisible Moat</h2>
+          <p>
+            Vendor onboarding terms with guarantees, content/IP rights, traveler booking terms and dispute processes—this is the work that prevents headlines.
+            Operationally: release procedures, support workflows, and runbooks for no-shows, itinerary changes, and substitutions.
+            Monitoring matters because silence is the enemy; escalation should happen before a traveler notices.
+          </p>
+          <p>
+            In many marketplaces, software is the product. In a concierge marketplace, operations is the product until the software earns the right to take over.
+          </p>
+        </section>
+
+        <div class="disclaimer">
+          <b>Disclaimer:</b> This is a fictional business-magazine-style cover story created for illustrative purposes.
+          JetSeatConcierge, Brian Rogers, and all valuations, details, and quotes are invented and not affiliated with Forbes or any publication.
+        </div>
+      </main>
+
+      <!-- Sidebar -->
+      <aside class="card sidebar">
+        <div class="miniTitle">Numbers That Matter</div>
+        <div class="numbersGrid">
+          <div class="kpi"><div class="value">Brian Rogers</div><div class="label">Founder</div></div>
+          <div class="kpi"><div class="value">$50,000</div><div class="label">Fictional valuation</div></div>
+          <div class="kpi"><div class="value">1 hour/day</div><div class="label">Time budget</div></div>
+          <div class="kpi"><div class="value">1</div><div class="label">Team size</div></div>
+          <div class="kpi"><div class="value">MVP loop</div><div class="label">Itinerary → Request → Vendors → Booking → Response</div></div>
+          <div class="kpi"><div class="value">Revenue</div><div class="label">Commission per booking + vendor subscription</div></div>
+        </div>
+
+        <div class="note">
+          <b>Research notes (fictional desks):</b><br><br>
+          • MVP must be a single closed loop with delivery gates; one hour/day cannot survive scope creep.<br>
+          • Workflow-first data model is the spine: requests, vendors, responses, bookings, audit trail.<br>
+          • Vendor quality + response SLAs drive traction; supply health metrics matter as much as acquisition.<br>
+          • Budget for service recovery: luxury customers expect immediate remediation.<br>
+          • Standardized vendor agreements + traveler booking terms limit liability during disruptions.<br>
+          • Trust signals beat growth hacks: guarantees + disciplined CRM pipeline produce repeatable bookings.<br>
+          • Instrument funnel and fulfillment early for operational control.<br>
+          • Runbooks for no-shows and itinerary changes separate concierge brand from complaint thread.
+        </div>
+
+        <div class="note">
+          <b>Logo rule:</b> If a file named <code>JetSeatConciergeLogo.png</code> (or .jpg/.jpeg/.webp) exists next to this HTML,
+          it will render automatically. Otherwise it uses the “JSC” fallback.
+        </div>
+
+        <div class="note">
+          <b>Print tip:</b> Click <b>Print / Save PDF</b> → choose “Save as PDF”.
+        </div>
+      </aside>
+
+    </div>
+  </div>
+
+<script>
+  // Theme toggle (Light/Dark)
+  const html = document.documentElement;
+  const themeBtn = document.getElementById("themeBtn");
+  const savedTheme = localStorage.getItem("jetseat_theme");
+  if (savedTheme) html.setAttribute("data-theme", savedTheme);
+
+  themeBtn.addEventListener("click", () => {
+    const cur = html.getAttribute("data-theme") || "light";
+    const next = cur === "light" ? "dark" : "light";
+    html.setAttribute("data-theme", next);
+    localStorage.setItem("jetseat_theme", next);
+  });
+
+  // Print-to-PDF
+  document.getElementById("printBtn").addEventListener("click", () => window.print());
+
+  // Pull quote fade-in
+  const quotes = Array.from(document.querySelectorAll(".pullquote"));
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add("in"); });
+  }, { threshold: 0.2 });
+  quotes.forEach(q => io.observe(q));
+
+  // Logo auto-load rule
+  const logo = document.getElementById("brandLogo");
+  const fallback = document.getElementById("logoFallback");
+  const candidates = ["JetSeatConciergeLogo.png", "JetSeatConciergeLogo.jpg", "JetSeatConciergeLogo.jpeg", "JetSeatConciergeLogo.webp"];
+
+  (async function loadLogo(){
+    for (const src of candidates) {
+      const ok = await testImage(src);
+      if (ok) {
+        logo.src = src;
+        logo.style.display = "block";
+        fallback.style.display = "none";
+        return;
+      }
+    }
+  })();
+
+  function testImage(src){
+    return new Promise((resolve) => {
+      const img = new Image();
+      img.onload = () => resolve(true);
+      img.onerror = () => resolve(false);
+      img.src = src + "?v=" + Date.now();
+    });
+  }
+</script>
+
+</body>
+</html>

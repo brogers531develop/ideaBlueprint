@@ -1,0 +1,101 @@
+{
+  "runId": "run.jetseatconcierge.1771249968",
+  "idea": "JetSeatConcierge",
+  "mode": "openai",
+  "model": "unknown",
+  "startedAt": "2026-02-16T13:52:48Z",
+  "finishedAt": "2026-02-16T14:03:31Z",
+  "totalSeconds": 643.32,
+  "sections": [
+    {
+      "sectionId": "projectManagement",
+      "title": "Project Management",
+      "ok": true,
+      "seconds": 54.284,
+      "needsCount": 8,
+      "tasksCount": 0,
+      "error": null
+    },
+    {
+      "sectionId": "infrastructure",
+      "title": "Infrastructure",
+      "ok": true,
+      "seconds": 60.696,
+      "needsCount": 8,
+      "tasksCount": 0,
+      "error": null
+    },
+    {
+      "sectionId": "product",
+      "title": "Product",
+      "ok": true,
+      "seconds": 61.361,
+      "needsCount": 8,
+      "tasksCount": 0,
+      "error": null
+    },
+    {
+      "sectionId": "finance",
+      "title": "Finance",
+      "ok": true,
+      "seconds": 72.669,
+      "needsCount": 8,
+      "tasksCount": 0,
+      "error": null
+    },
+    {
+      "sectionId": "legal",
+      "title": "Legal",
+      "ok": true,
+      "seconds": 63.62,
+      "needsCount": 8,
+      "tasksCount": 0,
+      "error": null
+    },
+    {
+      "sectionId": "marketing",
+      "title": "Marketing",
+      "ok": true,
+      "seconds": 74.288,
+      "needsCount": 8,
+      "tasksCount": 0,
+      "error": null
+    },
+    {
+      "sectionId": "sales",
+      "title": "Sales",
+      "ok": true,
+      "seconds": 65.245,
+      "needsCount": 8,
+      "tasksCount": 0,
+      "error": null
+    },
+    {
+      "sectionId": "analytics",
+      "title": "Analytics",
+      "ok": true,
+      "seconds": 76.409,
+      "needsCount": 8,
+      "tasksCount": 0,
+      "error": null
+    },
+    {
+      "sectionId": "operations",
+      "title": "Operations",
+      "ok": true,
+      "seconds": 62.197,
+      "needsCount": 8,
+      "tasksCount": 0,
+      "error": null
+    }
+  ],
+  "coverStory": {
+    "ok": true,
+    "seconds": 52.551,
+    "error": null
+  },
+  "summary": {
+    "sectionsOk": 9,
+    "sectionsFailed": 0
+  }
+}

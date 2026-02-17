@@ -1,0 +1,84 @@
+# Summary
+StatMarket is a real-time sports performance market platform where users invest in player statistical outcomes. Markets move through Upcoming → Active → Settled states and settle deterministically based on official stat providers.
+
+# Product
+- MVP: NHL-only markets with invest/uninvest capability, live stat updates, settlement engine, payout computation
+- Core flows: Browse Markets → View Market → Invest → Track Live → Settle → View Payout
+- UX: iOS-first experience with fast refresh and clean stat visualizations
+- Roles: Admin (bootstrap leagues/games/players), User (invests in markets)
+- Requirements:
+  - Must clearly display market lifecycle state
+  - Must prevent investing after lock
+  - Must compute payouts correctly
+  - Need clear stat explanations per market
+
+# Infrastructure
+Frontend: SwiftUI
+Backend: Node/Express
+Database: MongoDB
+Packages: Mongoose; dotenv; Socket.IO (future); node-cron
+CodeMap: codeMap.statMarket
+
+- Settlement must be idempotent
+- Admin routes must be protected by auth middleware
+- Provider APIs require rate limiting and retry strategy
+- Need canonical DTO spec shared across iOS + server
+- Must standardize error response shape
+- Need environment-based config loading
+
+# Market Rules
+- Lifecycle: Upcoming → Active → Settled
+- Locking: Bets lock at game startTime
+- Settlement: Compute winners based on stat rules
+- Must handle ties deterministically
+- Idempotent settlement required (safe reruns)
+- Provider adapters needed for NHL stats
+- Admin bootstrap and backfill routes must be secured
+
+# Finance
+- Revenue model: 10% rake per market
+- Pricing: Minimum $5 investment
+- Forecast: 12-month projection required
+- Need cost breakdown (hosting, provider APIs)
+- Need comparable companies for valuation
+- Must define payout formula precisely
+
+# Legal
+- Entity: LLC for initial launch
+- Need privacy policy draft
+- Need terms of service draft
+- IP: Trademark StatMarket name and logo
+- Compliance: Ensure sports-betting regulatory review
+- Must define data retention policy
+
+# Marketing
+- Positioning: “Stock market for sports performance”
+- Channels: X (Twitter), Discord, Reddit sports communities
+- Launch: Waitlist → Beta invite → Public launch
+- Need landing page copy
+- Need referral program structure
+- Must define ICP (sports bettors + fantasy players)
+
+# Sales
+- ICP: Active fantasy players + casual sports bettors
+- Funnel: Waitlist → Beta → Referral loop
+- Need outreach templates for sports communities
+- Need CRM/lightweight lead tracker
+- Must track conversion rates per channel
+
+# Analytics
+- KPIs: DAU, bets per day, rake per day, retention (D7/D30)
+- Events: market_view, invest, uninvest, settle, payout
+- Need tracking plan for all critical flows
+- Need dashboard for weekly review
+- Must instrument error rates
+
+# Operations
+- Release environments: dev / staging / prod
+- Need deployment checklist
+- Need monitoring and alerting plan
+- Must write runbooks for:
+    - Settlement failure
+    - Provider outage
+    - Payout miscalculation
+- Need weekly operating cadence review

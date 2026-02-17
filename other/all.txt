@@ -1,0 +1,97 @@
+
+python3 main.py \
+  --idea "JetCrewOps" \
+  --whitepaper JetCrewOps.txt \
+  --owner "Brian Rogers" \
+  --valuation '$500,000' \
+  --hours 240 \
+  --contributors 1 \
+  --openai
+
+python3 main.py \
+  --idea "WingShareClub" \
+  --whitepaper WingShareClub.txt \
+  --owner "Brian Rogers" \
+  --valuation '$500,000' \
+  --hours 240 \
+  --contributors 1 \
+  --openai
+
+python3 main.py \
+  --idea "TailWatch" \
+  --whitepaper TailWatch.txt \
+  --owner "Brian Rogers" \
+  --valuation '$500,000' \
+  --hours 240 \
+  --contributors 1 \
+  --openai
+
+python3 main.py \
+  --idea "JetSplit" \
+  --whitepaper JetSplit.txt \
+  --owner "Brian Rogers" \
+  --valuation '$500,000' \
+  --hours 240 \
+  --contributors 1 \
+  --openai
+
+python3 main.py \
+  --idea "JetDocsVault" \
+  --whitepaper JetDocsVault.txt \
+  --owner "Brian Rogers" \
+  --valuation '$500,000' \
+  --hours 240 \
+  --contributors 1 \
+  --openai
+
+
+
+
+
+
+
+
+
+
+
+
+python3 main.py \
+  --idea "JetBids" \
+  --whitepaper JetBids.txt \
+  --owner "Brian Rogers" \
+  --valuation '$500,000' \
+  --hours 240 \
+  --contributors 1 \
+  --openai
+
+python3 main.py \
+  --idea "FBOFinderPro" \
+  --whitepaper FBOFinderPro.txt \
+  --owner "Brian Rogers" \
+  --valuation '$500,000' \
+  --hours 240 \
+  --contributors 1 \
+  --openai
+
+python3 main.py \
+  --idea "HangarLedger" \
+  --whitepaper HangarLedger.txt \
+  --owner "Brian Rogers" \
+  --valuation '$500,000' \
+  --hours 240 \
+  --contributors 1 \
+  --openai
+
+
+  python3 main.py \
+  --idea "JetSeatConcierge" \
+  --whitepaper JetSeatConcierge.txt \
+  --owner "Brian Rogers" \
+  --valuation '$500,000' \
+  --hours 240 \
+  --contributors 1 \
+  --openai
+
+
+
+

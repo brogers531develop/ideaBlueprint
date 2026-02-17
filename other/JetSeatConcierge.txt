@@ -1,0 +1,10 @@
+# Summary
+JetSeat Concierge connects jet travelers with last-mile luxury ground transport + catering + hotel coordination.
+
+# Product
+- MVP: itinerary -> recommended vendors -> booking requests
+- Roles: Traveler, Concierge Vendor, Admin
+- Requirements: vendor onboarding + service guarantees
+
+# Finance
+- Revenue: commission per booking + vendor subscription

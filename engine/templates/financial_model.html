@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Financial Model</title>
+</head>
+<body>
+<h1>Interactive Financial Model</h1>
+<label>Users: <input type="range" min="100" max="10000" value="1000" id="users"></label>
+<p id="mrr"></p>
+<script>
+const usersSlider = document.getElementById('users');
+const mrrDisplay = document.getElementById('mrr');
+function update() {
+  const users = usersSlider.value;
+  const arpu = 50;
+  const mrr = users * arpu;
+  mrrDisplay.innerText = "MRR: $" + mrr;
+}
+usersSlider.oninput = update;
+update();
+</script>
+</body>
+</html>

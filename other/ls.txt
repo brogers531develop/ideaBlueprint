@@ -1,0 +1,6 @@
+# Lemonade Stand Whitepaper (Engine Input)
+# Version: 1.0
+# Purpose: Provide a lemonade stand at 2842 N Burling.
+
+[SUMMARY]
+I want a booming lemonade business

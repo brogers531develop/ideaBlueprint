@@ -1,0 +1,23 @@
+# Summary
+JetSplit matches travelers to share seats on private jet charters, splitting costs safely with identity + escrow.
+
+# Product
+- MVP: create trip intent, match by route/date, escrow + confirmation
+- Roles: Traveler, Trip Organizer, Broker/Admin
+- Requirements: identity verification, payment escrow, group chat
+
+# Infrastructure
+Frontend: iOS SwiftUI
+Backend: Node/Express
+Database: MongoDB
+Packages: Stripe; Mongoose; dotenv
+
+# Finance
+- Revenue: service fee + optional membership
+
+# Legal
+- Strong compliance disclosures; refund/escrow policy
+
+# Marketing
+- “Private jet vibe at first-class price”
+- Channels: group travel, ski trips, weddings

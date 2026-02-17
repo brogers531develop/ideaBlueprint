@@ -1,0 +1,65 @@
+{
+  "risk": {
+    "redFlags": [
+      {
+        "severity": "High",
+        "issue": "Low gross margin risk",
+        "mitigation": "Increase pricing or reduce COGS"
+      },
+      {
+        "severity": "Medium",
+        "issue": "Customer acquisition cost unknown",
+        "mitigation": "Run paid tests"
+      }
+    ]
+  },
+  "references": {
+    "industryReferences": [
+      {
+        "topic": "SaaS Multiples",
+        "source": "Public SaaS comps 6-12x ARR"
+      }
+    ],
+    "lawFirmSpecialties": [
+      {
+        "type": "Startup Law",
+        "examples": [
+          "Cooley LLP",
+          "Wilson Sonsini",
+          "Goodwin Procter"
+        ]
+      }
+    ]
+  },
+  "timeline": {
+    "phases": [
+      {
+        "name": "Research",
+        "durationMonths": 2
+      },
+      {
+        "name": "MVP",
+        "durationMonths": 4
+      },
+      {
+        "name": "Market Launch",
+        "durationMonths": 3
+      },
+      {
+        "name": "Scale",
+        "durationMonths": 12
+      }
+    ]
+  },
+  "financials": {
+    "mode": "base",
+    "users": 1000,
+    "arpu": 50,
+    "mrr": 50000,
+    "arr": 600000
+  },
+  "arbitration": {
+    "summary": "Financial, risk, and reference agents reviewed assumptions.",
+    "consensus": "Proceed with caution and validate CAC early."
+  }
+}

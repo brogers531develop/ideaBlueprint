@@ -1,0 +1,10 @@
+# Summary
+WingShare Club manages jet membership programs: credits, perks, blackout dates, upgrades, referrals.
+
+# Product
+- MVP: membership wallet, booking requests, credit accounting
+- Roles: Member, Club Admin
+- Requirements: credit ledger + disputes
+
+# Finance
+- Revenue: membership dues + upgrade fees

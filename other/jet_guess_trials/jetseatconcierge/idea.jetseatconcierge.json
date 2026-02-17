@@ -1,0 +1,1636 @@
+{
+  "idea": {
+    "id": "jetseatconcierge-001",
+    "name": "JetSeatConcierge",
+    "type": "product",
+    "owner": "Brian Rogers",
+    "status": "prototype",
+    "stage": "build",
+    "valuation": "./run_jet_guesses.sh",
+    "hoursWorked": 0,
+    "contributors": 1,
+    "createdAt": "2026-02-16T13:12:00Z",
+    "updatedAt": "2026-02-16T13:12:00Z",
+    "logoAssetRule": "If Assets contains <IdeaNameNoSpaces>Logo use it, else fallback to iSLogoS"
+  },
+  "summary": {
+    "tagline": "JetSeat Concierge connects jet travelers with last-mile luxury ground transport + catering + hotel coordination.",
+    "mission": "Ship v1 with structured branches, checklists, and a clear path to a sellable product.",
+    "northStar": "Lower build friction; increase execution velocity."
+  },
+  "sections": [
+    {
+      "id": "projectManagement",
+      "title": "Project Management",
+      "subcategories": [
+        "Milestones",
+        "Tasks",
+        "Timeline",
+        "Risks"
+      ],
+      "needs": [
+        {
+          "id": "projectManagement-01-create-a-30-60-90-day-ex",
+          "title": "Create a 30/60/90 day execution plan with owners",
+          "priority": "P2",
+          "effort": "M",
+          "ownerRole": "Program Manager",
+          "acceptanceCriteria": [
+            "Documented in repo docs",
+            "Reviewed and approved by ownerRole"
+          ]
+        }
+      ],
+      "tasks": [
+        {
+          "id": "projectManagement-01-create-a-30-60-90-day-ex-t1",
+          "title": "Draft: Create a 30/60/90 day execution plan with owners",
+          "status": "todo",
+          "ownerRole": "Program Manager",
+          "estimateHours": 5,
+          "linkedNeedId": "projectManagement-01-create-a-30-60-90-day-ex"
+        },
+        {
+          "id": "projectManagement-01-create-a-30-60-90-day-ex-t2",
+          "title": "Implement/Apply: Create a 30/60/90 day execution plan with owners",
+          "status": "todo",
+          "ownerRole": "Program Manager",
+          "estimateHours": 5,
+          "linkedNeedId": "projectManagement-01-create-a-30-60-90-day-ex"
+        },
+        {
+          "id": "projectManagement-01-create-a-30-60-90-day-ex-t3",
+          "title": "Validate ACs: Create a 30/60/90 day execution plan with owners",
+          "status": "todo",
+          "ownerRole": "Program Manager",
+          "estimateHours": 2,
+          "linkedNeedId": "projectManagement-01-create-a-30-60-90-day-ex"
+        }
+      ]
+    },
+    {
+      "id": "infrastructure",
+      "title": "Infrastructure",
+      "subcategories": [
+        "Frontend",
+        "Backend",
+        "Database",
+        "Security",
+        "Packages",
+        "Code Map"
+      ],
+      "needs": [
+        {
+          "id": "infrastructure-01-confirm-stack-reality-cu",
+          "title": "Confirm stack reality (current vs planned) and lock v1 infra choices",
+          "priority": "P2",
+          "effort": "M",
+          "ownerRole": "Backend Architect",
+          "acceptanceCriteria": [
+            "Documented in repo docs",
+            "Reviewed and approved by ownerRole"
+          ]
+        }
+      ],
+      "tasks": [
+        {
+          "id": "infrastructure-01-confirm-stack-reality-cu-t1",
+          "title": "Draft: Confirm stack reality (current vs planned) and lock v1 infra choices",
+          "status": "todo",
+          "ownerRole": "Backend Architect",
+          "estimateHours": 5,
+          "linkedNeedId": "infrastructure-01-confirm-stack-reality-cu"
+        },
+        {
+          "id": "infrastructure-01-confirm-stack-reality-cu-t2",
+          "title": "Implement/Apply: Confirm stack reality (current vs planned) and lock v1 infra choices",
+          "status": "todo",
+          "ownerRole": "Backend Architect",
+          "estimateHours": 5,
+          "linkedNeedId": "infrastructure-01-confirm-stack-reality-cu"
+        },
+        {
+          "id": "infrastructure-01-confirm-stack-reality-cu-t3",
+          "title": "Validate ACs: Confirm stack reality (current vs planned) and lock v1 infra choices",
+          "status": "todo",
+          "ownerRole": "Backend Architect",
+          "estimateHours": 2,
+          "linkedNeedId": "infrastructure-01-confirm-stack-reality-cu"
+        }
+      ],
+      "current": {
+        "frontend": [
+          "SwiftUI"
+        ],
+        "backend": [],
+        "database": [],
+        "packages": [],
+        "codeMap": "codeMap.jetSeatConcierge"
+      }
+    },
+    {
+      "id": "product",
+      "title": "Product",
+      "subcategories": [
+        "MVP Definition",
+        "UX & UI",
+        "Onboarding",
+        "Roadmap"
+      ],
+      "needs": [
+        {
+          "id": "product-01-define-mvp-scope-and-acc",
+          "title": "Define MVP scope and acceptance criteria",
+          "priority": "P1",
+          "effort": "M",
+          "ownerRole": "Product Strategist",
+          "acceptanceCriteria": [
+            "Documented in repo docs",
+            "Reviewed and approved by ownerRole"
+          ]
+        },
+        {
+          "id": "product-02-document-core-user-flows",
+          "title": "Document core user flows (onboarding \u2192 primary action \u2192 retention loop)",
+          "priority": "P2",
+          "effort": "S",
+          "ownerRole": "Product Strategist",
+          "acceptanceCriteria": [
+            "Documented in repo docs",
+            "Reviewed and approved by ownerRole"
+          ]
+        },
+        {
+          "id": "product-03-create-ui-map-wireframes",
+          "title": "Create UI map / wireframes for primary flows",
+          "priority": "P2",
+          "effort": "M",
+          "ownerRole": "Product Strategist",
+          "acceptanceCriteria": [
+            "Documented in repo docs",
+            "Reviewed and approved by ownerRole"
+          ]
+        },
+        {
+          "id": "product-04-define-roles-permissions",
+          "title": "Define roles/permissions and which screens are gated",
+          "priority": "P1",
+          "effort": "M",
+          "ownerRole": "Product Strategist",
+          "acceptanceCriteria": [
+            "Documented in repo docs",
+            "Reviewed and approved by ownerRole"
+          ]
+        }
+      ],
+      "tasks": [
+        {
+          "id": "product-01-define-mvp-scope-and-acc-t1",
+          "title": "Draft: Define MVP scope and acceptance criteria",
+          "status": "todo",
+          "ownerRole": "Product Strategist",
+          "estimateHours": 5,
+          "linkedNeedId": "product-01-define-mvp-scope-and-acc"
+        },
+        {
+          "id": "product-01-define-mvp-scope-and-acc-t2",
+          "title": "Implement/Apply: Define MVP scope and acceptance criteria",
+          "status": "todo",
+          "ownerRole": "Product Strategist",
+          "estimateHours": 6,
+          "linkedNeedId": "product-01-define-mvp-scope-and-acc"
+        },
+        {
+          "id": "product-01-define-mvp-scope-and-acc-t3",
+          "title": "Validate ACs: Define MVP scope and acceptance criteria",
+          "status": "todo",
+          "ownerRole": "Product Strategist",
+          "estimateHours": 2,
+          "linkedNeedId": "product-01-define-mvp-scope-and-acc"
+        },
+        {
+          "id": "product-02-document-core-user-flows-t1",
+          "title": "Draft: Document core user flows (onboarding \u2192 primary action \u2192 retention loop)",
+          "status": "todo",
+          "ownerRole": "Product Strategist",
+          "estimateHours": 2,
+          "linkedNeedId": "product-02-document-core-user-flows"
+        },
+        {
+          "id": "product-02-document-core-user-flows-t2",
+          "title": "Implement/Apply: Document core user flows (onboarding \u2192 primary action \u2192 retention loop)",
+          "status": "todo",
+          "ownerRole": "Product Strategist",
+          "estimateHours": 2,
+          "linkedNeedId": "product-02-document-core-user-flows"
+        },
+        {
+          "id": "product-02-document-core-user-flows-t3",
+          "title": "Validate ACs: Document core user flows (onboarding \u2192 primary action \u2192 retention loop)",
+          "status": "todo",
+          "ownerRole": "Product Strategist",
+          "estimateHours": 1,
+          "linkedNeedId": "product-02-document-core-user-flows"
+        },
+        {
+          "id": "product-03-create-ui-map-wireframes-t1",
+          "title": "Draft: Create UI map / wireframes for primary flows",
+          "status": "todo",
+          "ownerRole": "Product Strategist",
+          "estimateHours": 5,
+          "linkedNeedId": "product-03-create-ui-map-wireframes"
+        },
+        {
+          "id": "product-03-create-ui-map-wireframes-t2",
+          "title": "Implement/Apply: Create UI map / wireframes for primary flows",
+          "status": "todo",
+          "ownerRole": "Product Strategist",
+          "estimateHours": 5,
+          "linkedNeedId": "product-03-create-ui-map-wireframes"
+        },
+        {
+          "id": "product-03-create-ui-map-wireframes-t3",
+          "title": "Validate ACs: Create UI map / wireframes for primary flows",
+          "status": "todo",
+          "ownerRole": "Product Strategist",
+          "estimateHours": 2,
+          "linkedNeedId": "product-03-create-ui-map-wireframes"
+        },
+        {
+          "id": "product-04-define-roles-permissions-t1",
+          "title": "Draft: Define roles/permissions and which screens are gated",
+          "status": "todo",
+          "ownerRole": "Product Strategist",
+          "estimateHours": 5,
+          "linkedNeedId": "product-04-define-roles-permissions"
+        },
+        {
+          "id": "product-04-define-roles-permissions-t2",
+          "title": "Implement/Apply: Define roles/permissions and which screens are gated",
+          "status": "todo",
+          "ownerRole": "Product Strategist",
+          "estimateHours": 6,
+          "linkedNeedId": "product-04-define-roles-permissions"
+        },
+        {
+          "id": "product-04-define-roles-permissions-t3",
+          "title": "Validate ACs: Define roles/permissions and which screens are gated",
+          "status": "todo",
+          "ownerRole": "Product Strategist",
+          "estimateHours": 2,
+          "linkedNeedId": "product-04-define-roles-permissions"
+        }
+      ]
+    },
+    {
+      "id": "finance",
+      "title": "Finance",
+      "subcategories": [
+        "Pricing",
+        "Revenue Model",
+        "Costs",
+        "Cap Table"
+      ],
+      "needs": [
+        {
+          "id": "finance-01-choose-pricing-revenue-m",
+          "title": "Choose pricing/revenue model and document rationale",
+          "priority": "P1",
+          "effort": "S",
+          "ownerRole": "Financial Modeler",
+          "acceptanceCriteria": [
+            "Documented in repo docs",
+            "Reviewed and approved by ownerRole"
+          ]
+        }
+      ],
+      "tasks": [
+        {
+          "id": "finance-01-choose-pricing-revenue-m-t1",
+          "title": "Draft: Choose pricing/revenue model and document rationale",
+          "status": "todo",
+          "ownerRole": "Financial Modeler",
+          "estimateHours": 2,
+          "linkedNeedId": "finance-01-choose-pricing-revenue-m"
+        },
+        {
+          "id": "finance-01-choose-pricing-revenue-m-t2",
+          "title": "Implement/Apply: Choose pricing/revenue model and document rationale",
+          "status": "todo",
+          "ownerRole": "Financial Modeler",
+          "estimateHours": 3,
+          "linkedNeedId": "finance-01-choose-pricing-revenue-m"
+        },
+        {
+          "id": "finance-01-choose-pricing-revenue-m-t3",
+          "title": "Validate ACs: Choose pricing/revenue model and document rationale",
+          "status": "todo",
+          "ownerRole": "Financial Modeler",
+          "estimateHours": 1,
+          "linkedNeedId": "finance-01-choose-pricing-revenue-m"
+        }
+      ]
+    },
+    {
+      "id": "legal",
+      "title": "Legal",
+      "subcategories": [
+        "Entity",
+        "IP",
+        "Contracts",
+        "Compliance",
+        "Policies"
+      ],
+      "needs": [
+        {
+          "id": "legal-01-identify-ip-privacy-and-",
+          "title": "Identify IP, privacy, and liability requirements for launch",
+          "priority": "P1",
+          "effort": "S",
+          "ownerRole": "Legal Structuring Advisor",
+          "acceptanceCriteria": [
+            "Privacy Policy drafted",
+            "Terms drafted",
+            "Hosted/linked in-app"
+          ]
+        }
+      ],
+      "tasks": [
+        {
+          "id": "legal-01-identify-ip-privacy-and--t1",
+          "title": "Draft: Identify IP, privacy, and liability requirements for launch",
+          "status": "todo",
+          "ownerRole": "Legal Structuring Advisor",
+          "estimateHours": 2,
+          "linkedNeedId": "legal-01-identify-ip-privacy-and-"
+        },
+        {
+          "id": "legal-01-identify-ip-privacy-and--t2",
+          "title": "Implement/Apply: Identify IP, privacy, and liability requirements for launch",
+          "status": "todo",
+          "ownerRole": "Legal Structuring Advisor",
+          "estimateHours": 3,
+          "linkedNeedId": "legal-01-identify-ip-privacy-and-"
+        },
+        {
+          "id": "legal-01-identify-ip-privacy-and--t3",
+          "title": "Validate ACs: Identify IP, privacy, and liability requirements for launch",
+          "status": "todo",
+          "ownerRole": "Legal Structuring Advisor",
+          "estimateHours": 1,
+          "linkedNeedId": "legal-01-identify-ip-privacy-and-"
+        }
+      ]
+    },
+    {
+      "id": "marketing",
+      "title": "Marketing",
+      "subcategories": [
+        "Positioning",
+        "Channels",
+        "Campaigns",
+        "Content",
+        "Launch Plan"
+      ],
+      "needs": [
+        {
+          "id": "marketing-01-define-icp-and-the-1-sen",
+          "title": "Define ICP and the 1-sentence pitch for the landing page",
+          "priority": "P1",
+          "effort": "M",
+          "ownerRole": "Marketing Strategist",
+          "acceptanceCriteria": [
+            "Documented in repo docs",
+            "Reviewed and approved by ownerRole"
+          ]
+        }
+      ],
+      "tasks": [
+        {
+          "id": "marketing-01-define-icp-and-the-1-sen-t1",
+          "title": "Draft: Define ICP and the 1-sentence pitch for the landing page",
+          "status": "todo",
+          "ownerRole": "Marketing Strategist",
+          "estimateHours": 5,
+          "linkedNeedId": "marketing-01-define-icp-and-the-1-sen"
+        },
+        {
+          "id": "marketing-01-define-icp-and-the-1-sen-t2",
+          "title": "Implement/Apply: Define ICP and the 1-sentence pitch for the landing page",
+          "status": "todo",
+          "ownerRole": "Marketing Strategist",
+          "estimateHours": 6,
+          "linkedNeedId": "marketing-01-define-icp-and-the-1-sen"
+        },
+        {
+          "id": "marketing-01-define-icp-and-the-1-sen-t3",
+          "title": "Validate ACs: Define ICP and the 1-sentence pitch for the landing page",
+          "status": "todo",
+          "ownerRole": "Marketing Strategist",
+          "estimateHours": 2,
+          "linkedNeedId": "marketing-01-define-icp-and-the-1-sen"
+        }
+      ]
+    },
+    {
+      "id": "sales",
+      "title": "Sales",
+      "subcategories": [
+        "Funnel",
+        "Leads",
+        "CRM",
+        "Pitch",
+        "Enterprise"
+      ],
+      "needs": [
+        {
+          "id": "sales-01-define-how-you-will-get-",
+          "title": "Define how you will get the first 10 customers/users and measure conversion",
+          "priority": "P1",
+          "effort": "M",
+          "ownerRole": "Sales Funnel Designer",
+          "acceptanceCriteria": [
+            "Documented in repo docs",
+            "Reviewed and approved by ownerRole"
+          ]
+        }
+      ],
+      "tasks": [
+        {
+          "id": "sales-01-define-how-you-will-get--t1",
+          "title": "Draft: Define how you will get the first 10 customers/users and measure conversion",
+          "status": "todo",
+          "ownerRole": "Sales Funnel Designer",
+          "estimateHours": 5,
+          "linkedNeedId": "sales-01-define-how-you-will-get-"
+        },
+        {
+          "id": "sales-01-define-how-you-will-get--t2",
+          "title": "Implement/Apply: Define how you will get the first 10 customers/users and measure conversion",
+          "status": "todo",
+          "ownerRole": "Sales Funnel Designer",
+          "estimateHours": 6,
+          "linkedNeedId": "sales-01-define-how-you-will-get-"
+        },
+        {
+          "id": "sales-01-define-how-you-will-get--t3",
+          "title": "Validate ACs: Define how you will get the first 10 customers/users and measure conversion",
+          "status": "todo",
+          "ownerRole": "Sales Funnel Designer",
+          "estimateHours": 2,
+          "linkedNeedId": "sales-01-define-how-you-will-get-"
+        }
+      ]
+    },
+    {
+      "id": "analytics",
+      "title": "Analytics",
+      "subcategories": [
+        "KPIs",
+        "Events",
+        "Dashboards",
+        "Experiments"
+      ],
+      "needs": [
+        {
+          "id": "analytics-01-define-success-metrics-f",
+          "title": "Define success metrics for v1 and instrument core events",
+          "priority": "P1",
+          "effort": "M",
+          "ownerRole": "Analytics Engineer",
+          "acceptanceCriteria": [
+            "Documented in repo docs",
+            "Reviewed and approved by ownerRole"
+          ]
+        }
+      ],
+      "tasks": [
+        {
+          "id": "analytics-01-define-success-metrics-f-t1",
+          "title": "Draft: Define success metrics for v1 and instrument core events",
+          "status": "todo",
+          "ownerRole": "Analytics Engineer",
+          "estimateHours": 5,
+          "linkedNeedId": "analytics-01-define-success-metrics-f"
+        },
+        {
+          "id": "analytics-01-define-success-metrics-f-t2",
+          "title": "Implement/Apply: Define success metrics for v1 and instrument core events",
+          "status": "todo",
+          "ownerRole": "Analytics Engineer",
+          "estimateHours": 6,
+          "linkedNeedId": "analytics-01-define-success-metrics-f"
+        },
+        {
+          "id": "analytics-01-define-success-metrics-f-t3",
+          "title": "Validate ACs: Define success metrics for v1 and instrument core events",
+          "status": "todo",
+          "ownerRole": "Analytics Engineer",
+          "estimateHours": 2,
+          "linkedNeedId": "analytics-01-define-success-metrics-f"
+        }
+      ]
+    },
+    {
+      "id": "operations",
+      "title": "Operations",
+      "subcategories": [
+        "Release",
+        "Support",
+        "Docs",
+        "Reliability"
+      ],
+      "needs": [
+        {
+          "id": "operations-01-define-operating-cadence",
+          "title": "Define operating cadence (weekly review, incidents, backlog grooming)",
+          "priority": "P1",
+          "effort": "M",
+          "ownerRole": "Operations Planner",
+          "acceptanceCriteria": [
+            "Documented in repo docs",
+            "Reviewed and approved by ownerRole"
+          ]
+        }
+      ],
+      "tasks": [
+        {
+          "id": "operations-01-define-operating-cadence-t1",
+          "title": "Draft: Define operating cadence (weekly review, incidents, backlog grooming)",
+          "status": "todo",
+          "ownerRole": "Operations Planner",
+          "estimateHours": 5,
+          "linkedNeedId": "operations-01-define-operating-cadence"
+        },
+        {
+          "id": "operations-01-define-operating-cadence-t2",
+          "title": "Implement/Apply: Define operating cadence (weekly review, incidents, backlog grooming)",
+          "status": "todo",
+          "ownerRole": "Operations Planner",
+          "estimateHours": 6,
+          "linkedNeedId": "operations-01-define-operating-cadence"
+        },
+        {
+          "id": "operations-01-define-operating-cadence-t3",
+          "title": "Validate ACs: Define operating cadence (weekly review, incidents, backlog grooming)",
+          "status": "todo",
+          "ownerRole": "Operations Planner",
+          "estimateHours": 2,
+          "linkedNeedId": "operations-01-define-operating-cadence"
+        }
+      ]
+    }
+  ],
+  "agentRun": {
+    "agentCount": 20,
+    "agents": [
+      {
+        "agent": "Agent_1",
+        "role": "Product Strategist",
+        "focus": "product",
+        "sectionId": "product",
+        "needs": [
+          {
+            "id": "product-01-define-mvp-scope-and-acc",
+            "title": "Define MVP scope and acceptance criteria",
+            "priority": "P1",
+            "effort": "M",
+            "ownerRole": "Product Strategist",
+            "acceptanceCriteria": [
+              "Documented in repo docs",
+              "Reviewed and approved by ownerRole"
+            ]
+          },
+          {
+            "id": "product-02-document-core-user-flows",
+            "title": "Document core user flows (onboarding \u2192 primary action \u2192 retention loop)",
+            "priority": "P2",
+            "effort": "S",
+            "ownerRole": "Product Strategist",
+            "acceptanceCriteria": [
+              "Documented in repo docs",
+              "Reviewed and approved by ownerRole"
+            ]
+          },
+          {
+            "id": "product-03-create-ui-map-wireframes",
+            "title": "Create UI map / wireframes for primary flows",
+            "priority": "P2",
+            "effort": "M",
+            "ownerRole": "Product Strategist",
+            "acceptanceCriteria": [
+              "Documented in repo docs",
+              "Reviewed and approved by ownerRole"
+            ]
+          },
+          {
+            "id": "product-04-define-roles-permissions",
+            "title": "Define roles/permissions and which screens are gated",
+            "priority": "P1",
+            "effort": "M",
+            "ownerRole": "Product Strategist",
+            "acceptanceCriteria": [
+              "Documented in repo docs",
+              "Reviewed and approved by ownerRole"
+            ]
+          }
+        ],
+        "tasks": [
+          {
+            "id": "product-01-define-mvp-scope-and-acc-t1",
+            "title": "Draft: Define MVP scope and acceptance criteria",
+            "status": "todo",
+            "ownerRole": "Product Strategist",
+            "estimateHours": 5,
+            "linkedNeedId": "product-01-define-mvp-scope-and-acc"
+          },
+          {
+            "id": "product-01-define-mvp-scope-and-acc-t2",
+            "title": "Implement/Apply: Define MVP scope and acceptance criteria",
+            "status": "todo",
+            "ownerRole": "Product Strategist",
+            "estimateHours": 6,
+            "linkedNeedId": "product-01-define-mvp-scope-and-acc"
+          },
+          {
+            "id": "product-01-define-mvp-scope-and-acc-t3",
+            "title": "Validate ACs: Define MVP scope and acceptance criteria",
+            "status": "todo",
+            "ownerRole": "Product Strategist",
+            "estimateHours": 2,
+            "linkedNeedId": "product-01-define-mvp-scope-and-acc"
+          },
+          {
+            "id": "product-02-document-core-user-flows-t1",
+            "title": "Draft: Document core user flows (onboarding \u2192 primary action \u2192 retention loop)",
+            "status": "todo",
+            "ownerRole": "Product Strategist",
+            "estimateHours": 2,
+            "linkedNeedId": "product-02-document-core-user-flows"
+          },
+          {
+            "id": "product-02-document-core-user-flows-t2",
+            "title": "Implement/Apply: Document core user flows (onboarding \u2192 primary action \u2192 retention loop)",
+            "status": "todo",
+            "ownerRole": "Product Strategist",
+            "estimateHours": 2,
+            "linkedNeedId": "product-02-document-core-user-flows"
+          },
+          {
+            "id": "product-02-document-core-user-flows-t3",
+            "title": "Validate ACs: Document core user flows (onboarding \u2192 primary action \u2192 retention loop)",
+            "status": "todo",
+            "ownerRole": "Product Strategist",
+            "estimateHours": 1,
+            "linkedNeedId": "product-02-document-core-user-flows"
+          },
+          {
+            "id": "product-03-create-ui-map-wireframes-t1",
+            "title": "Draft: Create UI map / wireframes for primary flows",
+            "status": "todo",
+            "ownerRole": "Product Strategist",
+            "estimateHours": 5,
+            "linkedNeedId": "product-03-create-ui-map-wireframes"
+          },
+          {
+            "id": "product-03-create-ui-map-wireframes-t2",
+            "title": "Implement/Apply: Create UI map / wireframes for primary flows",
+            "status": "todo",
+            "ownerRole": "Product Strategist",
+            "estimateHours": 5,
+            "linkedNeedId": "product-03-create-ui-map-wireframes"
+          },
+          {
+            "id": "product-03-create-ui-map-wireframes-t3",
+            "title": "Validate ACs: Create UI map / wireframes for primary flows",
+            "status": "todo",
+            "ownerRole": "Product Strategist",
+            "estimateHours": 2,
+            "linkedNeedId": "product-03-create-ui-map-wireframes"
+          },
+          {
+            "id": "product-04-define-roles-permissions-t1",
+            "title": "Draft: Define roles/permissions and which screens are gated",
+            "status": "todo",
+            "ownerRole": "Product Strategist",
+            "estimateHours": 5,
+            "linkedNeedId": "product-04-define-roles-permissions"
+          },
+          {
+            "id": "product-04-define-roles-permissions-t2",
+            "title": "Implement/Apply: Define roles/permissions and which screens are gated",
+            "status": "todo",
+            "ownerRole": "Product Strategist",
+            "estimateHours": 6,
+            "linkedNeedId": "product-04-define-roles-permissions"
+          },
+          {
+            "id": "product-04-define-roles-permissions-t3",
+            "title": "Validate ACs: Define roles/permissions and which screens are gated",
+            "status": "todo",
+            "ownerRole": "Product Strategist",
+            "estimateHours": 2,
+            "linkedNeedId": "product-04-define-roles-permissions"
+          }
+        ],
+        "assumptions": [],
+        "risks": []
+      },
+      {
+        "agent": "Agent_2",
+        "role": "Backend Architect",
+        "focus": "infrastructure",
+        "sectionId": "infrastructure",
+        "needs": [
+          {
+            "id": "infrastructure-01-confirm-stack-reality-cu",
+            "title": "Confirm stack reality (current vs planned) and lock v1 infra choices",
+            "priority": "P2",
+            "effort": "M",
+            "ownerRole": "Backend Architect",
+            "acceptanceCriteria": [
+              "Documented in repo docs",
+              "Reviewed and approved by ownerRole"
+            ]
+          }
+        ],
+        "tasks": [
+          {
+            "id": "infrastructure-01-confirm-stack-reality-cu-t1",
+            "title": "Draft: Confirm stack reality (current vs planned) and lock v1 infra choices",
+            "status": "todo",
+            "ownerRole": "Backend Architect",
+            "estimateHours": 5,
+            "linkedNeedId": "infrastructure-01-confirm-stack-reality-cu"
+          },
+          {
+            "id": "infrastructure-01-confirm-stack-reality-cu-t2",
+            "title": "Implement/Apply: Confirm stack reality (current vs planned) and lock v1 infra choices",
+            "status": "todo",
+            "ownerRole": "Backend Architect",
+            "estimateHours": 5,
+            "linkedNeedId": "infrastructure-01-confirm-stack-reality-cu"
+          },
+          {
+            "id": "infrastructure-01-confirm-stack-reality-cu-t3",
+            "title": "Validate ACs: Confirm stack reality (current vs planned) and lock v1 infra choices",
+            "status": "todo",
+            "ownerRole": "Backend Architect",
+            "estimateHours": 2,
+            "linkedNeedId": "infrastructure-01-confirm-stack-reality-cu"
+          }
+        ],
+        "assumptions": [],
+        "risks": []
+      },
+      {
+        "agent": "Agent_3",
+        "role": "Frontend Architect",
+        "focus": "infrastructure",
+        "sectionId": "infrastructure",
+        "needs": [
+          {
+            "id": "infrastructure-01-confirm-stack-reality-cu",
+            "title": "Confirm stack reality (current vs planned) and lock v1 infra choices",
+            "priority": "P2",
+            "effort": "M",
+            "ownerRole": "Backend Architect",
+            "acceptanceCriteria": [
+              "Documented in repo docs",
+              "Reviewed and approved by ownerRole"
+            ]
+          }
+        ],
+        "tasks": [
+          {
+            "id": "infrastructure-01-confirm-stack-reality-cu-t1",
+            "title": "Draft: Confirm stack reality (current vs planned) and lock v1 infra choices",
+            "status": "todo",
+            "ownerRole": "Backend Architect",
+            "estimateHours": 5,
+            "linkedNeedId": "infrastructure-01-confirm-stack-reality-cu"
+          },
+          {
+            "id": "infrastructure-01-confirm-stack-reality-cu-t2",
+            "title": "Implement/Apply: Confirm stack reality (current vs planned) and lock v1 infra choices",
+            "status": "todo",
+            "ownerRole": "Backend Architect",
+            "estimateHours": 5,
+            "linkedNeedId": "infrastructure-01-confirm-stack-reality-cu"
+          },
+          {
+            "id": "infrastructure-01-confirm-stack-reality-cu-t3",
+            "title": "Validate ACs: Confirm stack reality (current vs planned) and lock v1 infra choices",
+            "status": "todo",
+            "ownerRole": "Backend Architect",
+            "estimateHours": 2,
+            "linkedNeedId": "infrastructure-01-confirm-stack-reality-cu"
+          }
+        ],
+        "assumptions": [],
+        "risks": []
+      },
+      {
+        "agent": "Agent_4",
+        "role": "Database Designer",
+        "focus": "infrastructure",
+        "sectionId": "infrastructure",
+        "needs": [
+          {
+            "id": "infrastructure-01-confirm-stack-reality-cu",
+            "title": "Confirm stack reality (current vs planned) and lock v1 infra choices",
+            "priority": "P2",
+            "effort": "M",
+            "ownerRole": "Backend Architect",
+            "acceptanceCriteria": [
+              "Documented in repo docs",
+              "Reviewed and approved by ownerRole"
+            ]
+          }
+        ],
+        "tasks": [
+          {
+            "id": "infrastructure-01-confirm-stack-reality-cu-t1",
+            "title": "Draft: Confirm stack reality (current vs planned) and lock v1 infra choices",
+            "status": "todo",
+            "ownerRole": "Backend Architect",
+            "estimateHours": 5,
+            "linkedNeedId": "infrastructure-01-confirm-stack-reality-cu"
+          },
+          {
+            "id": "infrastructure-01-confirm-stack-reality-cu-t2",
+            "title": "Implement/Apply: Confirm stack reality (current vs planned) and lock v1 infra choices",
+            "status": "todo",
+            "ownerRole": "Backend Architect",
+            "estimateHours": 5,
+            "linkedNeedId": "infrastructure-01-confirm-stack-reality-cu"
+          },
+          {
+            "id": "infrastructure-01-confirm-stack-reality-cu-t3",
+            "title": "Validate ACs: Confirm stack reality (current vs planned) and lock v1 infra choices",
+            "status": "todo",
+            "ownerRole": "Backend Architect",
+            "estimateHours": 2,
+            "linkedNeedId": "infrastructure-01-confirm-stack-reality-cu"
+          }
+        ],
+        "assumptions": [],
+        "risks": []
+      },
+      {
+        "agent": "Agent_5",
+        "role": "Security Engineer",
+        "focus": "infrastructure",
+        "sectionId": "infrastructure",
+        "needs": [
+          {
+            "id": "infrastructure-01-confirm-stack-reality-cu",
+            "title": "Confirm stack reality (current vs planned) and lock v1 infra choices",
+            "priority": "P2",
+            "effort": "M",
+            "ownerRole": "Backend Architect",
+            "acceptanceCriteria": [
+              "Documented in repo docs",
+              "Reviewed and approved by ownerRole"
+            ]
+          }
+        ],
+        "tasks": [
+          {
+            "id": "infrastructure-01-confirm-stack-reality-cu-t1",
+            "title": "Draft: Confirm stack reality (current vs planned) and lock v1 infra choices",
+            "status": "todo",
+            "ownerRole": "Backend Architect",
+            "estimateHours": 5,
+            "linkedNeedId": "infrastructure-01-confirm-stack-reality-cu"
+          },
+          {
+            "id": "infrastructure-01-confirm-stack-reality-cu-t2",
+            "title": "Implement/Apply: Confirm stack reality (current vs planned) and lock v1 infra choices",
+            "status": "todo",
+            "ownerRole": "Backend Architect",
+            "estimateHours": 5,
+            "linkedNeedId": "infrastructure-01-confirm-stack-reality-cu"
+          },
+          {
+            "id": "infrastructure-01-confirm-stack-reality-cu-t3",
+            "title": "Validate ACs: Confirm stack reality (current vs planned) and lock v1 infra choices",
+            "status": "todo",
+            "ownerRole": "Backend Architect",
+            "estimateHours": 2,
+            "linkedNeedId": "infrastructure-01-confirm-stack-reality-cu"
+          }
+        ],
+        "assumptions": [],
+        "risks": []
+      },
+      {
+        "agent": "Agent_6",
+        "role": "DevOps Engineer",
+        "focus": "operations",
+        "sectionId": "operations",
+        "needs": [
+          {
+            "id": "operations-01-define-operating-cadence",
+            "title": "Define operating cadence (weekly review, incidents, backlog grooming)",
+            "priority": "P1",
+            "effort": "M",
+            "ownerRole": "Operations Planner",
+            "acceptanceCriteria": [
+              "Documented in repo docs",
+              "Reviewed and approved by ownerRole"
+            ]
+          }
+        ],
+        "tasks": [
+          {
+            "id": "operations-01-define-operating-cadence-t1",
+            "title": "Draft: Define operating cadence (weekly review, incidents, backlog grooming)",
+            "status": "todo",
+            "ownerRole": "Operations Planner",
+            "estimateHours": 5,
+            "linkedNeedId": "operations-01-define-operating-cadence"
+          },
+          {
+            "id": "operations-01-define-operating-cadence-t2",
+            "title": "Implement/Apply: Define operating cadence (weekly review, incidents, backlog grooming)",
+            "status": "todo",
+            "ownerRole": "Operations Planner",
+            "estimateHours": 6,
+            "linkedNeedId": "operations-01-define-operating-cadence"
+          },
+          {
+            "id": "operations-01-define-operating-cadence-t3",
+            "title": "Validate ACs: Define operating cadence (weekly review, incidents, backlog grooming)",
+            "status": "todo",
+            "ownerRole": "Operations Planner",
+            "estimateHours": 2,
+            "linkedNeedId": "operations-01-define-operating-cadence"
+          }
+        ],
+        "assumptions": [],
+        "risks": []
+      },
+      {
+        "agent": "Agent_7",
+        "role": "API Contract Designer",
+        "focus": "infrastructure",
+        "sectionId": "infrastructure",
+        "needs": [
+          {
+            "id": "infrastructure-01-confirm-stack-reality-cu",
+            "title": "Confirm stack reality (current vs planned) and lock v1 infra choices",
+            "priority": "P2",
+            "effort": "M",
+            "ownerRole": "Backend Architect",
+            "acceptanceCriteria": [
+              "Documented in repo docs",
+              "Reviewed and approved by ownerRole"
+            ]
+          }
+        ],
+        "tasks": [
+          {
+            "id": "infrastructure-01-confirm-stack-reality-cu-t1",
+            "title": "Draft: Confirm stack reality (current vs planned) and lock v1 infra choices",
+            "status": "todo",
+            "ownerRole": "Backend Architect",
+            "estimateHours": 5,
+            "linkedNeedId": "infrastructure-01-confirm-stack-reality-cu"
+          },
+          {
+            "id": "infrastructure-01-confirm-stack-reality-cu-t2",
+            "title": "Implement/Apply: Confirm stack reality (current vs planned) and lock v1 infra choices",
+            "status": "todo",
+            "ownerRole": "Backend Architect",
+            "estimateHours": 5,
+            "linkedNeedId": "infrastructure-01-confirm-stack-reality-cu"
+          },
+          {
+            "id": "infrastructure-01-confirm-stack-reality-cu-t3",
+            "title": "Validate ACs: Confirm stack reality (current vs planned) and lock v1 infra choices",
+            "status": "todo",
+            "ownerRole": "Backend Architect",
+            "estimateHours": 2,
+            "linkedNeedId": "infrastructure-01-confirm-stack-reality-cu"
+          }
+        ],
+        "assumptions": [],
+        "risks": []
+      },
+      {
+        "agent": "Agent_8",
+        "role": "Market Analyst",
+        "focus": "marketing",
+        "sectionId": "marketing",
+        "needs": [
+          {
+            "id": "marketing-01-define-icp-and-the-1-sen",
+            "title": "Define ICP and the 1-sentence pitch for the landing page",
+            "priority": "P1",
+            "effort": "M",
+            "ownerRole": "Marketing Strategist",
+            "acceptanceCriteria": [
+              "Documented in repo docs",
+              "Reviewed and approved by ownerRole"
+            ]
+          }
+        ],
+        "tasks": [
+          {
+            "id": "marketing-01-define-icp-and-the-1-sen-t1",
+            "title": "Draft: Define ICP and the 1-sentence pitch for the landing page",
+            "status": "todo",
+            "ownerRole": "Marketing Strategist",
+            "estimateHours": 5,
+            "linkedNeedId": "marketing-01-define-icp-and-the-1-sen"
+          },
+          {
+            "id": "marketing-01-define-icp-and-the-1-sen-t2",
+            "title": "Implement/Apply: Define ICP and the 1-sentence pitch for the landing page",
+            "status": "todo",
+            "ownerRole": "Marketing Strategist",
+            "estimateHours": 6,
+            "linkedNeedId": "marketing-01-define-icp-and-the-1-sen"
+          },
+          {
+            "id": "marketing-01-define-icp-and-the-1-sen-t3",
+            "title": "Validate ACs: Define ICP and the 1-sentence pitch for the landing page",
+            "status": "todo",
+            "ownerRole": "Marketing Strategist",
+            "estimateHours": 2,
+            "linkedNeedId": "marketing-01-define-icp-and-the-1-sen"
+          }
+        ],
+        "assumptions": [],
+        "risks": []
+      },
+      {
+        "agent": "Agent_9",
+        "role": "Financial Modeler",
+        "focus": "finance",
+        "sectionId": "finance",
+        "needs": [
+          {
+            "id": "finance-01-choose-pricing-revenue-m",
+            "title": "Choose pricing/revenue model and document rationale",
+            "priority": "P1",
+            "effort": "S",
+            "ownerRole": "Financial Modeler",
+            "acceptanceCriteria": [
+              "Documented in repo docs",
+              "Reviewed and approved by ownerRole"
+            ]
+          }
+        ],
+        "tasks": [
+          {
+            "id": "finance-01-choose-pricing-revenue-m-t1",
+            "title": "Draft: Choose pricing/revenue model and document rationale",
+            "status": "todo",
+            "ownerRole": "Financial Modeler",
+            "estimateHours": 2,
+            "linkedNeedId": "finance-01-choose-pricing-revenue-m"
+          },
+          {
+            "id": "finance-01-choose-pricing-revenue-m-t2",
+            "title": "Implement/Apply: Choose pricing/revenue model and document rationale",
+            "status": "todo",
+            "ownerRole": "Financial Modeler",
+            "estimateHours": 3,
+            "linkedNeedId": "finance-01-choose-pricing-revenue-m"
+          },
+          {
+            "id": "finance-01-choose-pricing-revenue-m-t3",
+            "title": "Validate ACs: Choose pricing/revenue model and document rationale",
+            "status": "todo",
+            "ownerRole": "Financial Modeler",
+            "estimateHours": 1,
+            "linkedNeedId": "finance-01-choose-pricing-revenue-m"
+          }
+        ],
+        "assumptions": [],
+        "risks": []
+      },
+      {
+        "agent": "Agent_10",
+        "role": "Valuation Specialist",
+        "focus": "finance",
+        "sectionId": "finance",
+        "needs": [
+          {
+            "id": "finance-01-choose-pricing-revenue-m",
+            "title": "Choose pricing/revenue model and document rationale",
+            "priority": "P1",
+            "effort": "S",
+            "ownerRole": "Financial Modeler",
+            "acceptanceCriteria": [
+              "Documented in repo docs",
+              "Reviewed and approved by ownerRole"
+            ]
+          }
+        ],
+        "tasks": [
+          {
+            "id": "finance-01-choose-pricing-revenue-m-t1",
+            "title": "Draft: Choose pricing/revenue model and document rationale",
+            "status": "todo",
+            "ownerRole": "Financial Modeler",
+            "estimateHours": 2,
+            "linkedNeedId": "finance-01-choose-pricing-revenue-m"
+          },
+          {
+            "id": "finance-01-choose-pricing-revenue-m-t2",
+            "title": "Implement/Apply: Choose pricing/revenue model and document rationale",
+            "status": "todo",
+            "ownerRole": "Financial Modeler",
+            "estimateHours": 3,
+            "linkedNeedId": "finance-01-choose-pricing-revenue-m"
+          },
+          {
+            "id": "finance-01-choose-pricing-revenue-m-t3",
+            "title": "Validate ACs: Choose pricing/revenue model and document rationale",
+            "status": "todo",
+            "ownerRole": "Financial Modeler",
+            "estimateHours": 1,
+            "linkedNeedId": "finance-01-choose-pricing-revenue-m"
+          }
+        ],
+        "assumptions": [],
+        "risks": []
+      },
+      {
+        "agent": "Agent_11",
+        "role": "Marketing Strategist",
+        "focus": "marketing",
+        "sectionId": "marketing",
+        "needs": [
+          {
+            "id": "marketing-01-define-icp-and-the-1-sen",
+            "title": "Define ICP and the 1-sentence pitch for the landing page",
+            "priority": "P1",
+            "effort": "M",
+            "ownerRole": "Marketing Strategist",
+            "acceptanceCriteria": [
+              "Documented in repo docs",
+              "Reviewed and approved by ownerRole"
+            ]
+          }
+        ],
+        "tasks": [
+          {
+            "id": "marketing-01-define-icp-and-the-1-sen-t1",
+            "title": "Draft: Define ICP and the 1-sentence pitch for the landing page",
+            "status": "todo",
+            "ownerRole": "Marketing Strategist",
+            "estimateHours": 5,
+            "linkedNeedId": "marketing-01-define-icp-and-the-1-sen"
+          },
+          {
+            "id": "marketing-01-define-icp-and-the-1-sen-t2",
+            "title": "Implement/Apply: Define ICP and the 1-sentence pitch for the landing page",
+            "status": "todo",
+            "ownerRole": "Marketing Strategist",
+            "estimateHours": 6,
+            "linkedNeedId": "marketing-01-define-icp-and-the-1-sen"
+          },
+          {
+            "id": "marketing-01-define-icp-and-the-1-sen-t3",
+            "title": "Validate ACs: Define ICP and the 1-sentence pitch for the landing page",
+            "status": "todo",
+            "ownerRole": "Marketing Strategist",
+            "estimateHours": 2,
+            "linkedNeedId": "marketing-01-define-icp-and-the-1-sen"
+          }
+        ],
+        "assumptions": [],
+        "risks": []
+      },
+      {
+        "agent": "Agent_12",
+        "role": "Brand Architect",
+        "focus": "marketing",
+        "sectionId": "marketing",
+        "needs": [
+          {
+            "id": "marketing-01-define-icp-and-the-1-sen",
+            "title": "Define ICP and the 1-sentence pitch for the landing page",
+            "priority": "P1",
+            "effort": "M",
+            "ownerRole": "Marketing Strategist",
+            "acceptanceCriteria": [
+              "Documented in repo docs",
+              "Reviewed and approved by ownerRole"
+            ]
+          }
+        ],
+        "tasks": [
+          {
+            "id": "marketing-01-define-icp-and-the-1-sen-t1",
+            "title": "Draft: Define ICP and the 1-sentence pitch for the landing page",
+            "status": "todo",
+            "ownerRole": "Marketing Strategist",
+            "estimateHours": 5,
+            "linkedNeedId": "marketing-01-define-icp-and-the-1-sen"
+          },
+          {
+            "id": "marketing-01-define-icp-and-the-1-sen-t2",
+            "title": "Implement/Apply: Define ICP and the 1-sentence pitch for the landing page",
+            "status": "todo",
+            "ownerRole": "Marketing Strategist",
+            "estimateHours": 6,
+            "linkedNeedId": "marketing-01-define-icp-and-the-1-sen"
+          },
+          {
+            "id": "marketing-01-define-icp-and-the-1-sen-t3",
+            "title": "Validate ACs: Define ICP and the 1-sentence pitch for the landing page",
+            "status": "todo",
+            "ownerRole": "Marketing Strategist",
+            "estimateHours": 2,
+            "linkedNeedId": "marketing-01-define-icp-and-the-1-sen"
+          }
+        ],
+        "assumptions": [],
+        "risks": []
+      },
+      {
+        "agent": "Agent_13",
+        "role": "Sales Funnel Designer",
+        "focus": "sales",
+        "sectionId": "sales",
+        "needs": [
+          {
+            "id": "sales-01-define-how-you-will-get-",
+            "title": "Define how you will get the first 10 customers/users and measure conversion",
+            "priority": "P1",
+            "effort": "M",
+            "ownerRole": "Sales Funnel Designer",
+            "acceptanceCriteria": [
+              "Documented in repo docs",
+              "Reviewed and approved by ownerRole"
+            ]
+          }
+        ],
+        "tasks": [
+          {
+            "id": "sales-01-define-how-you-will-get--t1",
+            "title": "Draft: Define how you will get the first 10 customers/users and measure conversion",
+            "status": "todo",
+            "ownerRole": "Sales Funnel Designer",
+            "estimateHours": 5,
+            "linkedNeedId": "sales-01-define-how-you-will-get-"
+          },
+          {
+            "id": "sales-01-define-how-you-will-get--t2",
+            "title": "Implement/Apply: Define how you will get the first 10 customers/users and measure conversion",
+            "status": "todo",
+            "ownerRole": "Sales Funnel Designer",
+            "estimateHours": 6,
+            "linkedNeedId": "sales-01-define-how-you-will-get-"
+          },
+          {
+            "id": "sales-01-define-how-you-will-get--t3",
+            "title": "Validate ACs: Define how you will get the first 10 customers/users and measure conversion",
+            "status": "todo",
+            "ownerRole": "Sales Funnel Designer",
+            "estimateHours": 2,
+            "linkedNeedId": "sales-01-define-how-you-will-get-"
+          }
+        ],
+        "assumptions": [],
+        "risks": []
+      },
+      {
+        "agent": "Agent_14",
+        "role": "Analytics Engineer",
+        "focus": "analytics",
+        "sectionId": "analytics",
+        "needs": [
+          {
+            "id": "analytics-01-define-success-metrics-f",
+            "title": "Define success metrics for v1 and instrument core events",
+            "priority": "P1",
+            "effort": "M",
+            "ownerRole": "Analytics Engineer",
+            "acceptanceCriteria": [
+              "Documented in repo docs",
+              "Reviewed and approved by ownerRole"
+            ]
+          }
+        ],
+        "tasks": [
+          {
+            "id": "analytics-01-define-success-metrics-f-t1",
+            "title": "Draft: Define success metrics for v1 and instrument core events",
+            "status": "todo",
+            "ownerRole": "Analytics Engineer",
+            "estimateHours": 5,
+            "linkedNeedId": "analytics-01-define-success-metrics-f"
+          },
+          {
+            "id": "analytics-01-define-success-metrics-f-t2",
+            "title": "Implement/Apply: Define success metrics for v1 and instrument core events",
+            "status": "todo",
+            "ownerRole": "Analytics Engineer",
+            "estimateHours": 6,
+            "linkedNeedId": "analytics-01-define-success-metrics-f"
+          },
+          {
+            "id": "analytics-01-define-success-metrics-f-t3",
+            "title": "Validate ACs: Define success metrics for v1 and instrument core events",
+            "status": "todo",
+            "ownerRole": "Analytics Engineer",
+            "estimateHours": 2,
+            "linkedNeedId": "analytics-01-define-success-metrics-f"
+          }
+        ],
+        "assumptions": [],
+        "risks": []
+      },
+      {
+        "agent": "Agent_15",
+        "role": "Operations Planner",
+        "focus": "operations",
+        "sectionId": "operations",
+        "needs": [
+          {
+            "id": "operations-01-define-operating-cadence",
+            "title": "Define operating cadence (weekly review, incidents, backlog grooming)",
+            "priority": "P1",
+            "effort": "M",
+            "ownerRole": "Operations Planner",
+            "acceptanceCriteria": [
+              "Documented in repo docs",
+              "Reviewed and approved by ownerRole"
+            ]
+          }
+        ],
+        "tasks": [
+          {
+            "id": "operations-01-define-operating-cadence-t1",
+            "title": "Draft: Define operating cadence (weekly review, incidents, backlog grooming)",
+            "status": "todo",
+            "ownerRole": "Operations Planner",
+            "estimateHours": 5,
+            "linkedNeedId": "operations-01-define-operating-cadence"
+          },
+          {
+            "id": "operations-01-define-operating-cadence-t2",
+            "title": "Implement/Apply: Define operating cadence (weekly review, incidents, backlog grooming)",
+            "status": "todo",
+            "ownerRole": "Operations Planner",
+            "estimateHours": 6,
+            "linkedNeedId": "operations-01-define-operating-cadence"
+          },
+          {
+            "id": "operations-01-define-operating-cadence-t3",
+            "title": "Validate ACs: Define operating cadence (weekly review, incidents, backlog grooming)",
+            "status": "todo",
+            "ownerRole": "Operations Planner",
+            "estimateHours": 2,
+            "linkedNeedId": "operations-01-define-operating-cadence"
+          }
+        ],
+        "assumptions": [],
+        "risks": []
+      },
+      {
+        "agent": "Agent_16",
+        "role": "Legal Structuring Advisor",
+        "focus": "legal",
+        "sectionId": "legal",
+        "needs": [
+          {
+            "id": "legal-01-identify-ip-privacy-and-",
+            "title": "Identify IP, privacy, and liability requirements for launch",
+            "priority": "P1",
+            "effort": "S",
+            "ownerRole": "Legal Structuring Advisor",
+            "acceptanceCriteria": [
+              "Privacy Policy drafted",
+              "Terms drafted",
+              "Hosted/linked in-app"
+            ]
+          }
+        ],
+        "tasks": [
+          {
+            "id": "legal-01-identify-ip-privacy-and--t1",
+            "title": "Draft: Identify IP, privacy, and liability requirements for launch",
+            "status": "todo",
+            "ownerRole": "Legal Structuring Advisor",
+            "estimateHours": 2,
+            "linkedNeedId": "legal-01-identify-ip-privacy-and-"
+          },
+          {
+            "id": "legal-01-identify-ip-privacy-and--t2",
+            "title": "Implement/Apply: Identify IP, privacy, and liability requirements for launch",
+            "status": "todo",
+            "ownerRole": "Legal Structuring Advisor",
+            "estimateHours": 3,
+            "linkedNeedId": "legal-01-identify-ip-privacy-and-"
+          },
+          {
+            "id": "legal-01-identify-ip-privacy-and--t3",
+            "title": "Validate ACs: Identify IP, privacy, and liability requirements for launch",
+            "status": "todo",
+            "ownerRole": "Legal Structuring Advisor",
+            "estimateHours": 1,
+            "linkedNeedId": "legal-01-identify-ip-privacy-and-"
+          }
+        ],
+        "assumptions": [],
+        "risks": []
+      },
+      {
+        "agent": "Agent_17",
+        "role": "Compliance Officer",
+        "focus": "legal",
+        "sectionId": "legal",
+        "needs": [
+          {
+            "id": "legal-01-identify-ip-privacy-and-",
+            "title": "Identify IP, privacy, and liability requirements for launch",
+            "priority": "P1",
+            "effort": "S",
+            "ownerRole": "Legal Structuring Advisor",
+            "acceptanceCriteria": [
+              "Privacy Policy drafted",
+              "Terms drafted",
+              "Hosted/linked in-app"
+            ]
+          }
+        ],
+        "tasks": [
+          {
+            "id": "legal-01-identify-ip-privacy-and--t1",
+            "title": "Draft: Identify IP, privacy, and liability requirements for launch",
+            "status": "todo",
+            "ownerRole": "Legal Structuring Advisor",
+            "estimateHours": 2,
+            "linkedNeedId": "legal-01-identify-ip-privacy-and-"
+          },
+          {
+            "id": "legal-01-identify-ip-privacy-and--t2",
+            "title": "Implement/Apply: Identify IP, privacy, and liability requirements for launch",
+            "status": "todo",
+            "ownerRole": "Legal Structuring Advisor",
+            "estimateHours": 3,
+            "linkedNeedId": "legal-01-identify-ip-privacy-and-"
+          },
+          {
+            "id": "legal-01-identify-ip-privacy-and--t3",
+            "title": "Validate ACs: Identify IP, privacy, and liability requirements for launch",
+            "status": "todo",
+            "ownerRole": "Legal Structuring Advisor",
+            "estimateHours": 1,
+            "linkedNeedId": "legal-01-identify-ip-privacy-and-"
+          }
+        ],
+        "assumptions": [],
+        "risks": []
+      },
+      {
+        "agent": "Agent_18",
+        "role": "Risk Analyst",
+        "focus": "project_management",
+        "sectionId": "projectManagement",
+        "needs": [
+          {
+            "id": "projectManagement-01-create-a-30-60-90-day-ex",
+            "title": "Create a 30/60/90 day execution plan with owners",
+            "priority": "P2",
+            "effort": "M",
+            "ownerRole": "Program Manager",
+            "acceptanceCriteria": [
+              "Documented in repo docs",
+              "Reviewed and approved by ownerRole"
+            ]
+          }
+        ],
+        "tasks": [
+          {
+            "id": "projectManagement-01-create-a-30-60-90-day-ex-t1",
+            "title": "Draft: Create a 30/60/90 day execution plan with owners",
+            "status": "todo",
+            "ownerRole": "Program Manager",
+            "estimateHours": 5,
+            "linkedNeedId": "projectManagement-01-create-a-30-60-90-day-ex"
+          },
+          {
+            "id": "projectManagement-01-create-a-30-60-90-day-ex-t2",
+            "title": "Implement/Apply: Create a 30/60/90 day execution plan with owners",
+            "status": "todo",
+            "ownerRole": "Program Manager",
+            "estimateHours": 5,
+            "linkedNeedId": "projectManagement-01-create-a-30-60-90-day-ex"
+          },
+          {
+            "id": "projectManagement-01-create-a-30-60-90-day-ex-t3",
+            "title": "Validate ACs: Create a 30/60/90 day execution plan with owners",
+            "status": "todo",
+            "ownerRole": "Program Manager",
+            "estimateHours": 2,
+            "linkedNeedId": "projectManagement-01-create-a-30-60-90-day-ex"
+          }
+        ],
+        "assumptions": [],
+        "risks": []
+      },
+      {
+        "agent": "Agent_19",
+        "role": "Automation Engineer",
+        "focus": "operations",
+        "sectionId": "operations",
+        "needs": [
+          {
+            "id": "operations-01-define-operating-cadence",
+            "title": "Define operating cadence (weekly review, incidents, backlog grooming)",
+            "priority": "P1",
+            "effort": "M",
+            "ownerRole": "Operations Planner",
+            "acceptanceCriteria": [
+              "Documented in repo docs",
+              "Reviewed and approved by ownerRole"
+            ]
+          }
+        ],
+        "tasks": [
+          {
+            "id": "operations-01-define-operating-cadence-t1",
+            "title": "Draft: Define operating cadence (weekly review, incidents, backlog grooming)",
+            "status": "todo",
+            "ownerRole": "Operations Planner",
+            "estimateHours": 5,
+            "linkedNeedId": "operations-01-define-operating-cadence"
+          },
+          {
+            "id": "operations-01-define-operating-cadence-t2",
+            "title": "Implement/Apply: Define operating cadence (weekly review, incidents, backlog grooming)",
+            "status": "todo",
+            "ownerRole": "Operations Planner",
+            "estimateHours": 6,
+            "linkedNeedId": "operations-01-define-operating-cadence"
+          },
+          {
+            "id": "operations-01-define-operating-cadence-t3",
+            "title": "Validate ACs: Define operating cadence (weekly review, incidents, backlog grooming)",
+            "status": "todo",
+            "ownerRole": "Operations Planner",
+            "estimateHours": 2,
+            "linkedNeedId": "operations-01-define-operating-cadence"
+          }
+        ],
+        "assumptions": [],
+        "risks": []
+      },
+      {
+        "agent": "Agent_20",
+        "role": "Program Manager",
+        "focus": "project_management",
+        "sectionId": "projectManagement",
+        "needs": [
+          {
+            "id": "projectManagement-01-create-a-30-60-90-day-ex",
+            "title": "Create a 30/60/90 day execution plan with owners",
+            "priority": "P2",
+            "effort": "M",
+            "ownerRole": "Program Manager",
+            "acceptanceCriteria": [
+              "Documented in repo docs",
+              "Reviewed and approved by ownerRole"
+            ]
+          }
+        ],
+        "tasks": [
+          {
+            "id": "projectManagement-01-create-a-30-60-90-day-ex-t1",
+            "title": "Draft: Create a 30/60/90 day execution plan with owners",
+            "status": "todo",
+            "ownerRole": "Program Manager",
+            "estimateHours": 5,
+            "linkedNeedId": "projectManagement-01-create-a-30-60-90-day-ex"
+          },
+          {
+            "id": "projectManagement-01-create-a-30-60-90-day-ex-t2",
+            "title": "Implement/Apply: Create a 30/60/90 day execution plan with owners",
+            "status": "todo",
+            "ownerRole": "Program Manager",
+            "estimateHours": 5,
+            "linkedNeedId": "projectManagement-01-create-a-30-60-90-day-ex"
+          },
+          {
+            "id": "projectManagement-01-create-a-30-60-90-day-ex-t3",
+            "title": "Validate ACs: Create a 30/60/90 day execution plan with owners",
+            "status": "todo",
+            "ownerRole": "Program Manager",
+            "estimateHours": 2,
+            "linkedNeedId": "projectManagement-01-create-a-30-60-90-day-ex"
+          }
+        ],
+        "assumptions": [],
+        "risks": []
+      }
+    ]
+  }
+}

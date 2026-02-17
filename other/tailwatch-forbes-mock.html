@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>TailWatch — Mock Business Feature</title>
+
+<style>
+  /* =========================
+     TailWatch Brand + Themes
+     ========================= */
+  :root{
+    --brand-ink:#0b0f19;
+    --brand-slate:#1b2435;
+    --brand-blue:#2f7dff;
+    --brand-blue2:#4da3ff;
+    --brand-gold:#c9a24e;
+
+    --radius:16px;
+    --shadow: 0 14px 40px rgba(0,0,0,.08);
+
+    /* Light */
+    --bg: #f7f8fb;
+    --panel: #ffffff;
+    --panel2:#f2f4f8;
+    --text: #101522;
+    --muted:#5a657a;
+    --line: rgba(16,21,34,.12);
+    --heroGrad: radial-gradient(1000px 520px at 18% 18%, rgba(47,125,255,.18), transparent 60%),
+                radial-gradient(900px 520px at 82% 30%, rgba(201,162,78,.16), transparent 55%),
+                linear-gradient(180deg, #ffffff, #f6f7fb);
+  }
+
+  html[data-theme="dark"]{
+    --bg: #0f1115;
+    --panel: #141a24;
+    --panel2:#0f141d;
+    --text: #eaf0f7;
+    --muted:#9aa3ad;
+    --line: rgba(255,255,255,.10);
+    --shadow: 0 18px 55px rgba(0,0,0,.35);
+    --heroGrad: radial-gradient(1000px 540px at 18% 18%, rgba(77,163,255,.17), transparent 60%),
+                radial-gradient(900px 540px at 82% 30%, rgba(201,162,78,.14), transparent 55%),
+                linear-gradient(180deg, #111520, #0f1115);
+  }
+
+  *{ box-sizing:border-box; }
+  body{
+    margin:0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+    line-height: 1.65;
+  }
+  .wrap{
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 22px 18px 70px;
+  }
+
+  /* =========================
+     Utility Bar
+     ========================= */
+  .utility{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:14px;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    padding: 10px 0;
+    backdrop-filter: blur(10px);
+    background: color-mix(in srgb, var(--bg) 80%, transparent);
+    border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+  }
+  .util-left{ display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+  .pill{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding: 7px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: color-mix(in srgb, var(--panel) 92%, transparent);
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .dot{
+    width:8px; height:8px; border-radius:50%;
+    background: var(--brand-blue);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand-blue) 20%, transparent);
+  }
+  .util-right{ display:flex; align-items:center; gap:10px; }
+  .btn{
+    border: 1px solid var(--line);
+    background: var(--panel);
+    color: var(--text);
+    padding: 9px 12px;
+    border-radius: 12px;
+    font-size: 13px;
+    cursor:pointer;
+    transition: transform .12s ease, box-shadow .12s ease, background .12s ease;
+    box-shadow: 0 8px 22px rgba(0,0,0,.05);
+  }
+  .btn:hover{ transform: translateY(-1px); box-shadow: 0 14px 30px rgba(0,0,0,.10); }
+  .btn.primary{
+    border-color: color-mix(in srgb, var(--brand-blue) 60%, var(--line));
+    background: linear-gradient(180deg, color-mix(in srgb, var(--brand-blue2) 22%, var(--panel)), var(--panel));
+  }
+
+  /* =========================
+     Forbes-style Masthead
+     ========================= */
+  .masthead{
+    margin-top: 20px;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding: 18px 0;
+    display:flex;
+    align-items:flex-end;
+    justify-content:space-between;
+    gap: 18px;
+  }
+  .mast-left{ display:flex; flex-direction:column; gap:6px; }
+  .brandline{
+    display:flex; align-items:center; gap:10px;
+    font-size: 12px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .forbes{
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 700;
+    font-size: 46px;
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  .forbes span{ color: var(--brand-gold); font-weight: 700; }
+  .mast-right{
+    text-align:right;
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+
+  /* =========================
+     Hero
+     ========================= */
+  .hero{
+    margin-top: 20px;
+    background: var(--heroGrad);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow:hidden;
+    box-shadow: var(--shadow);
+  }
+  .hero-inner{
+    display:grid;
+    grid-template-columns: 1.2fr .8fr;
+    gap: 18px;
+    padding: 26px 26px 24px;
+  }
+  @media (max-width: 860px){
+    .hero-inner{ grid-template-columns: 1fr; }
+    .masthead{ flex-direction:column; align-items:flex-start; }
+    .mast-right{ text-align:left; }
+  }
+
+  .kicker{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: .16em;
+    color: var(--muted);
+  }
+  .kicker b{ color: var(--brand-blue); letter-spacing: .1em; }
+
+  .headline{
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 44px;
+    line-height: 1.12;
+    margin: 10px 0 12px;
+    letter-spacing: -0.02em;
+  }
+  .deck{
+    font-size: 18px;
+    color: var(--muted);
+    margin: 0 0 12px;
+  }
+  .meta{ display:flex; flex-wrap:wrap; gap:10px; margin-top: 14px; }
+  .tag{
+    font-size: 12px;
+    padding: 6px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: color-mix(in srgb, var(--panel) 92%, transparent);
+    color: var(--muted);
+  }
+
+  /* Cover Art */
+  .coverArt{
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--panel) 88%, transparent), var(--panel2));
+    padding: 16px;
+    position: relative;
+    overflow:hidden;
+    min-height: 300px;
+  }
+  .coverArt:before{
+    content:"";
+    position:absolute; inset:-2px;
+    background:
+      radial-gradient(520px 240px at 20% 25%, rgba(47,125,255,.25), transparent 60%),
+      radial-gradient(520px 240px at 80% 35%, rgba(201,162,78,.20), transparent 60%);
+    opacity:.85;
+    pointer-events:none;
+  }
+  .coverArt-inner{
+    position:relative;
+    height:100%;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    gap:12px;
+  }
+  .logoRow{ display:flex; align-items:center; gap:10px; }
+  .logo{
+    width: 46px; height: 46px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: color-mix(in srgb, var(--panel) 90%, transparent);
+    display:grid; place-items:center;
+    overflow:hidden;
+  }
+  .logo img{
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display:none;
+  }
+  .logoFallback{
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    color: var(--brand-blue);
+    font-size: 18px;
+  }
+  .logoTitle{ display:flex; flex-direction:column; line-height:1.1; }
+  .logoTitle .name{ font-weight:900; font-size: 14px; }
+  .logoTitle .sub{ font-size: 12px; color: var(--muted); }
+
+  .coverCallouts{ display:grid; gap:10px; }
+  .callout{
+    padding: 10px 12px;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    background: color-mix(in srgb, var(--panel) 92%, transparent);
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .callout b{ color: var(--text); }
+
+  /* =========================
+     Body
+     ========================= */
+  .body{
+    margin-top: 26px;
+    display:grid;
+    grid-template-columns: 1.25fr .75fr;
+    gap: 20px;
+    align-items:start;
+  }
+  @media (max-width: 980px){
+    .body{ grid-template-columns: 1fr; }
+  }
+  .card{
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: 0 12px 36px rgba(0,0,0,.06);
+    padding: 20px;
+  }
+  .lead{
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 18px;
+    color: color-mix(in srgb, var(--text) 92%, var(--muted));
+  }
+  .section h2{
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 26px;
+    margin: 18px 0 10px;
+    letter-spacing: -0.01em;
+  }
+  .section p{
+    margin: 10px 0;
+    color: color-mix(in srgb, var(--text) 92%, var(--muted));
+  }
+
+  /* Pull quotes */
+  .pullquote{
+    margin: 22px 0;
+    padding: 14px 16px;
+    border-left: 3px solid var(--brand-blue);
+    border-radius: 12px;
+    background: linear-gradient(180deg,
+      color-mix(in srgb, var(--panel) 92%, transparent),
+      color-mix(in srgb, var(--panel2) 92%, transparent)
+    );
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-size: 22px;
+
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity .7s ease, transform .7s ease;
+  }
+  .pullquote.in{ opacity: 1; transform: translateY(0); }
+
+  /* Sidebar */
+  .sidebar .miniTitle{
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: .14em;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+  .numbersGrid{
+    display:grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 12px;
+  }
+  .kpi{
+    padding: 12px;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    background: color-mix(in srgb, var(--panel) 92%, transparent);
+  }
+  .kpi .value{
+    font-weight: 900;
+    font-size: 18px;
+    color: var(--brand-blue);
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+  .kpi .label{
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 6px;
+    line-height: 1.2;
+  }
+  .note{
+    margin-top: 14px;
+    padding: 12px;
+    border-radius: 14px;
+    border: 1px dashed color-mix(in srgb, var(--line) 85%, transparent);
+    background: color-mix(in srgb, var(--panel2) 85%, transparent);
+    color: var(--muted);
+    font-size: 12px;
+  }
+  .disclaimer{
+    margin-top: 18px;
+    font-size: 12px;
+    color: var(--muted);
+    border-top: 1px solid var(--line);
+    padding-top: 14px;
+  }
+
+  /* Print */
+  @media print{
+    .utility{ display:none !important; }
+    body{ background: white !important; }
+    .card, .hero{ box-shadow:none !important; }
+    .wrap{ padding: 0; max-width: 100%; }
+    .masthead{ break-after: avoid; }
+  }
+</style>
+</head>
+
+<body>
+  <div class="wrap">
+
+    <!-- Utility Bar -->
+    <div class="utility">
+      <div class="util-left">
+        <div class="pill"><span class="dot"></span>FICTIONAL COVER STORY • Not Real Reporting</div>
+        <div class="pill">TailWatch • Press / Cover Feature</div>
+        <div class="pill">Run report: output/run.tailwatch.1771251098.json</div>
+      </div>
+      <div class="util-right">
+        <button class="btn" id="themeBtn" title="Toggle theme">Light/Dark</button>
+        <button class="btn primary" id="printBtn" title="Print / Save PDF">Print / Save PDF</button>
+      </div>
+    </div>
+
+    <!-- Masthead -->
+    <div class="masthead">
+      <div class="mast-left">
+        <div class="brandline">FEATURE WRITER • <span style="color:var(--brand-blue);font-weight:800;">BUSINESS</span></div>
+        <div class="forbes">Forbes<span>™</span> <span style="font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.12em;margin-left:10px;">(MOCK)</span></div>
+      </div>
+      <div class="mast-right">
+        <div><b>By:</b> Fictional cover story by a business magazine feature writer</div>
+        <div><b>Date:</b> February 16, 2026</div>
+        <div style="margin-top:6px;">VIP Ops • Privacy • Flight Coordination</div>
+      </div>
+    </div>
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-inner">
+        <div>
+          <div class="kicker"><b>Cover Story</b> / business-magazine-feature</div>
+          <h1 class="headline">TailWatch Wants to Be the Quiet Backbone of VIP Aviation</h1>
+          <p class="deck">
+            A solo builder, a $500,000 valuation, and a simple promise: if a high-stakes arrival depends on a tail number,
+            TailWatch keeps everyone aligned—without broadcasting the guest to the internet.
+          </p>
+
+          <div class="meta">
+            <span class="tag">Stated valuation (fictional): <b>$500,000</b></span>
+            <span class="tag">Planned build time: <b>240 hours</b></span>
+            <span class="tag">Contributors: <b>1</b></span>
+            <span class="tag">Core roles: <b>Passenger • Concierge • Operator</b></span>
+          </div>
+        </div>
+
+        <aside class="coverArt">
+          <div class="coverArt-inner">
+            <div class="logoRow">
+              <div class="logo" title="TailWatch Logo">
+                <img id="brandLogo" alt="TailWatch Logo" />
+                <div id="logoFallback" class="logoFallback">TW</div>
+              </div>
+              <div class="logoTitle">
+                <div class="name">TailWatch</div>
+                <div class="sub">VIP Timeline • Privacy-First Sharing</div>
+              </div>
+            </div>
+
+            <div class="coverCallouts">
+              <div class="callout"><b>Stop sharing the flight.</b> Share the plan.</div>
+              <div class="callout"><b>Minimum necessary visibility:</b> link-level controls.</div>
+              <div class="callout"><b>Operational ETA narrative:</b> fewer group-text escalations.</div>
+            </div>
+
+            <div class="callout" style="border-color: color-mix(in srgb, var(--brand-gold) 55%, var(--line));">
+              <b>Editor’s Note:</b> Fictional profile. Not affiliated with Forbes or any publication.
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Body -->
+    <div class="body">
+
+      <main class="card">
+        <p class="lead">
+          Brian Rogers didn’t set out to “disrupt aviation.” He set out to stop the group texts. In the VIP travel ecosystem—where an operator,
+          a concierge, a driver, a security detail, an FBO desk, and a passenger’s assistant can all be working the same arrival—every minute of
+          uncertainty multiplies into phone calls, screenshots, and anxious guessing. TailWatch is Rogers’s bet that one privacy-first timeline,
+          anchored to a tail number and shared on a need-to-know basis, can replace a messy web of updates with a single, trusted source of truth.
+          It’s a modest idea with unusually high expectations: deliver calm, accurately, every time.
+        </p>
+
+        <div class="pullquote">“In VIP travel, the product isn’t tracking—it’s coordination.”</div>
+
+        <section class="section">
+          <h2>The Product Thesis: Stop Sharing the Flight—Share the Plan</h2>
+          <p>
+            TailWatch’s core insight is that most stakeholders don’t need a full flight-tracking cockpit; they need a reliable ETA narrative.
+            The MVP centers on three roles—Passenger, Concierge, Operator—each seeing a version of the same trip timeline with different permissions.
+          </p>
+          <p>
+            The emphasis is not “more data,” but fewer misunderstandings: tail-number tracking connected to a flight status pipeline,
+            a share link that expires or can be revoked, and notifications for key events (departure, approach, landing, delays).
+            TailWatch also includes practical context—FBO information and ground handoff notes—so the ETA becomes operationally useful rather than noisy.
+          </p>
+        </section>
+
+        <div class="pullquote">“TailWatch isn’t trying to show everyone everything. It’s trying to show the right people the right timeline.”</div>
+
+        <section class="section">
+          <h2>Trust as a Feature: Privacy Controls Are the Differentiator</h2>
+          <p>
+            In VIP aviation, privacy isn’t marketing copy—it’s the product. TailWatch’s shareable links sit at the heart of the risk:
+            sharing must be easy enough for real operations, but controlled enough to avoid becoming a leak.
+          </p>
+          <p>
+            The intended approach is role-based access plus link-level permissions: what is shared, with whom, for how long, and whether it can be forwarded.
+            Auditability becomes a future differentiator: which party accessed a timeline, when, and under what permission.
+          </p>
+          <p>
+            This is where policy becomes inseparable from engineering. A VIP-tracking product that can’t explain its privacy posture in plain language
+            will struggle to earn trust, regardless of UI polish.
+          </p>
+        </section>
+
+        <div class="pullquote">“Accuracy builds trust, but privacy keeps it.”</div>
+
+        <section class="section">
+          <h2>Under the Hood: iOS + Public Web Pages, Powered by a Lean Backend</h2>
+          <p>
+            TailWatch’s foundation is straightforward by design: an iOS app for primary users, web share pages for recipients who shouldn’t need an account,
+            a Node/Express backend service to orchestrate the experience, and MongoDB as the data store.
+          </p>
+          <p>
+            The technical challenge isn’t novelty—it’s reliability at the seams. Live flight status depends on external providers with rate limits,
+            inconsistencies, and changing conditions. Provider adapters become first-class components: retries, backoff, failover strategies,
+            and observability that can diagnose whether an ETA issue came from upstream data, internal processing, or client rendering.
+          </p>
+          <p>
+            For a product judged in real time during high-stakes arrivals, “mostly up” isn’t enough.
+          </p>
+        </section>
+
+        <div class="pullquote">“A share link is a feature until it becomes a liability.”</div>
+
+        <section class="section">
+          <h2>The Schedule: 240 Hours to an MVP That Can’t Be Embarrassing</h2>
+          <p>
+            With roughly 240 hours allocated and one contributor, the build plan forces clarity: define MVP scope and milestones,
+            build a WBS across frontend/backend/ops, identify the critical path, and keep a living risk register.
+          </p>
+          <p>
+            The likely critical path runs through authentication and privacy controls, a stable flight status pipeline,
+            and the share-link experience end to end. Missing features can be forgiven; sloppy permissions and inaccurate timelines cannot.
+          </p>
+        </section>
+
+        <section class="section">
+          <h2>Monetization: Packaging Calm Into a Billable Unit</h2>
+          <p>
+            The most plausible model is B2B: sell to operators, concierge firms, and VIP service providers who feel the cost of coordination.
+            Packaging likely aligns with usage patterns: per-aircraft, per-team seat, or per-trip bundles with monthly/annual billing.
+          </p>
+          <p>
+            COGS and runway planning matter early because real-time data and notifications can quietly eat budgets if not modeled.
+          </p>
+        </section>
+
+        <section class="section">
+          <h2>Go-to-Market: Selling to People Who Can Smell Vaporware</h2>
+          <p>
+            The early narrative must be specific: coordinate arrivals without exposing guests. The winning demo is a workflow reenactment:
+            operator monitors tail status, concierge shares controlled ETA link, recipient sees only what they need to execute.
+          </p>
+        </section>
+
+        <section class="section">
+          <h2>Measurement: Reliability Is the KPI That Matters Most</h2>
+          <p>
+            TailWatch must know whether share links convert into successful handoffs, whether notifications arrive on time,
+            and whether ETA quality is improving. The most important dashboard is reliability: predicted timeline accuracy,
+            discrepancy origins, and issue detection speed.
+          </p>
+        </section>
+
+        <section class="section">
+          <h2>The Real Risk Register: Legal, IP, and the Cost of Being Wrong</h2>
+          <p>
+            VIP tracking amplifies privacy and reputational risk. Contracts, IP ownership, and link-level controls must be foundational.
+            A single mishandled link, confusing permission, or inaccurate ETA at the wrong moment can end a relationship.
+          </p>
+        </section>
+
+        <div class="disclaimer">
+          <b>Disclaimer:</b> This is a fictional magazine-style cover story created for illustrative purposes.
+          TailWatch, Brian Rogers, the valuation, and all quoted remarks and reporting desks are fictional and not affiliated with Forbes or any real publication.
+        </div>
+      </main>
+
+      <aside class="card sidebar">
+        <div class="miniTitle">Numbers That Matter</div>
+        <div class="numbersGrid">
+          <div class="kpi"><div class="value">$500,000</div><div class="label">Stated valuation (fictional)</div></div>
+          <div class="kpi"><div class="value">240 hours</div><div class="label">Planned build time</div></div>
+          <div class="kpi"><div class="value">1</div><div class="label">Contributors</div></div>
+          <div class="kpi"><div class="value">3</div><div class="label">Core roles (Passenger, Concierge, Operator)</div></div>
+          <div class="kpi" style="grid-column:1/-1;">
+            <div class="value" style="font-size:16px;">Tail-number tracking • Shareable ETA link • Notifications • FBO info</div>
+            <div class="label">Core MVP primitives</div>
+          </div>
+        </div>
+
+        <div class="note">
+          <b>Research notes (fictional):</b><br><br>
+          • Critical path: auth/roles, share-link permissions, resilient flight-status pipeline; scope discipline is highest leverage.<br>
+          • Provider adapter resiliency + observability are product requirements, not polish.<br>
+          • Differentiator: role-aware timelines + privacy-first sharing that reduces coordination overhead.<br>
+          • Monetization: B2B tied to teams/trips/aircraft; model COGS sensitivity early.<br>
+          • Legal/risk: VIP tracking amplifies privacy; contracts + link controls must be foundational.<br>
+          • GTM: trust + controlled coordination; best demo is workflow reenactment.<br>
+          • Metrics: reliability/ETA quality + share-link funnel; privacy-first instrumentation.<br>
+          • Ops: release + incident response are part of value prop; VIP customers expect quiet fixes and accountability.
+        </div>
+
+        <div class="note">
+          <b>Logo rule:</b> Put <code>TailWatchLogo.png</code> (or .jpg/.jpeg/.webp) next to this HTML to auto-render the logo.
+          Otherwise it uses the “TW” fallback.
+        </div>
+
+        <div class="note">
+          <b>Print tip:</b> Click <b>Print / Save PDF</b> → choose “Save as PDF”.
+        </div>
+      </aside>
+
+    </div>
+  </div>
+
+<script>
+  // Theme toggle (Light/Dark)
+  const html = document.documentElement;
+  const themeBtn = document.getElementById("themeBtn");
+  const savedTheme = localStorage.getItem("tailwatch_theme");
+  if (savedTheme) html.setAttribute("data-theme", savedTheme);
+
+  themeBtn.addEventListener("click", () => {
+    const cur = html.getAttribute("data-theme") || "light";
+    const next = cur === "light" ? "dark" : "light";
+    html.setAttribute("data-theme", next);
+    localStorage.setItem("tailwatch_theme", next);
+  });
+
+  // Print-to-PDF
+  document.getElementById("printBtn").addEventListener("click", () => window.print());
+
+  // Pull quote fade-in
+  const quotes = Array.from(document.querySelectorAll(".pullquote"));
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add("in"); });
+  }, { threshold: 0.2 });
+  quotes.forEach(q => io.observe(q));
+
+  // Logo auto-load
+  const logo = document.getElementById("brandLogo");
+  const fallback = document.getElementById("logoFallback");
+  const candidates = ["TailWatchLogo.png","TailWatchLogo.jpg","TailWatchLogo.jpeg","TailWatchLogo.webp"];
+
+  (async function loadLogo(){
+    for (const src of candidates) {
+      const ok = await testImage(src);
+      if (ok) {
+        logo.src = src;
+        logo.style.display = "block";
+        fallback.style.display = "none";
+        return;
+      }
+    }
+  })();
+
+  function testImage(src){
+    return new Promise((resolve) => {
+      const img = new Image();
+      img.onload = () => resolve(true);
+      img.onerror = () => resolve(false);
+      img.src = src + "?v=" + Date.now();
+    });
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,101 @@
+{
+  "runId": "run.primeorbitventures.1771322553",
+  "idea": "PrimeOrbit_Ventures",
+  "mode": "openai",
+  "model": "unknown",
+  "startedAt": "2026-02-17T10:02:33Z",
+  "finishedAt": "2026-02-17T10:12:15Z",
+  "totalSeconds": 581.207,
+  "sections": [
+    {
+      "sectionId": "projectManagement",
+      "title": "Project Management",
+      "ok": true,
+      "seconds": 55.988,
+      "needsCount": 8,
+      "tasksCount": 0,
+      "error": null
+    },
+    {
+      "sectionId": "infrastructure",
+      "title": "Infrastructure",
+      "ok": true,
+      "seconds": 57.092,
+      "needsCount": 8,
+      "tasksCount": 0,
+      "error": null
+    },
+    {
+      "sectionId": "product",
+      "title": "Product",
+      "ok": true,
+      "seconds": 50.28,
+      "needsCount": 8,
+      "tasksCount": 0,
+      "error": null
+    },
+    {
+      "sectionId": "finance",
+      "title": "Finance",
+      "ok": true,
+      "seconds": 53.768,
+      "needsCount": 0,
+      "tasksCount": 0,
+      "error": null
+    },
+    {
+      "sectionId": "legal",
+      "title": "Legal",
+      "ok": true,
+      "seconds": 71.679,
+      "needsCount": 8,
+      "tasksCount": 0,
+      "error": null
+    },
+    {
+      "sectionId": "marketing",
+      "title": "Marketing",
+      "ok": false,
+      "seconds": 66.581,
+      "needsCount": 0,
+      "tasksCount": 0,
+      "error": "Expecting ',' delimiter: line 67 column 9 (char 2821)"
+    },
+    {
+      "sectionId": "sales",
+      "title": "Sales",
+      "ok": true,
+      "seconds": 48.158,
+      "needsCount": 8,
+      "tasksCount": 0,
+      "error": null
+    },
+    {
+      "sectionId": "analytics",
+      "title": "Analytics",
+      "ok": true,
+      "seconds": 66.777,
+      "needsCount": 8,
+      "tasksCount": 0,
+      "error": null
+    },
+    {
+      "sectionId": "operations",
+      "title": "Operations",
+      "ok": true,
+      "seconds": 53.063,
+      "needsCount": 8,
+      "tasksCount": 0,
+      "error": null
+    }
+  ],
+  "coverStory": {
+    "ok": true,
+    "seconds": 57.821,
+    "error": null
+  },
+  "summary": {
+    "sectionsOk": 8,
+    "sectionsFailed": 1
+  }
+}

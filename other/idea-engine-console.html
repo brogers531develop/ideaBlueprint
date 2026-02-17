@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Stable Founder Engine Console</title>
+<style>
+    body {
+        margin:0;
+        background:#0c0f14;
+        font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+        color:white;
+    }
+
+    .container {
+        max-width:1200px;
+        margin:auto;
+        padding:30px;
+    }
+
+    h1 {
+        margin-bottom:5px;
+    }
+
+    .card {
+        background:#121722;
+        border:1px solid #1f2a3a;
+        border-radius:14px;
+        padding:20px;
+        margin-bottom:20px;
+    }
+
+    input, textarea {
+        width:100%;
+        padding:10px;
+        background:#0f141d;
+        border:1px solid #1f2a3a;
+        border-radius:8px;
+        color:white;
+        margin-bottom:12px;
+    }
+
+    button {
+        padding:12px 20px;
+        background:#69BAF5;
+        border:none;
+        border-radius:10px;
+        font-weight:bold;
+        cursor:pointer;
+    }
+
+    .section {
+        margin-top:15px;
+        border-top:1px solid #1f2a3a;
+        padding-top:15px;
+    }
+
+    .need {
+        background:#18202e;
+        padding:10px;
+        border-radius:8px;
+        margin-bottom:8px;
+    }
+
+    .task {
+        background:#141b26;
+        padding:8px;
+        border-radius:8px;
+        margin-bottom:6px;
+        font-size:13px;
+    }
+
+    .pill {
+        display:inline-block;
+        padding:4px 8px;
+        font-size:11px;
+        background:#223047;
+        border-radius:999px;
+        margin-left:6px;
+    }
+
+    .headline {
+        font-size:22px;
+        font-weight:bold;
+    }
+
+    .loading {
+        color:#69BAF5;
+        font-weight:bold;
+    }
+
+    a {
+        color:#69BAF5;
+        text-decoration:none;
+    }
+
+</style>
+</head>
+<body>
+<div class="container">
+
+    <h1>Stable Founder Engine</h1>
+    <p>Cloud Blueprint Generator</p>
+
+    <div class="card">
+        
+        <input id="idea" placeholder="Idea Name" placeholder="Company Name" />
+        <input id="owner" placeholder="Owner" placeholder="Name" />
+        <input id="valuation" placeholder="Valuation" value="$10,000" hidden/>
+        <input id="hours" placeholder="Hours" value="0" />
+        <input id="contributors" placeholder="Contributors" value="1" />
+
+        <textarea id="whitepaper" rows="6" placeholder="Paste whitepaper here..."></textarea>
+
+        <button onclick="generate()">Generate Blueprint</button>
+        <div id="status"></div>
+    </div>
+
+    <div id="output"></div>
+
+</div>
+
+<script>
+
+async function generate() {
+
+    const status = document.getElementById("status");
+    const output = document.getElementById("output");
+    output.innerHTML = "";
+    status.innerHTML = "<p class='loading'>Generating...</p>";
+
+    const payload = {
+        ideaName: document.getElementById("idea").value,
+        owner: document.getElementById("owner").value,
+        valuation: document.getElementById("valuation").value,
+        hours: parseInt(document.getElementById("hours").value),
+        contributors: parseInt(document.getElementById("contributors").value),
+        whitepaperText: document.getElementById("whitepaper").value
+    };
+
+    try {
+
+        const res = await fetch("https://YOUR_API_GATEWAY_DOMAIN/generate", {
+            method:"POST",
+            headers:{ "Content-Type":"application/json" },
+            body: JSON.stringify(payload)
+        });
+
+        const data = await res.json();
+
+        status.innerHTML = "";
+
+        renderBlueprint(data.blueprint);
+
+    } catch(e) {
+        status.innerHTML = "<p style='color:red;'>Error: "+e+"</p>";
+    }
+}
+
+function renderBlueprint(bp) {
+
+    const output = document.getElementById("output");
+
+    const summaryCard = `
+        <div class="card">
+            <div class="headline">${bp.idea.name}</div>
+            <p>${bp.summary.tagline}</p>
+            <p>
+                <span class="pill">${bp.idea.stage}</span>
+                <span class="pill">${bp.idea.status}</span>
+                <span class="pill">${bp.idea.valuation}</span>
+            </p>
+        </div>
+    `;
+
+    output.innerHTML += summaryCard;
+
+    if (bp.press && bp.press.coverStory) {
+        const slug = bp.idea.name.toLowerCase().replace(/\s+/g,'');
+        const url = `https://brianhtmlpages.s3.us-east-2.amazonaws.com/${slug}-forbes-mock.html`;
+
+        output.innerHTML += `
+            <div class="card">
+                <div class="headline">${bp.press.coverStory.headline}</div>
+                <p>${bp.press.coverStory.deck}</p>
+                <a href="${url}" target="_blank">Read Full Feature →</a>
+            </div>
+        `;
+    }
+
+    bp.sections.forEach(section => {
+
+        let html = `
+            <div class="card">
+                <h3>${section.title}</h3>
+        `;
+
+        if (section.needs) {
+            section.needs.forEach(n => {
+                html += `
+                    <div class="need">
+                        <strong>${n.title}</strong>
+                        ${n.priority ? `<span class="pill">${n.priority}</span>` : ""}
+                        ${n.effort ? `<span class="pill">${n.effort}</span>` : ""}
+                        <div style="font-size:12px;opacity:0.6">${n.ownerRole || ""}</div>
+                    </div>
+                `;
+            });
+        }
+
+        if (section.tasks) {
+            section.tasks.forEach(t => {
+                html += `
+                    <div class="task">
+                        ${t.title} 
+                        ${t.estimateHours ? `<span class="pill">${t.estimateHours}h</span>` : ""}
+                    </div>
+                `;
+            });
+        }
+
+        html += `</div>`;
+        output.innerHTML += html;
+    });
+}
+
+</script>
+</body>
+</html>

@@ -1,0 +1,197 @@
+Monthly Toilet Paper Service
+Minimal Whitepaper
+
+Founder: Brian Rogers
+Date: 2026
+
+1. Executive Summary
+
+Monthly Toilet Paper Service (MTPS) is a subscription-based essential goods platform that automatically delivers toilet paper to households and small businesses on a predictable monthly schedule.
+
+The core value proposition is simple:
+
+Remove one recurring inconvenience from modern life.
+
+By combining subscription logistics, predictive usage modeling, and sustainable sourcing, MTPS transforms a low-margin commodity into a reliable, brand-driven recurring revenue business.
+
+2. Problem
+
+Toilet paper is:
+
+Essential
+
+Frequently forgotten
+
+Bulky to transport
+
+Price-variable across retailers
+
+Often panic-purchased (e.g., supply chain shocks)
+
+Consumers waste time and mental bandwidth managing an item that should be invisible.
+
+Businesses (offices, gyms, Airbnb hosts) face even greater friction due to volume needs and inconsistent supplier pricing.
+
+3. Solution
+
+Monthly Toilet Paper Service provides:
+
+📦 Scheduled monthly delivery
+
+🔁 Usage-adjusted auto-scaling
+
+🌱 Eco-friendly product options
+
+📊 Smart usage dashboard
+
+🏢 Business-tier bulk subscription
+
+Customers choose:
+
+Household size
+
+Preferred paper type (standard, premium, recycled)
+
+Delivery cadence (monthly, biweekly, dynamic)
+
+The system automatically optimizes delivery quantity based on consumption patterns.
+
+4. Product Model
+Core Offering
+
+Direct-to-consumer subscription
+
+Branded packaging
+
+Simple tiered pricing
+
+Business Tier
+
+Offices
+
+Restaurants
+
+Short-term rentals
+
+Coworking spaces
+
+Optional Add-Ons
+
+Paper towels
+
+Tissues
+
+Bathroom essentials bundle
+
+5. Market Opportunity
+
+Toilet paper is a non-cyclical, universal consumer staple.
+
+Key characteristics:
+
+Recession resistant
+
+Predictable repeat usage
+
+Large TAM (Total Addressable Market)
+
+High subscription retention potential
+
+If 10,000 households subscribe at $24/month:
+
+$240,000 MRR
+$2.88M ARR
+
+Scaling regionally or nationally increases enterprise valuation significantly.
+
+6. Revenue Model
+
+Monthly subscription ($18–$35 household)
+
+Bulk business contracts
+
+Upsell bundles
+
+Sustainable premium pricing tier
+
+7. Competitive Advantage
+
+Predictive usage modeling
+
+Brand trust + reliability positioning
+
+Logistics optimization
+
+Local warehouse strategy
+
+Potential AI-driven inventory automation
+
+8. Go-To-Market Strategy
+
+Phase 1:
+Target local metro area (e.g., Chicago suburbs)
+
+Phase 2:
+Partner with property managers and Airbnb hosts
+
+Phase 3:
+Expand via referral program and digital ads
+
+Phase 4:
+Private label manufacturing for margin control
+
+9. Risks
+
+Thin margins without scale
+
+Logistics cost sensitivity
+
+Customer churn if pricing fluctuates
+
+Commodity perception without strong branding
+
+10. Long-Term Vision
+
+Become a fully automated recurring essentials platform:
+
+Toilet paper → Paper products → Household staples → Full home subscription logistics OS.
+
+The deeper moat is not paper.
+
+It is:
+
+Predictive household consumption modeling
+
+Last-mile logistics infrastructure
+
+Subscription retention economics
+
+11. Conclusion
+
+Monthly Toilet Paper Service is a simple but scalable recurring revenue business built around:
+
+Essential demand
+
+Subscription predictability
+
+Logistics optimization
+
+Brand trust
+
+Sometimes the best businesses are not glamorous.
+
+They are dependable.
+
+If you’d like, I can now:
+
+Turn this into a high-end investor deck
+
+Add valuation modeling
+
+Add unit economics breakdown
+
+Make it humorous (luxury TP empire angle)
+
+Or turn it into a founder_engine-ready JSON
+
+This one is low drama, high cash flow. I kind of like it.

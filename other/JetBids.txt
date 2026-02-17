@@ -1,0 +1,16 @@
+# Summary
+JetBids runs a reverse-auction for charter quotes: user posts trip, operators bid, user selects.
+
+# Product
+- MVP: trip request form, quote board, compare bids, book
+- Roles: User, Operator, Admin
+- Requirements: quote normalization + transparency
+
+# Infrastructure
+Frontend: iOS
+Backend: Node/Express
+Database: MongoDB
+Packages: Stripe; Mongoose; dotenv
+
+# Sales
+- Onboard operators with dashboards

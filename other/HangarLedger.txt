@@ -1,0 +1,19 @@
+# Summary
+Hangar Ledger tracks private-jet ownership costs: maintenance, inspections, crew, fuel, hangar, insurance.
+
+# Product
+- MVP: expense entry + categories, document vault, reminders, cost reports
+- Roles: Owner, Manager, Mechanic/Vendor (shared uploads)
+- Requirements: recurring reminders (100-hr, annual, engine cycles)
+
+# Infrastructure
+Frontend: iOS SwiftUI
+Backend: Node/Express
+Database: MongoDB
+Packages: Mongoose; dotenv
+
+# Finance
+- Revenue: subscription tiers (single aircraft / fleet)
+
+# Legal
+- Document privacy + sharing permissions

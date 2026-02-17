@@ -1,0 +1,16 @@
+# Summary
+TailWatch provides live aircraft tracking + trip timeline sharing for VIP guests and internal ops.
+
+# Product
+- MVP: track tail number, share ETA link, notifications, FBO info
+- Roles: Passenger, Concierge, Operator
+- Requirements: privacy controls; share links
+
+# Infrastructure
+Frontend: iOS + web share pages
+Backend: Node/Express
+Database: MongoDB
+Packages: caching; dotenv
+
+# Operations
+- Provider adapters, rate limits, retries

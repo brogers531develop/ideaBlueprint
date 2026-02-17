@@ -1,0 +1,30 @@
+{
+  "idea": {},
+  "summary": {},
+  "sections": [
+    {
+      "id": "infrastructure",
+      "needs": [
+        {
+          "id": "",
+          "title": "",
+          "priority": "P1",
+          "effort": "M",
+          "ownerRole": "",
+          "acceptanceCriteria": []
+        }
+      ],
+      "tasks": [
+        {
+          "id": "",
+          "title": "",
+          "status": "todo",
+          "ownerRole": "",
+          "estimateHours": 0,
+          "linkedNeedId": ""
+        }
+      ]
+    }
+  ],
+  "agentRun": {}
+}

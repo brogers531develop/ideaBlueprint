@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>JetDocsVault — Mock Business Feature</title>
+
+<style>
+  /* =========================
+     JetDocsVault Brand + Themes
+     ========================= */
+  :root{
+    --brand-ink:#0b0f19;
+    --brand-slate:#1b2435;
+    --brand-blue:#2f7dff;
+    --brand-blue2:#4da3ff;
+    --brand-gold:#c9a24e;
+
+    --radius:16px;
+    --shadow: 0 14px 40px rgba(0,0,0,.08);
+
+    /* Light */
+    --bg: #f7f8fb;
+    --panel: #ffffff;
+    --panel2:#f2f4f8;
+    --text: #101522;
+    --muted:#5a657a;
+    --line: rgba(16,21,34,.12);
+    --heroGrad: radial-gradient(1000px 520px at 18% 18%, rgba(47,125,255,.18), transparent 60%),
+                radial-gradient(900px 520px at 82% 30%, rgba(201,162,78,.16), transparent 55%),
+                linear-gradient(180deg, #ffffff, #f6f7fb);
+  }
+
+  html[data-theme="dark"]{
+    --bg: #0f1115;
+    --panel: #141a24;
+    --panel2:#0f141d;
+    --text: #eaf0f7;
+    --muted:#9aa3ad;
+    --line: rgba(255,255,255,.10);
+    --shadow: 0 18px 55px rgba(0,0,0,.35);
+    --heroGrad: radial-gradient(1000px 540px at 18% 18%, rgba(77,163,255,.17), transparent 60%),
+                radial-gradient(900px 540px at 82% 30%, rgba(201,162,78,.14), transparent 55%),
+                linear-gradient(180deg, #111520, #0f1115);
+  }
+
+  *{ box-sizing:border-box; }
+  body{
+    margin:0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+    line-height: 1.65;
+  }
+  .wrap{
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 22px 18px 70px;
+  }
+
+  /* =========================
+     Utility Bar
+     ========================= */
+  .utility{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:14px;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    padding: 10px 0;
+    backdrop-filter: blur(10px);
+    background: color-mix(in srgb, var(--bg) 80%, transparent);
+    border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+  }
+  .util-left{ display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+  .pill{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding: 7px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: color-mix(in srgb, var(--panel) 92%, transparent);
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .dot{
+    width:8px; height:8px; border-radius:50%;
+    background: var(--brand-blue);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand-blue) 20%, transparent);
+  }
+  .util-right{ display:flex; align-items:center; gap:10px; }
+  .btn{
+    border: 1px solid var(--line);
+    background: var(--panel);
+    color: var(--text);
+    padding: 9px 12px;
+    border-radius: 12px;
+    font-size: 13px;
+    cursor:pointer;
+    transition: transform .12s ease, box-shadow .12s ease, background .12s ease;
+    box-shadow: 0 8px 22px rgba(0,0,0,.05);
+  }
+  .btn:hover{ transform: translateY(-1px); box-shadow: 0 14px 30px rgba(0,0,0,.10); }
+  .btn.primary{
+    border-color: color-mix(in srgb, var(--brand-blue) 60%, var(--line));
+    background: linear-gradient(180deg, color-mix(in srgb, var(--brand-blue2) 22%, var(--panel)), var(--panel));
+  }
+
+  /* =========================
+     Forbes-style Masthead
+     ========================= */
+  .masthead{
+    margin-top: 20px;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding: 18px 0;
+    display:flex;
+    align-items:flex-end;
+    justify-content:space-between;
+    gap: 18px;
+  }
+  .mast-left{ display:flex; flex-direction:column; gap:6px; }
+  .brandline{
+    display:flex; align-items:center; gap:10px;
+    font-size: 12px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .forbes{
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 700;
+    font-size: 46px;
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  .forbes span{ color: var(--brand-gold); font-weight: 700; }
+  .mast-right{
+    text-align:right;
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+
+  /* =========================
+     Hero
+     ========================= */
+  .hero{
+    margin-top: 20px;
+    background: var(--heroGrad);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow:hidden;
+    box-shadow: var(--shadow);
+  }
+  .hero-inner{
+    display:grid;
+    grid-template-columns: 1.2fr .8fr;
+    gap: 18px;
+    padding: 26px 26px 24px;
+  }
+  @media (max-width: 860px){
+    .hero-inner{ grid-template-columns: 1fr; }
+    .masthead{ flex-direction:column; align-items:flex-start; }
+    .mast-right{ text-align:left; }
+  }
+
+  .kicker{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: .16em;
+    color: var(--muted);
+  }
+  .kicker b{ color: var(--brand-blue); letter-spacing: .1em; }
+
+  .headline{
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 44px;
+    line-height: 1.12;
+    margin: 10px 0 12px;
+    letter-spacing: -0.02em;
+  }
+  .deck{
+    font-size: 18px;
+    color: var(--muted);
+    margin: 0 0 12px;
+  }
+  .meta{ display:flex; flex-wrap:wrap; gap:10px; margin-top: 14px; }
+  .tag{
+    font-size: 12px;
+    padding: 6px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: color-mix(in srgb, var(--panel) 92%, transparent);
+    color: var(--muted);
+  }
+
+  /* Cover Art */
+  .coverArt{
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--panel) 88%, transparent), var(--panel2));
+    padding: 16px;
+    position: relative;
+    overflow:hidden;
+    min-height: 300px;
+  }
+  .coverArt:before{
+    content:"";
+    position:absolute; inset:-2px;
+    background:
+      radial-gradient(520px 240px at 20% 25%, rgba(47,125,255,.25), transparent 60%),
+      radial-gradient(520px 240px at 80% 35%, rgba(201,162,78,.20), transparent 60%);
+    opacity:.85;
+    pointer-events:none;
+  }
+  .coverArt-inner{
+    position:relative;
+    height:100%;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    gap:12px;
+  }
+  .logoRow{ display:flex; align-items:center; gap:10px; }
+  .logo{
+    width: 46px; height: 46px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: color-mix(in srgb, var(--panel) 90%, transparent);
+    display:grid; place-items:center;
+    overflow:hidden;
+  }
+  .logo img{
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display:none;
+  }
+  .logoFallback{
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    color: var(--brand-blue);
+    font-size: 18px;
+  }
+  .logoTitle{ display:flex; flex-direction:column; line-height:1.1; }
+  .logoTitle .name{ font-weight:900; font-size: 14px; }
+  .logoTitle .sub{ font-size: 12px; color: var(--muted); }
+
+  .coverCallouts{ display:grid; gap:10px; }
+  .callout{
+    padding: 10px 12px;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    background: color-mix(in srgb, var(--panel) 92%, transparent);
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .callout b{ color: var(--text); }
+
+  /* =========================
+     Body
+     ========================= */
+  .body{
+    margin-top: 26px;
+    display:grid;
+    grid-template-columns: 1.25fr .75fr;
+    gap: 20px;
+    align-items:start;
+  }
+  @media (max-width: 980px){
+    .body{ grid-template-columns: 1fr; }
+  }
+  .card{
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: 0 12px 36px rgba(0,0,0,.06);
+    padding: 20px;
+  }
+  .lead{
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 18px;
+    color: color-mix(in srgb, var(--text) 92%, var(--muted));
+  }
+  .section h2{
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 26px;
+    margin: 18px 0 10px;
+    letter-spacing: -0.01em;
+  }
+  .section p{
+    margin: 10px 0;
+    color: color-mix(in srgb, var(--text) 92%, var(--muted));
+  }
+
+  /* Pull quotes */
+  .pullquote{
+    margin: 22px 0;
+    padding: 14px 16px;
+    border-left: 3px solid var(--brand-blue);
+    border-radius: 12px;
+    background: linear-gradient(180deg,
+      color-mix(in srgb, var(--panel) 92%, transparent),
+      color-mix(in srgb, var(--panel2) 92%, transparent)
+    );
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-size: 22px;
+
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity .7s ease, transform .7s ease;
+  }
+  .pullquote.in{ opacity: 1; transform: translateY(0); }
+
+  /* Sidebar */
+  .sidebar .miniTitle{
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: .14em;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+  .numbersGrid{
+    display:grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 12px;
+  }
+  .kpi{
+    padding: 12px;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    background: color-mix(in srgb, var(--panel) 92%, transparent);
+  }
+  .kpi .value{
+    font-weight: 900;
+    font-size: 18px;
+    color: var(--brand-blue);
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+  .kpi .label{
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 6px;
+    line-height: 1.2;
+  }
+  .note{
+    margin-top: 14px;
+    padding: 12px;
+    border-radius: 14px;
+    border: 1px dashed color-mix(in srgb, var(--line) 85%, transparent);
+    background: color-mix(in srgb, var(--panel2) 85%, transparent);
+    color: var(--muted);
+    font-size: 12px;
+  }
+  .disclaimer{
+    margin-top: 18px;
+    font-size: 12px;
+    color: var(--muted);
+    border-top: 1px solid var(--line);
+    padding-top: 14px;
+  }
+
+  /* Print */
+  @media print{
+    .utility{ display:none !important; }
+    body{ background: white !important; }
+    .card, .hero{ box-shadow:none !important; }
+    .wrap{ padding: 0; max-width: 100%; }
+    .masthead{ break-after: avoid; }
+  }
+</style>
+</head>
+
+<body>
+  <div class="wrap">
+
+    <!-- Utility Bar -->
+    <div class="utility">
+      <div class="util-left">
+        <div class="pill"><span class="dot"></span>FICTIONAL COVER STORY • Not Real Reporting</div>
+        <div class="pill">JetDocsVault • Press / Cover Feature</div>
+        <div class="pill">Run report: output/run.jetdocsvault.1771251118.json</div>
+      </div>
+      <div class="util-right">
+        <button class="btn" id="themeBtn" title="Toggle theme">Light/Dark</button>
+        <button class="btn primary" id="printBtn" title="Print / Save PDF">Print / Save PDF</button>
+      </div>
+    </div>
+
+    <!-- Masthead -->
+    <div class="masthead">
+      <div class="mast-left">
+        <div class="brandline">THE BUSINESS DESK • <span style="color:var(--brand-blue);font-weight:800;">FEATURE</span></div>
+        <div class="forbes">Forbes<span>™</span> <span style="font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.12em;margin-left:10px;">(MOCK)</span></div>
+      </div>
+      <div class="mast-right">
+        <div><b>By:</b> Fictional cover story by the Business Desk</div>
+        <div><b>Date:</b> February 16, 2026</div>
+        <div style="margin-top:6px;">Business • Compliance • Document Ops</div>
+      </div>
+    </div>
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-inner">
+        <div>
+          <div class="kicker"><b>Cover Story</b> / business-magazine-feature</div>
+          <h1 class="headline">JetDocsVault: The 240-Hour Bet to Make Aircraft Compliance Boring Again</h1>
+          <p class="deck">
+            With one contributor, a $500,000 fictional valuation, and a relentless focus on expirations, audit trails, and secure sharing,
+            Brian Rogers is building a document vault designed for the moments aviation teams can’t afford to scramble.
+          </p>
+
+          <div class="meta">
+            <span class="tag">Fictional valuation: <b>$500,000</b></span>
+            <span class="tag">Build time budget: <b>240 hours</b></span>
+            <span class="tag">Contributors: <b>1</b></span>
+            <span class="tag">MVP: <b>Upload • Tag • Expiry Alerts • Secure Links • Audit Trails</b></span>
+          </div>
+        </div>
+
+        <aside class="coverArt">
+          <div class="coverArt-inner">
+            <div class="logoRow">
+              <div class="logo" title="JetDocsVault Logo">
+                <img id="brandLogo" alt="JetDocsVault Logo" />
+                <div id="logoFallback" class="logoFallback">JD</div>
+              </div>
+              <div class="logoTitle">
+                <div class="name">JetDocsVault</div>
+                <div class="sub">Compliance Vault • Expirations • Audit Trails</div>
+              </div>
+            </div>
+
+            <div class="coverCallouts">
+              <div class="callout"><b>Permission engine:</b> paperwork is operational readiness.</div>
+              <div class="callout"><b>Expiry intelligence:</b> deadlines surfaced before emergencies.</div>
+              <div class="callout"><b>Secure sharing:</b> time-boxed access with receipts.</div>
+            </div>
+
+            <div class="callout" style="border-color: color-mix(in srgb, var(--brand-gold) 55%, var(--line));">
+              <b>Editor’s Note:</b> Fictional profile. Not affiliated with Forbes or any publication.
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Body -->
+    <div class="body">
+
+      <main class="card">
+        <p class="lead">
+          On the ramp, paperwork isn’t paperwork—it’s permission. Permission to ferry an aircraft, close a sale, satisfy an auditor,
+          or convince an underwriter that risk is understood and controlled. JetDocsVault is a fictional startup with a simple premise:
+          aircraft compliance documents should live in one secure place, be searchable by context, and surface their own deadlines before
+          they become emergencies. The workflow is predictable by design: upload, tag, share securely, and get alerted before anything expires.
+        </p>
+
+        <div class="pullquote">In aviation, a missing document isn’t a missing file—it’s a grounded decision.</div>
+
+        <section class="section">
+          <h2>A Compliance Product Disguised as a Document App</h2>
+          <p>
+            Most document tools sell convenience. JetDocsVault sells reduced exposure. Missing or stale documentation isn’t just a nuisance;
+            it’s a delay, a deal-killer, or a compliance event with real downstream costs.
+          </p>
+          <p>
+            The MVP loop is tight: upload, tag, expiry tracking with alerts, secure read-only sharing links (with link expirations),
+            and audit trails that show who accessed what, and when. Roles match reality: Owner, Operator, Broker—controlled access paired with expiration intelligence.
+          </p>
+        </section>
+
+        <section class="section">
+          <h2>The Build: iOS + Web Front End, Node/Express Backbone, MongoDB Memory</h2>
+          <p>
+            iOS is first-class because aviation teams work from phones while traveling, at hangars, or between meetings.
+            Web supports deeper organization work, administrative controls, and bulk review.
+          </p>
+          <p>
+            Node/Express handles authentication, role enforcement, and event logging. MongoDB stores document metadata, tags, expiry dates,
+            and access history. Indexing isn’t a luxury: lookup by aircraft, type, tag, and upcoming expiration is the core experience.
+          </p>
+          <p>
+            Security is table stakes: encryption packages, secure storage integration, and disciplined secret management.
+            Analytics stays separate from audit trails so compliance records remain clean and enforceable.
+          </p>
+        </section>
+
+        <div class="pullquote">JetDocsVault isn’t trying to store everything. It’s trying to surface what matters before deadlines turn into disruptions.</div>
+
+        <section class="section">
+          <h2>Project Management as a Competitive Advantage (When You Only Have 240 Hours)</h2>
+          <p>
+            240 hours and one contributor forces milestone clarity and backlog discipline.
+            The MVP must ship as one product across iOS, web, and backend—not three disconnected builds.
+          </p>
+          <p>
+            Key deliverables: roles + permissions; upload/tag/retrieve pipeline; expiry tracking people trust; secure read-only links with explicit expirations;
+            exportable audit trails; plus release checklists and monitoring tied to auth, access logging, and alert delivery.
+          </p>
+        </section>
+
+        <section class="section">
+          <h2>Pricing the Value of “Nothing Went Wrong”</h2>
+          <p>
+            Pricing tiers should map to compliance value and exposure: owner/operator plan (storage, alerts, audit records),
+            broker tier (controlled due diligence sharing), higher tiers (more aircraft/users, more retention, stronger workflows).
+          </p>
+          <p>
+            The product has to translate features into outcomes: fewer grounded days, faster closings, smoother renewals.
+            Costs are real: secure storage, encryption overhead, alert delivery, and security readiness operations.
+          </p>
+        </section>
+
+        <div class="pullquote">The product’s real unit of value isn’t gigabytes. It’s controlled access plus trusted expirations.</div>
+
+        <section class="section">
+          <h2>Legal and Trust: Terms, Privacy, and the Fine Print That Becomes the Product</h2>
+          <p>
+            Trust is legal as much as technical: entity formation, IP protection, customer terms aligned with secure sharing, expirations, and audit trails.
+            The product must be explicit about access logging, retention, deletion, and what happens when a broker link expires.
+          </p>
+        </section>
+
+        <section class="section">
+          <h2>Marketing and Sales: Start Where Aviation Already Trusts Someone</h2>
+          <p>
+            Early traction comes from partnerships: brokers, service providers, and operators who already sit in document-heavy workflows.
+          </p>
+          <p>
+            Positioning by role: Owners—know what’s expiring; Operators—retrieve and share in seconds with proof; Brokers—due diligence without losing control.
+            Sales becomes a compliant funnel: lead → demo → paid aircraft onboard, tracked through CRM to learn what converts and why.
+          </p>
+        </section>
+
+        <section class="section">
+          <h2>Analytics Without Compromising Audit Trails</h2>
+          <p>
+            Audit trails are sacred; product analytics is separate. KPIs measure readiness and behavior:
+            aircraft onboarded, docs per aircraft, expiry coverage, alert acknowledgment, retrieval time, secure-link usage.
+            Track actions for improvement without turning compliance logs into a marketing dataset.
+          </p>
+        </section>
+
+        <section class="section">
+          <h2>Operations: The Quiet Work That Keeps Alerts From Becoming Noise</h2>
+          <p>
+            Predictable operation across iOS, web, and backend; secure config and secrets; monitoring that validates alert delivery,
+            storage integrity, auth anomalies, and permission errors. Incident response is part of the product promise.
+          </p>
+          <p>
+            A vault that can’t explain an access event—or can’t deliver an expiry warning—doesn’t fail a feature. It fails the category.
+          </p>
+        </section>
+
+        <div class="disclaimer">
+          <b>Disclaimer:</b> This is a fictional business magazine-style cover story created for an illustrative company idea.
+          JetDocsVault, Brian Rogers, the valuation, and all described events, quotes, and details are fictional and not affiliated with Forbes or any publication.
+        </div>
+      </main>
+
+      <aside class="card sidebar">
+        <div class="miniTitle">Numbers That Matter</div>
+        <div class="numbersGrid">
+          <div class="kpi"><div class="value">$500,000</div><div class="label">Fictional valuation</div></div>
+          <div class="kpi"><div class="value">240 hours</div><div class="label">Build time budget</div></div>
+          <div class="kpi"><div class="value">1</div><div class="label">Contributors</div></div>
+          <div class="kpi"><div class="value">MVP scope</div><div class="label">Upload + tag, expiry alerts, secure read-only links, roles, audit trails</div></div>
+        </div>
+
+        <div class="note">
+          <b>Research notes (fictional):</b><br><br>
+          • MVP succeeds/fails on milestone clarity + integrated release plan across iOS/web/backend.<br>
+          • Indexing + access-log design must be intentional to keep search fast and audit trails defensible.<br>
+          • Role model + secure links + audit trails define the compliance narrative; expiry UX drives retention.<br>
+          • Pricing maps to risk reduction; costs driven by storage, encryption, alerts, and security ops readiness.<br>
+          • Terms must match product reality; privacy/security are prerequisites.<br>
+          • Partnerships (brokers/service providers) are the credible wedge; CRM is required to operationalize onboarding.<br>
+          • Separate product analytics from audit trails; measure readiness + behavior, not just storage.<br>
+          • Monitoring must validate alert delivery; incident readiness is existential for trust.
+        </div>
+
+        <div class="note">
+          <b>Logo rule:</b> Put <code>JetDocsVaultLogo.png</code> (or .jpg/.jpeg/.webp) next to this HTML to auto-render the logo.
+          Otherwise it uses the “JD” fallback.
+        </div>
+
+        <div class="note">
+          <b>Print tip:</b> Click <b>Print / Save PDF</b> → choose “Save as PDF”.
+        </div>
+      </aside>
+
+    </div>
+  </div>
+
+<script>
+  // Theme toggle (Light/Dark)
+  const html = document.documentElement;
+  const themeBtn = document.getElementById("themeBtn");
+  const savedTheme = localStorage.getItem("jetdocsvault_theme");
+  if (savedTheme) html.setAttribute("data-theme", savedTheme);
+
+  themeBtn.addEventListener("click", () => {
+    const cur = html.getAttribute("data-theme") || "light";
+    const next = cur === "light" ? "dark" : "light";
+    html.setAttribute("data-theme", next);
+    localStorage.setItem("jetdocsvault_theme", next);
+  });
+
+  // Print-to-PDF
+  document.getElementById("printBtn").addEventListener("click", () => window.print());
+
+  // Pull quote fade-in
+  const quotes = Array.from(document.querySelectorAll(".pullquote"));
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add("in"); });
+  }, { threshold: 0.2 });
+  quotes.forEach(q => io.observe(q));
+
+  // Logo auto-load
+  const logo = document.getElementById("brandLogo");
+  const fallback = document.getElementById("logoFallback");
+  const candidates = ["JetDocsVaultLogo.png","JetDocsVaultLogo.jpg","JetDocsVaultLogo.jpeg","JetDocsVaultLogo.webp"];
+
+  (async function loadLogo(){
+    for (const src of candidates) {
+      const ok = await testImage(src);
+      if (ok) {
+        logo.src = src;
+        logo.style.display = "block";
+        fallback.style.display = "none";
+        return;
+      }
+    }
+  })();
+
+  function testImage(src){
+    return new Promise((resolve) => {
+      const img = new Image();
+      img.onload = () => resolve(true);
+      img.onerror = () => resolve(false);
+      img.src = src + "?v=" + Date.now();
+    });
+  }
+</script>
+
+</body>
+</html>
